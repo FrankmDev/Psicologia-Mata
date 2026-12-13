@@ -5,7 +5,7 @@ import Footer from '../../components/Footer.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import CTASection from '../../components/CTASection.astro';
 import Schema from '../../components/Schema.astro';
-import { blogPostsList, getFeaturedPost } from '../../data/blog';
+import { allBlogPostsList, getFeaturedPost } from '../../data/blog';
 import { Image } from 'astro:assets';
 import { SITE_URL } from '../../config/site';
 import { getBlogCategories, getCategoryUrl } from '../../data/blog';
@@ -14,12 +14,12 @@ const SITE = SITE_URL;
 
 const title = 'Blog de psicología en Córdoba | Ansiedad, pareja y terapia online';
 const description =
-  'Artículos de psicología sobre ansiedad, pareja, autoestima y terapia online por María Ángeles Mata, psicóloga en Córdoba. Consejos basados en evidencia.';
+  'Guías de psicología sobre ansiedad, pareja, autoestima y memoria, escritas por María Ángeles Mata Cala. Información clara para saber cuándo consultar en Córdoba u online.';
 const keywords =
   'blog psicología córdoba, ansiedad, terapia de pareja, autoestima, salud mental, psicóloga córdoba';
 
 const featuredPost = getFeaturedPost();
-const recentPosts = blogPostsList.filter((post) => post.slug !== featuredPost.slug);
+const recentPosts = allBlogPostsList.filter((post) => post.slug !== featuredPost.slug);
 
 const itemListSchema = {
   '@context': 'https://schema.org',
@@ -27,8 +27,8 @@ const itemListSchema = {
   name: 'Blog de psicología de María Ángeles Mata',
   description,
   url: `${SITE}/blog/`,
-  numberOfItems: blogPostsList.length,
-  itemListElement: blogPostsList.map((post, index) => ({
+  numberOfItems: allBlogPostsList.length,
+  itemListElement: allBlogPostsList.map((post, index) => ({
     '@type': 'ListItem',
     position: index + 1,
     url: `${SITE}/blog/${post.slug}/`,
@@ -62,7 +62,7 @@ const breadcrumbData = [
           label="Blog"
           title="Blog de psicología"
           highlight="en Córdoba"
-          description="Artículos sobre ansiedad, pareja, autoestima y terapia online, escritos desde la consulta en Córdoba con lenguaje claro y criterio clínico."
+          description="Lee guías sobre ansiedad, pareja, autoestima, memoria y terapia. Información clara para orientarte y decidir cuándo consultar."
         >
           {/* Categorías */}
           <div class="flex flex-wrap gap-3 mt-16">
@@ -157,7 +157,7 @@ const breadcrumbData = [
           </div>
           <div data-reveal data-reveal-delay="100">
             <p class="text-body-sm text-charcoal max-w-sm">
-              Contenido práctico para entender mejor lo que te ocurre.
+              Explicaciones y recursos para orientarte, sin sustituir una valoración profesional.
             </p>
           </div>
         </div>
@@ -187,7 +187,7 @@ const breadcrumbData = [
                 <div class="flex items-center gap-3 mb-4">
                   <span class="text-label-sm text-olive">{post.category}</span>
                   <span class="w-1 h-1 rounded-full bg-taupe"></span>
-                  <span class="text-label-sm text-charcoal">{post.date}</span>
+                  <span class="text-label-sm text-charcoal">{post.reviewStatus === 'pending' ? 'Pendiente de revisión' : post.date}</span>
                 </div>
                 
                 {/* Título */}

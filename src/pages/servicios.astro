@@ -16,11 +16,11 @@ import evaluacion from '../assets/evaluacion.avif';
 import cognitiva from '../assets/estimulacion-cognitiva.avif';
 import { SITE_URL } from '../config/site';
 import { serviceOffers } from '../data/business';
-import { approvedServiceLandingPages } from '../data/serviceLandings';
+import { serviceLandingPages } from '../data/serviceLandings';
 
-const title = 'Servicios y tarifas de psicología en Córdoba | Mata Cala';
+const title = 'Servicios de psicología en Córdoba: terapias y tarifas | Mata Cala';
 const description =
-  'Terapia individual y estimulación cognitiva a domicilio en Córdoba, además de atención presencial y online. Apoyo a personas mayores y cuidadores.';
+  'Consulta servicios y tarifas de psicología en Córdoba: terapia individual, de pareja y familiar, evaluación neuropsicológica y estimulación cognitiva.';
 const keywords =
   'terapia individual córdoba, terapia de pareja córdoba, terapia familiar córdoba, evaluación neuropsicológica córdoba, estimulación cognitiva mayores, psicólogo online';
 
@@ -33,15 +33,15 @@ const serviceImages: Record<string, ImageMetadata> = {
 };
 
 const serviceAlts: Record<string, string> = {
-  individual: 'Sesión de terapia individual en Córdoba',
-  pareja: 'Sesión de terapia de pareja en Córdoba',
-  familiar: 'Sesión de terapia familiar en Córdoba',
-  evaluacion: 'Evaluación neuropsicológica en consulta',
-  cognitiva: 'Estimulación cognitiva con personas mayores',
+  individual: 'Espacio preparado para una sesión individual, imagen ilustrativa',
+  pareja: 'Dos sillas en un espacio de conversación, imagen ilustrativa',
+  familiar: 'Espacio preparado para una conversación familiar, imagen ilustrativa',
+  evaluacion: 'Material de evaluación psicológica, imagen ilustrativa',
+  cognitiva: 'Material para actividades cognitivas, imagen ilustrativa',
 };
 
 const serviceDetailUrls: Record<string, string> = Object.fromEntries(
-  approvedServiceLandingPages.map((page) => [page.serviceId, `/servicios/${page.slug}/`]),
+  serviceLandingPages.map((page) => [page.serviceId, `/servicios/${page.slug}/`]),
 );
 
 const additionalServiceCandidates = [
@@ -61,7 +61,7 @@ const additionalServiceCandidates = [
   },
 ];
 const additionalServices = additionalServiceCandidates.filter((service) =>
-  approvedServiceLandingPages.some((page) => service.href === `/servicios/${page.slug}/`),
+  serviceLandingPages.some((page) => service.href === `/servicios/${page.slug}/`),
 );
 
 const serviceContent: Record<string, {
@@ -81,7 +81,7 @@ const serviceContent: Record<string, {
   },
   familiar: {
     subtitle: 'Roles, límites y convivencia',
-    quote: 'Cuando un conflicto se repite, toda la familia lo nota. Trabajamos qué mantiene el problema y cómo cambiar la forma de relacionarse, sin buscar un único culpable.',
+    quote: 'Cuando un conflicto se repite, afecta a la convivencia. Exploramos qué dinámicas intervienen y qué límites o acuerdos pueden tener sentido para la familia, sin buscar un único culpable.',
     approach: ['Perspectiva sistémica', 'Límites y acuerdos', 'Pautas para casa']
   },
   evaluacion: {
@@ -154,9 +154,9 @@ const faqSchemaData = faqs.map(faq => ({
         <PageHeader
           id="services-heading"
           label="Servicios"
-          title="Psicología en Córdoba,"
-          highlight="presencial y online"
-          description="Terapia individual, de pareja y familiar, evaluación neuropsicológica y estimulación cognitiva. La terapia individual y la estimulación pueden realizarse a domicilio en Córdoba. Atención a personas mayores y cuidadores."
+          title="Servicios de psicología"
+          highlight="en Córdoba"
+          description="Conoce las modalidades, duración y tarifas de terapia individual, de pareja y familiar, evaluación neuropsicológica y estimulación cognitiva. Algunas atenciones también pueden realizarse online o a domicilio."
         >
           <!-- Navegación tipo índice -->
           <div class="flex flex-wrap gap-x-8 gap-y-4 mt-16">

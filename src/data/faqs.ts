@@ -6,7 +6,7 @@ export interface FAQ {
 export const faqs: FAQ[] = [
   {
     question: "¿Cuánto cuesta una sesión de psicología en Córdoba?",
-    answer: "La sesión individual cuesta 60 € (50 minutos); la de pareja, 70 € (60 minutos); y la familiar, 80 € (75 minutos). La evaluación neuropsicológica se presupuesta según su alcance. Consulta el coste de la primera sesión y las condiciones antes de reservar."
+    answer: "La tarifa publicada es de 60 € por sesión individual (50 minutos), 70 € por sesión de pareja (60 minutos) y 80 € por sesión familiar (75 minutos). La evaluación neuropsicológica y la estimulación cognitiva se presupuestan según el alcance. Confirma la tarifa y las condiciones antes de reservar."
   },
   {
     question: "¿Los seguros médicos o mutuas cubren la psicología?",
@@ -57,8 +57,8 @@ export const faqs: FAQ[] = [
     answer: "Sí. También puedes consultar por orientación y apoyo psicológico ante las dificultades asociadas al cuidado. El formato se valora según cada situación y, si participa la persona mayor, se respetan su privacidad y sus preferencias."
   },
   {
-    question: "¿Cómo puedo pedir cita con la psicóloga en Córdoba?",
-    answer: "Puedes contactarme por teléfono (697 733 060) o por email (mangelesmatacala@hotmail.com). Te indicaré disponibilidad y los pasos para una primera sesión, donde valoramos juntos si la terapia puede ayudarte."
+    question: "¿Cómo puedo consultar disponibilidad?",
+    answer: "Puedes llamar al 697 733 060, escribir por WhatsApp o enviar un email a mangelesmatacala@hotmail.com. Te indicaré horarios y los pasos para una primera sesión. No incluyas información clínica sensible en el primer mensaje."
   }
 ];
 

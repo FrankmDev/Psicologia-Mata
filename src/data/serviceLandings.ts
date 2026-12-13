@@ -313,7 +313,7 @@ export const serviceLandingPages: ServiceLandingPage[] = [
     ],
     faqs: [
       { question: '¿Qué pasa en la primera sesión?', answer: 'Se conversa sobre lo que te trae, el contexto y tus expectativas. También puedes conocer la forma de trabajo y decidir con calma si quieres continuar.' },
-      { question: '¿Cuánto cuesta la terapia individual?', answer: 'La tarifa publicada actualmente es de 60 € por sesión de 50 minutos. Confirma el importe al solicitar cita.' },
+      { question: '¿Cuánto cuesta la terapia individual?', answer: 'La tarifa publicada actualmente es de 60 € por sesión de 50 minutos. Confirma el importe al consultar disponibilidad.' },
       { question: '¿La primera sesión es gratuita?', answer: 'La web no indica una tarifa distinta para la primera sesión. La tarifa individual publicada es de 60 € por 50 minutos; confirma el importe al contactar.' },
       { question: '¿Puedo elegir sesiones online o a domicilio?', answer: 'Sí. Se ofrece terapia online y terapia individual a domicilio en Córdoba. La conveniencia y disponibilidad de cada modalidad se hablan contigo antes de empezar.' }
     ],

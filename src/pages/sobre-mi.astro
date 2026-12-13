@@ -6,13 +6,13 @@ import PageHeader from '../components/PageHeader.astro';
 import CTASection from '../components/CTASection.astro';
 import Schema from '../components/Schema.astro';
 import { Image } from 'astro:assets';
-import mariaAngelesMata from '../assets/maria-angeles-mata.jpeg';
+import mariaAngelesMata from '../assets/maria-angeles-mata-about.jpeg';
 import { aboutCredentials, personData } from '../data/business';
 import { SITE_URL } from '../config/site';
 
 const title = 'Sobre mí | Psicóloga sanitaria en Córdoba | María Ángeles Mata';
 const description =
-  'Conoce a María Ángeles Mata en Córdoba. Atención a personas mayores y cuidadores; terapia individual y estimulación cognitiva a domicilio.';
+  'Conoce a María Ángeles Mata Cala, psicóloga general sanitaria colegiada AN 12177. Formación, servicios y atención presencial en Córdoba y online.';
 const keywords =
   'maría ángeles mata, psicóloga córdoba, psicóloga general sanitaria, colegiada AN 12177, neuropsicología córdoba, gerontología';
 
@@ -44,7 +44,7 @@ const breadcrumbData = [
           label="Sobre mí"
           title="María Ángeles Mata,"
           highlight="psicóloga en Córdoba"
-          description="Psicóloga general sanitaria colegiada AN 12177. Terapia individual, de pareja y familiar, evaluación neuropsicológica y estimulación cognitiva, presencial en Córdoba y online."
+          description="Soy psicóloga general sanitaria colegiada AN 12177. Atiendo a personas adultas, parejas y familias; también trabajo con personas mayores y quienes las cuidan."
         />
       </div>
     </section>
@@ -53,7 +53,7 @@ const breadcrumbData = [
       <div class="container-editorial">
         <div class="max-w-4xl mx-auto text-center mb-20 lg:mb-32">
           <h2 id="about-heading" class="title-section">
-            "Un espacio para entender lo que te ocurre y trabajar objetivos concretos, con rigor profesional y sin tener que aparentar que todo va bien."
+            Un espacio para entender qué te ocurre y acordar objetivos, con rigor profesional y sin tener que aparentar que todo va bien.
           </h2>
         </div>
 
@@ -65,14 +65,14 @@ const breadcrumbData = [
               <div class="img-reveal-wrapper flex-1 rounded-[30px] overflow-hidden z-10 relative shadow-2xl shadow-ink/5">
                 <Image
                   src={mariaAngelesMata}
-                  alt="María Ángeles Mata - Psicóloga en Córdoba"
+                  alt="Retrato de María Ángeles Mata Cala, psicóloga general sanitaria en Córdoba"
                   width={500}
                   densities={[1.5, 2]}
                   sizes="(min-width: 1024px) 448px, 82vw"
                   loading="lazy"
                   quality={85}
                   format="webp"
-                  class="w-full h-full object-cover filter grayscale-[20%] sepia-[15%] brightness-105"
+                  class="w-full h-full object-cover"
                   style="min-height: 100%; aspect-ratio: 3/4;"
                 />
               </div>
@@ -83,10 +83,10 @@ const breadcrumbData = [
             <div>
               <div class="space-y-6 mb-12">
                 <p class="text-body-sm">
-                  Soy María Ángeles Mata Cala, psicóloga general sanitaria (AN 12177). Trabajo con adultos, parejas y familias ante ansiedad, conflictos o cambios vitales.
+                  Soy María Ángeles Mata Cala, psicóloga general sanitaria colegiada AN 12177. Atiendo a personas adultas, parejas y familias ante ansiedad, conflictos y cambios vitales.
                 </p>
                 <p class="text-body-sm">
-                  Mi formación en neuropsicología, deterioro cognitivo y gerontología sostiene un foco especial en el bienestar de las personas mayores y de quienes las cuidan. Ofrezco terapia individual y estimulación cognitiva también a domicilio en Córdoba, además de evaluación cuando está indicada.
+                  Mi formación en neuropsicología y gerontología me permite atender también a personas mayores y orientar a quienes las cuidan. La terapia individual y la estimulación cognitiva pueden realizarse a domicilio en Córdoba; la modalidad se acuerda según cada situación.
                 </p>
               </div>
 
@@ -111,7 +111,7 @@ const breadcrumbData = [
             </div>
 
             <div>
-              <a href="/contacto/" class="btn btn-sage">Solicitar una cita</a>
+              <a href="/contacto/" class="btn btn-sage">Consultar disponibilidad</a>
             </div>
           </div>
         </div>

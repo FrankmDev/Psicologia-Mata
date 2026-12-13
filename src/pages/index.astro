@@ -5,7 +5,7 @@ import Footer from '../components/Footer.astro';
 import Schema from '../components/Schema.astro';
 import TherapyProcess from '../components/TherapyProcess.astro';
 import { Image } from 'astro:assets';
-import mariaAngelesMata from '../assets/maria-angeles-mata.jpeg';
+import mariaAngelesMata from '../assets/maria-angeles-mata-about.jpeg';
 import psicologia from '../assets/psicologia.avif';
 import terapiaMesa from '../assets/terapia.avif';
 import Services from '../sections/home/Services.astro';
@@ -17,7 +17,7 @@ import { SITE_URL } from '../config/site';
 
 const title = 'Psicóloga en Córdoba y online | María Ángeles Mata Cala';
 const description =
-  'Psicóloga en Córdoba y online. Terapia individual y estimulación cognitiva a domicilio; apoyo a mayores y cuidadores, además de terapia de pareja y familiar.';
+  'Psicóloga general sanitaria en Córdoba y online (AN 12177). Terapia individual, de pareja y familiar; atención a mayores y apoyo a cuidadores.';
 const keywords =
   'psicóloga córdoba, psicólogo córdoba, terapia online córdoba, terapia de pareja córdoba, ansiedad, autoestima, evaluación neuropsicológica, estimulación cognitiva';
 
@@ -110,7 +110,7 @@ const values = [
 
             <div class="max-w-xl pl-0 md:pl-8 border-l border-transparent md:border-border-strong mb-12">
               <p class="text-lead" data-reveal data-reveal-delay="400">
-                Soy María Ángeles Mata Cala. Acompaño a personas adultas, parejas y familias en terapia presencial y online. La terapia individual y la estimulación cognitiva también pueden realizarse a domicilio en Córdoba; atiendo además a personas mayores y a quienes las cuidan.
+                Soy María Ángeles Mata Cala, psicóloga general sanitaria. Atiendo a personas adultas, parejas y familias en Córdoba y online. La terapia individual y la estimulación cognitiva también pueden realizarse a domicilio.
               </p>
             </div>
 
@@ -189,7 +189,7 @@ const values = [
             <span class="label-section">María Ángeles Mata</span>
           </div>
           <h2 class="title-section mt-8" data-reveal data-reveal-delay="100">
-            "Un espacio para entender lo que te ocurre y trabajar objetivos concretos, con rigor profesional y sin tener que aparentar que todo va bien."
+            Un espacio para entender qué te ocurre y acordar objetivos, con rigor profesional y sin tener que aparentar que todo va bien.
           </h2>
         </div>
 
@@ -201,13 +201,13 @@ const values = [
               <div class="img-reveal-wrapper flex-1 rounded-[30px] overflow-hidden z-10 relative shadow-2xl shadow-ink/5">
                 <Image
                   src={mariaAngelesMata}
-                  alt="María Ángeles Mata, psicóloga general sanitaria en Córdoba"
+                  alt="Retrato de María Ángeles Mata Cala, psicóloga general sanitaria en Córdoba"
                   width={500}
                   densities={[1.5, 2]}
                   loading="lazy"
                   quality={85}
                   format="webp"
-                  class="w-full h-full object-cover filter grayscale-[20%] sepia-[15%] brightness-105 transition-all duration-1000 hover:grayscale-0 hover:scale-105"
+                  class="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
                   style="min-height: 100%; aspect-ratio: 3/4;"
                 />
               </div>
@@ -265,7 +265,7 @@ const values = [
             </div>
 
             <div>
-              <a href="/contacto/" class="btn btn-sage">Solicitar una cita</a>
+                <a href="/contacto/" class="btn btn-sage">Consultar disponibilidad</a>
             </div>
           </div>
         </div>
@@ -458,7 +458,7 @@ const values = [
           </div>
           <div class="flex items-end lg:justify-end" data-reveal data-reveal-delay="100">
             <p class="text-body-sm max-w-sm lg:text-right border-t border-olive/40 pt-5">
-              Precios, modalidad, confidencialidad y primera sesión: lo esencial antes de pedir cita.
+              Precios, modalidad, confidencialidad y primera sesión: lo esencial antes de contactar.
             </p>
           </div>
         </div>

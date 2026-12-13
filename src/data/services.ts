@@ -14,8 +14,8 @@ export const services: Service[] = [
     id: "individual",
     number: "01",
     title: "Terapia Individual",
-    shortDescription: "Ansiedad, estrés, autoestima o cambios vitales. Terapia presencial, online o a domicilio en Córdoba, con objetivos ajustados a tu situación.",
-    description: "Espacio confidencial para trabajar ansiedad, estrés, estado de ánimo, autoestima y procesos de cambio. Definimos objetivos, usamos técnicas basadas en la evidencia y revisamos avances. En consulta, online o a domicilio en Córdoba.",
+    shortDescription: "Ansiedad, estrés, autoestima o cambios vitales. Atención presencial, online o a domicilio en Córdoba, según disponibilidad y adecuación.",
+    description: "Un espacio para abordar ansiedad, estado de ánimo, autoestima y cambios vitales. Se valoran las necesidades, se acuerdan objetivos y se revisa el proceso. Atención en consulta, online o a domicilio en Córdoba.",
     approaches: ["TCC", "ACT y mindfulness", "Consulta, online o a domicilio"],
     duration: "50 minutos",
     iconName: "user"
@@ -24,8 +24,8 @@ export const services: Service[] = [
     id: "pareja",
     number: "02",
     title: "Terapia de Pareja",
-    shortDescription: "¿Habláis pero no os entendéis? Trabajamos la comunicación, los conflictos repetidos y la distancia emocional sin buscar culpables.",
-    description: "Cuando la comunicación se rompe, la distancia crece. Trabajamos el patrón que os atrapa, la escucha y los acuerdos posibles, sin decidir por vosotros si la relación debe continuar. Sesiones presenciales en Córdoba u online.",
+    shortDescription: "Para abordar conversaciones que terminan en discusión, distancia emocional o desacuerdos que se repiten.",
+    description: "Se exploran los conflictos que se repiten, las formas de comunicación y los acuerdos posibles, sin decidir por vosotros si la relación debe continuar. Sesiones presenciales en Córdoba u online.",
     approaches: ["Pautas de comunicación", "Gestión de conflictos", "Acuerdos concretos"],
     duration: "60 minutos",
     iconName: "users"
@@ -34,8 +34,8 @@ export const services: Service[] = [
     id: "familiar",
     number: "03",
     title: "Terapia Familiar",
-    shortDescription: "Cuando el conflicto familiar se repite, todos lo notan. Trabajamos roles, límites y comunicación para recuperar un funcionamiento más sano.",
-    description: "La familia es un sistema donde todo está conectado. Abordamos las dinámicas familiares desde una perspectiva sistémica, ayudando a cada miembro a comprender su papel y a construir un ambiente más saludable. Presencial y online.",
+    shortDescription: "Un espacio para hablar de conflictos, convivencia, roles y límites que afectan a la familia.",
+    description: "La terapia familiar explora cómo se relacionan sus integrantes y qué cambios o acuerdos podrían ayudar a abordar el motivo de consulta. La participación y los objetivos se valoran con la familia. Atención presencial y online.",
     approaches: ["Perspectiva sistémica", "Límites y acuerdos", "Pautas para casa"],
     duration: "75 minutos",
     iconName: "home"
@@ -44,8 +44,8 @@ export const services: Service[] = [
     id: "evaluacion",
     number: "04",
     title: "Evaluación Neuropsicológica",
-    shortDescription: "¿Notas cambios en memoria, atención o concentración? Valoramos qué ocurre y qué pasos pueden ayudar, con informe cuando se acuerda.",
-    description: "Valoración con entrevista y pruebas seleccionadas según el motivo: memoria, atención, concentración u otras funciones cognitivas. Permite orientar los siguientes pasos e incluye informe según el alcance acordado. Presencial y, cuando procede, online.",
+    shortDescription: "Valoración de cambios en memoria, atención u otras funciones, con pruebas seleccionadas según el motivo.",
+    description: "La evaluación incluye entrevista y pruebas seleccionadas según la pregunta de consulta. Describe el funcionamiento cognitivo y orienta siguientes pasos; el informe y su alcance se acuerdan previamente. Presencial y online cuando procede.",
     approaches: ["Entrevista y pruebas", "Informe acordado", "Orientación"],
     duration: "90-120 minutos",
     iconName: "brain"
@@ -55,7 +55,7 @@ export const services: Service[] = [
     number: "05",
     title: "Estimulación Cognitiva",
     shortDescription: "Actividades cognitivas para personas mayores, online o a domicilio en Córdoba, adaptadas a sus intereses y ritmo.",
-    description: "Actividades cognitivas adaptadas a cada persona, online o a domicilio en Córdoba. Se trabajan memoria, atención y orientación con materiales ajustados a sus intereses y un seguimiento acordado.",
+    description: "Actividades para trabajar memoria, atención u orientación, adaptadas a los intereses y al ritmo de la persona. Modalidad online o a domicilio en Córdoba, con objetivos y seguimiento acordados.",
     approaches: ["Online o domicilio", "Materiales adaptados", "Seguimiento"],
     duration: "45-60 minutos",
     iconName: "sparkles"

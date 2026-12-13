@@ -2,8 +2,7 @@
 import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
-import { blogPosts, blogPostsList, getBlogSitemapEntries, getCategorySitemapEntries, getIndexableCategoryPaths, getLatestPostModifiedDate } from './src/data/blog.ts';
-import { pendingServiceLandingPaths } from './src/data/serviceLandings.ts';
+import { blogPostsList, getBlogSitemapEntries, getCategorySitemapEntries, getIndexableCategoryPaths, getLatestPostModifiedDate } from './src/data/blog.ts';
 
 // https://astro.build/config
 const SITE = 'https://matacalapsicologia.es';
@@ -15,13 +14,6 @@ const blogSitemapByPath = new Map(
 const categorySitemapByPath = new Map(
   getCategorySitemapEntries().map((entry) => [entry.path, entry.lastmod]),
 );
-
-const pendingEditorialPaths = new Set([
-  ...pendingServiceLandingPaths,
-  ...Object.values(blogPosts)
-    .filter((post) => post.reviewStatus === 'pending')
-    .map((post) => `/blog/${post.slug}/`),
-]);
 
 /** Categorías con un solo artículo: navegables, pero no indexables ni en sitemap. */
 const indexableCategoryPaths = new Set(getIndexableCategoryPaths());
@@ -43,7 +35,7 @@ export default defineConfig({
         const isNotFoundPage = pathname === '/404' || pathname === '/404/';
         const isThinCategory =
           pathname.startsWith('/blog/categoria/') && !indexableCategoryPaths.has(pathname);
-        return !isNotFoundPage && !pendingEditorialPaths.has(pathname) && !isThinCategory;
+        return !isNotFoundPage && !isThinCategory;
       },
       serialize(item) {
         const pathname = new URL(item.url).pathname;

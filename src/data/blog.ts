@@ -42,10 +42,10 @@ const existingBlogPosts: Record<string, BlogPost> = {
     reviewStatus: 'approved',
     slug: "cuando-ir-al-psicologo",
     title: "Cuándo ir al psicólogo: señales, mitos y qué esperar en la primera sesión",
-    seoTitle: "Cuándo ir al psicólogo: señales, mitos y qué esperar",
-    seoDescription: "¿Cuándo ir al psicólogo? Señales, mitos y qué ocurre en la primera sesión. Guía clara para decidir con confianza. Consulta en Córdoba y online.",
+    seoTitle: "Cuándo ir al psicólogo: señales y primera sesión",
+    seoDescription: "Señales para valorar una consulta psicológica, qué ocurre en la primera sesión y cómo elegir profesional. Información clara para Córdoba y online.",
     keywords: "cuando ir al psicologo, señales ir al psicologo, necesito un psicologo, primera sesion psicologo, primera consulta psicologica, cuando pedir ayuda psicologica, mitos psicologia, valoracion psicologica, psicologo cordoba, psicologa cordoba, psicologo cerca de mi, terapia psicologica cordoba",
-    excerpt: "Si llevas tiempo preguntándote si necesitas un psicólogo, este artículo te ayuda a leer las señales con calma, desmontar mitos habituales y saber qué esperar antes de dar el paso.",
+    excerpt: "Si dudas sobre cuándo consultar, revisa cómo influye el malestar en tu día a día, qué puedes esperar de la primera sesión y qué conviene preguntar antes de elegir profesional.",
     date: "3 Agosto 2026",
     modifiedDate: "5 Noviembre 2026",
     dateShort: "3 Ago",
@@ -87,7 +87,7 @@ const existingBlogPosts: Record<string, BlogPost> = {
       }
     ],
     content: `
-      <p>Si estás leyendo esto, probablemente ya llevas un tiempo preguntándote si necesitas un psicólogo. No porque no lo intuyas, sino porque dudas de si es “suficientemente grave”, si es el momento adecuado o si pedir ayuda significa admitir una debilidad. Muchas personas llegan a consulta después de meses —a veces años— posponiendo esa conversación. La realidad es otra: una valoración psicológica es un acto de cuidado, no de fracaso. Y cuanto antes se entiende qué está pasando, más opciones suele haber para recuperar bienestar, claridad y calidad de vida.</p>
+      <p>Si el malestar ocupa buena parte del día, afecta al sueño, el trabajo o las relaciones, o te lleva a evitar actividades, puedes pedir una valoración sin esperar a una crisis. Esta guía explica señales que merece la pena atender, qué suele ocurrir en la primera sesión y qué preguntar antes de elegir profesional. Ninguna señal aislada permite hacer un diagnóstico.</p>
 
       <figure class="article-figure--bleed">
         <img src="${terapia.src}" width="${terapia.width}" height="${terapia.height}" alt="Espacio de consulta psicológica tranquilo para una primera sesión de terapia" loading="lazy" />
@@ -339,7 +339,7 @@ const existingBlogPosts: Record<string, BlogPost> = {
 
       <div class="article-cta">
         <p>¿Te reconoces en alguna de estas señales?</p>
-        <p>Si llevas tiempo dándole vueltas, puedes solicitar una cita para hablar de lo que te ocurre y conocer el encuadre de la terapia, presencial en Córdoba u online.</p>
+        <p>Si quieres hablar de tu situación y conocer el encuadre, puedes consultar disponibilidad por teléfono, WhatsApp o email. La atención puede ser presencial en Córdoba u online, según el servicio y la adecuación del formato.</p>
         <a href="/contacto/">Consultar disponibilidad</a>
       </div>
 
@@ -401,10 +401,10 @@ const existingBlogPosts: Record<string, BlogPost> = {
     reviewStatus: 'approved',
     slug: "ansiedad-personas-mayores",
     title: "Ansiedad en personas mayores: señales, causas y cómo ayudar",
-    seoTitle: "Ansiedad en personas mayores: síntomas y tratamiento psicológico",
-    seoDescription: "Ansiedad en personas mayores: síntomas, causas, señales de alarma y tratamiento psicológico. Guía profesional para mayores y familias.",
+    seoTitle: "Ansiedad en personas mayores: señales y cómo ayudar",
+    seoDescription: "Cómo reconocer ansiedad en personas mayores, qué cambios observar y cómo puede apoyar la familia. Incluye cuándo consultar y cuándo buscar atención urgente.",
     keywords: "ansiedad en personas mayores, ansiedad mayores, sintomas ansiedad ancianos, ansiedad tercera edad, psicologia mayores cordoba, terapia ansiedad mayores",
-    excerpt: "La ansiedad en la vejez no siempre aparece como nerviosismo evidente. A veces se expresa como insomnio, quejas físicas, irritabilidad, miedo a salir o preocupación constante por la salud.",
+    excerpt: "En personas mayores, el malestar puede expresarse como preocupación, evitación o cambios en el sueño y la actividad. Aprende qué observar y cuándo consultar.",
     date: "11 Junio 2026",
     modifiedDate: "5 Noviembre 2026",
     dateShort: "11 Jun",
@@ -688,10 +688,10 @@ const existingBlogPosts: Record<string, BlogPost> = {
     reviewStatus: 'approved',
     slug: "atencion-plena-mindfulness-psicologia",
     title: "Atención plena: qué es, para qué sirve y cómo integrarla en terapia",
-    seoTitle: "Atención plena y mindfulness: guía psicológica profesional",
-    seoDescription: "Guía psicológica sobre atención plena y mindfulness: beneficios, límites, ejercicios prácticos y cuándo trabajarlo en terapia presencial u online.",
+    seoTitle: "Mindfulness: qué es, ejercicios y límites de la práctica",
+    seoDescription: "Qué es la atención plena o mindfulness, algunos ejercicios para empezar, qué límites tiene la práctica y cuándo puede integrarse en terapia.",
     keywords: "atencion plena, mindfulness psicologia, mindfulness terapia, meditacion psicologia, tecnicas mindfulness, psicologo cordoba",
-    excerpt: "La atención plena no consiste en dejar la mente en blanco. Es aprender a relacionarte de otra manera con tus pensamientos, emociones y sensaciones para responder con más claridad.",
+    excerpt: "La atención plena no busca dejar la mente en blanco. Esta guía explica qué significa mindfulness, cómo probar ejercicios sencillos y qué límites conviene conocer.",
     date: "11 Junio 2026",
     modifiedDate: "5 Noviembre 2026",
     dateShort: "11 Jun",
@@ -809,8 +809,8 @@ const existingBlogPosts: Record<string, BlogPost> = {
       <p>El criterio profesional es fundamental: no todas las personas se benefician de los mismos ejercicios, y algunas necesitan primero estabilización, psicoeducación o intervención más estructurada. La práctica debe estar al servicio del objetivo terapéutico, no convertirse en una obligación más que cumplir.</p>
 
       <div class="article-cta">
-        <p>¿Quieres aprender a regularte sin pelearte contigo?</p>
-        <p>Si la ansiedad, el estrés o la autocrítica están ocupando demasiado espacio, podemos valorar qué herramientas tienen sentido para tu caso. Atiendo en consulta presencial en Córdoba y también en formato online.</p>
+        <p>¿Quieres saber si la atención plena puede encajar contigo?</p>
+        <p>Puedes consultar cómo se trabaja y valorar si estas herramientas son adecuadas para tu situación. La atención puede ser presencial en Córdoba u online, según el servicio y el caso.</p>
         <a href="/contacto/">Consultar disponibilidad</a>
       </div>
 
@@ -840,17 +840,17 @@ const existingBlogPosts: Record<string, BlogPost> = {
     reviewStatus: 'approved',
     slug: "ansiedad-persistente-tratamiento-psicologico",
     title: "Ansiedad persistente: cómo reconocerla y qué opciones de tratamiento existen",
-    seoTitle: "Ansiedad persistente y tratamiento psicológico en Córdoba",
-    seoDescription: "Síntomas, evaluación y tratamiento psicológico de la ansiedad. Consulta presencial en Córdoba y terapia online con enfoque basado en evidencia.",
+    seoTitle: "Ansiedad persistente: señales, tratamiento y cuándo consultar",
+    seoDescription: "Cómo distinguir la ansiedad persistente de una respuesta puntual, qué opciones de atención existen y cuándo pedir una valoración profesional.",
     keywords: "ansiedad persistente, tratamiento ansiedad, terapia ansiedad cordoba, trastorno ansiedad, psicologo ansiedad, terapia cognitivo conductual ansiedad",
-    excerpt: "No toda ansiedad necesita terapia, pero cuando empieza a ocupar demasiado espacio en tu vida conviene entender qué está pasando y qué abordajes tienen más respaldo científico.",
+    excerpt: "No toda ansiedad requiere tratamiento. Si se mantiene o limita tu vida, una valoración puede ayudarte a entender qué ocurre y qué opciones tienes.",
     date: "26 Mayo 2026",
     dateShort: "26 May",
     readTime: "11 min",
     category: "Ansiedad",
     image: terapiaIndividual,
     content: `
-      <p>Sentir ansiedad no significa estar haciendo algo mal. La ansiedad es una respuesta humana normal ante la incertidumbre, la presión o el peligro. El problema aparece cuando deja de ser una señal puntual y se convierte en un estado casi permanente: cuesta descansar, el cuerpo vive en alerta y la mente no desconecta. En ese punto, una evaluación psicológica ayuda a diferenciar entre estrés esperable, ansiedad clínica y otros problemas que pueden parecerse mucho entre sí.<sup><a href="#ref-1">1</a></sup><sup><a href="#ref-2">2</a></sup></p>
+      <p>Sentir ansiedad no significa estar haciendo algo mal. Es una respuesta humana ante la incertidumbre, la presión o el peligro. Cuando se mantiene, puede afectar al descanso, la concentración o las actividades cotidianas. Una valoración profesional puede explorar el contexto y considerar si se trata de ansiedad u otra situación con síntomas parecidos.<sup><a href="#ref-1">1</a></sup><sup><a href="#ref-2">2</a></sup></p>
 
       <figure class="article-figure--bleed">
         <img src="${psicologia.src}" width="${psicologia.width}" height="${psicologia.height}" alt="Consulta de psicología para trabajar la ansiedad" loading="lazy" />
@@ -988,7 +988,7 @@ const existingBlogPosts: Record<string, BlogPost> = {
 
       <div class="article-cta">
         <p>¿Cuándo pedir ayuda profesional?</p>
-        <p>Si la ansiedad te está quitando sueño, energía, concentración o libertad para hacer vida normal, merece una valoración seria. Si buscas una psicóloga para ansiedad en Córdoba o prefieres trabajar online, el objetivo no es solo “aguantar mejor”, sino entender el patrón y reducirlo de forma estable.</p>
+        <p>Si la ansiedad persistente afecta a tu descanso, concentración o actividades cotidianas, puedes consultar para conocer qué opciones hay. La atención puede ser presencial en Córdoba u online, según el servicio y la adecuación del formato.</p>
         <a href="/contacto/">Consultar disponibilidad</a>
       </div>
 
@@ -1007,17 +1007,17 @@ const existingBlogPosts: Record<string, BlogPost> = {
     reviewStatus: 'approved',
     slug: "terapia-de-pareja-cuando-empezar",
     title: "Terapia de pareja: cuándo empezar, qué esperar y qué dice la evidencia",
-    seoTitle: "Terapia de pareja en Córdoba: cuándo empezar y cómo puede ayudar",
-    seoDescription: "Artículo profesional sobre terapia de pareja: señales de alarma, objetivos, límites y evidencia científica. Atención presencial en Córdoba y sesiones online.",
+    seoTitle: "Terapia de pareja: cuándo empezar y qué esperar",
+    seoDescription: "Cuándo consultar en pareja, cómo se plantea el proceso y en qué situaciones las sesiones conjuntas pueden no ser adecuadas. Atención en Córdoba y online.",
     keywords: "terapia de pareja, terapia pareja cordoba, cuando empezar terapia pareja, psicologo parejas cordoba, problemas de pareja, terapia pareja online",
-    excerpt: "La terapia de pareja no sirve para decidir quién tiene razón. Sirve para entender el patrón que os atrapa, bajar la escalada y recuperar una forma de hablar que no os desgaste más.",
+    excerpt: "Si los mismos conflictos se repiten o cuesta hablar sin discutir, la terapia puede ayudar a valorar qué está pasando y si el trabajo conjunto es adecuado.",
     date: "19 Mayo 2026",
     dateShort: "19 May",
     readTime: "12 min",
     category: "Relaciones",
     image: terapiaPareja,
     content: `
-      <p>Muchas parejas esperan demasiado antes de pedir ayuda. No llegan cuando “hay un problema”, sino cuando ya acumulan meses o años de discusiones repetidas, distancia emocional, distanciamiento sexual, resentimiento o sensación de convivencia en piloto automático. La terapia de pareja no es un juicio ni una negociación improvisada: es un espacio clínico para observar el patrón relacional, entender qué lo mantiene y ensayar maneras más seguras y efectivas de vincularse.<sup><a href="#ref-a">1</a></sup><sup><a href="#ref-b">2</a></sup></p>
+      <p>Si los mismos conflictos se repiten, cuesta abordar temas importantes o ha aumentado la distancia, podéis valorar una consulta de pareja. El objetivo no es decidir quién tiene razón, sino comprender cómo se desarrolla el conflicto y comprobar si el trabajo conjunto es adecuado para vuestra situación.<sup><a href="#ref-a">1</a></sup><sup><a href="#ref-b">2</a></sup></p>
 
       <figure class="article-figure--bleed">
         <img src="${terapiaPareja2.src}" width="${terapiaPareja2.width}" height="${terapiaPareja2.height}" alt="Pareja en un proceso de terapia" loading="lazy" />
@@ -1068,7 +1068,7 @@ const existingBlogPosts: Record<string, BlogPost> = {
 
       <h2>Qué dice la evidencia científica</h2>
 
-      <p>La buena noticia es que la terapia de pareja cuenta con un respaldo empírico cada vez más robusto. Las revisiones sistemáticas y metaanálisis publicados en revistas científicas muestran mejoras relevantes en satisfacción relacional, comunicación y reducción del malestar de pareja.<sup><a href="#ref-a">1</a></sup><sup><a href="#ref-b">2</a></sup><sup><a href="#ref-c">3</a></sup></p>
+      <p>Las revisiones y estudios sobre terapia de pareja informan mejoras promedio en satisfacción relacional y malestar en las parejas participantes. Esos resultados describen grupos y no permiten anticipar qué ocurrirá en un caso concreto; el encaje depende de la situación, la seguridad y los objetivos acordados.<sup><a href="#ref-a">1</a></sup><sup><a href="#ref-b">2</a></sup><sup><a href="#ref-c">3</a></sup></p>
 
       <div class="article-grid article-grid--3">
         <div class="article-card">
@@ -1135,7 +1135,7 @@ const existingBlogPosts: Record<string, BlogPost> = {
 
       <div class="article-cta">
         <p>¿Cuándo tiene sentido consultar?</p>
-        <p>Si notáis que os queréis pero no conseguís entenderos, o si una crisis os ha dejado sin forma útil de hablar, una valoración profesional puede orientaros. Si estáis buscando terapia de pareja en Córdoba, presencial u online, el primer objetivo no es forzar acuerdos rápidos, sino entender si todavía hay base para trabajar y cómo hacerlo bien.</p>
+        <p>Si los conflictos se repiten o cuesta conversar sobre temas importantes, podéis consultar para conocer el encuadre y valorar si el trabajo conjunto es adecuado. La atención puede ser presencial en Córdoba u online, según la situación.</p>
         <a href="/contacto/">Consultar disponibilidad para terapia de pareja</a>
       </div>
 
@@ -1154,17 +1154,17 @@ const existingBlogPosts: Record<string, BlogPost> = {
     reviewStatus: 'approved',
     slug: "beneficios-terapia-individual",
     title: "Beneficios de la terapia individual: cómo puede ayudar y qué esperar",
-    seoTitle: "Terapia individual en Córdoba: beneficios y qué esperar",
-    seoDescription: "Beneficios de la terapia individual explicados con claridad: qué ocurre en sesión, para quién sirve y qué puedes esperar. Psicóloga en Córdoba y online.",
+    seoTitle: "Terapia individual: beneficios, proceso y primera sesión",
+    seoDescription: "Qué se trabaja en terapia individual, para quién puede ser útil y qué ocurre al empezar. Consulta presencial en Córdoba y modalidad online.",
     keywords: "terapia individual, beneficios terapia psicologica, psicologo individual cordoba, terapia psicologica cordoba, primera sesion psicologo, psicologa cordoba online",
-    excerpt: "La terapia individual no consiste en recibir consejos sobre tu vida. Es un espacio para entender qué te ocurre, por qué te ocurre y qué puedes hacer al respecto.",
+    excerpt: "Conoce qué puede trabajarse en terapia individual, cómo se acuerdan los objetivos y qué puedes preguntar antes de empezar un proceso.",
     date: "15 Enero 2025",
     dateShort: "15 Ene",
     readTime: "5 min",
     category: "Bienestar",
     image: terapiaIndividual,
     content: `
-      <p>Mucha gente llega a la terapia individual con una idea equivocada: que alguien les dirá qué hacer con su vida. En realidad, el trabajo consiste en algo más útil: entender qué te ocurre, por qué se repite y qué opciones tienes para sentirte mejor. No hace falta estar en crisis para empezar. Basta con querer un espacio donde no tengas que cuidar cada palabra ni resolverlo todo solo.</p>
+      <p>La terapia individual ofrece un espacio para hablar de lo que te preocupa, entender qué factores intervienen y valorar posibles pasos. No hace falta tener un diagnóstico ni esperar a una crisis para consultar. En la primera sesión puedes explicar qué necesitas y preguntar por el encuadre antes de decidir si continúas.</p>
 
       <div class="article-callout">
         <p><strong>Idea clave:</strong> la terapia individual no consiste en recibir consejos sobre tu vida, sino en entender qué te ocurre y aprender a relacionarte mejor contigo y con los demás. Si quieres saber cuándo dar el paso, puedes leer <a href="/blog/cuando-ir-al-psicologo/">cuándo ir al psicólogo</a>.</p>
@@ -1238,20 +1238,20 @@ const existingBlogPosts: Record<string, BlogPost> = {
     reviewStatus: 'approved',
     slug: "comunicacion-pareja",
     title: "Comunicación en pareja: cuando hablar no basta",
-    seoTitle: "Comunicación en pareja: cómo mejorarla con ayuda psicológica",
-    seoDescription: "Comunicación en pareja: por qué hablar no siempre basta, señales de alarma y cómo la terapia puede ayudar. Psicóloga en Córdoba y sesiones online.",
+    seoTitle: "Comunicación en pareja: cómo mejorar las conversaciones",
+    seoDescription: "Por qué algunas conversaciones terminan en reproches o silencio, qué cambios probar y cuándo valorar terapia de pareja en Córdoba u online.",
     keywords: "comunicacion en pareja, problemas de comunicacion pareja, terapia de pareja cordoba, mejorar comunicacion pareja, psicologa parejas cordoba",
-    excerpt: "Hablan, hablan, pero no se entienden. Si esto te suena, no estás solo: la comunicación en pareja puede mejorar, pero no siempre de la forma que imaginamos.",
+    excerpt: "Si hablar termina una y otra vez en defensa, reproches o silencio, identifica el patrón y algunas formas de conversar con más claridad.",
     date: "8 Enero 2025",
     dateShort: "8 Ene",
     readTime: "7 min",
     category: "Relaciones",
     image: terapiaPareja2,
     content: `
-      <p>"Hablamos, pero no nos entendemos". Es una de las frases que más escucho en consulta. Y tiene sentido: hablar no siempre es comunicar. A veces lo que hacemos es defender nuestra versión, esperar nuestro turno para rebatir o repetir el mismo conflicto con distintas palabras. El resultado suele ser el mismo: más distancia, más cansancio y la sensación de estar solos incluso estando juntos.</p>
+      <p>Cuando una conversación termina repetidamente en defensa, reproches o silencio, hablar más no siempre resuelve el desacuerdo. Puede ayudar observar qué ocurre justo antes de que el diálogo se cierre: qué necesita cada persona, qué interpreta y cómo responde. Identificar esa secuencia permite decidir si hay algo que queréis intentar de otra manera.</p>
 
       <div class="article-callout">
-        <p><strong>Idea clave:</strong> comunicar no es hablar más, sino escuchar mejor. Cuando la conversación se convierte en defensa, la distancia emocional crece aunque sigáis teniendo diálogo. Si el patrón ya está muy instalado, puede ayudarte leer sobre <a href="/blog/terapia-de-pareja-cuando-empezar/">cuándo empezar terapia de pareja</a>.</p>
+        <p><strong>Para empezar:</strong> identifica el tema que se repite y cómo suele comenzar la discusión. Si os cuesta hablar sin que el conflicto escale, podéis leer <a href="/blog/terapia-de-pareja-cuando-empezar/">cuándo valorar terapia de pareja</a>.</p>
       </div>
       
       <figure class="article-figure--bleed">
@@ -1323,7 +1323,7 @@ const existingBlogPosts: Record<string, BlogPost> = {
       
       <div class="article-cta">
         <p>¿Sientes que vuestra comunicación se ha roto?</p>
-        <p>La terapia de pareja puede ayudaros a salir del bucle antes de que el resentimiento se instale. Si buscáis apoyo en Córdoba o en formato online, el primer paso es una valoración para ver si tiene sentido continuar juntos.</p>
+        <p>Podéis consultar si queréis comprender mejor el patrón y valorar si el formato conjunto encaja con vuestra situación. La atención es presencial en Córdoba y online cuando resulta adecuada.</p>
         <a href="/contacto/">Consultar disponibilidad para terapia de pareja</a>
       </div>
     `
@@ -1332,17 +1332,17 @@ const existingBlogPosts: Record<string, BlogPost> = {
     reviewStatus: 'approved',
     slug: "gestion-ansiedad",
     title: "Cómo gestionar la ansiedad cuando el cuerpo se activa",
-    seoTitle: "Gestionar la ansiedad: técnicas psicológicas que pueden ayudar",
-    seoDescription: "Técnicas psicológicas para gestionar la ansiedad en el día a día: respiración, grounding y cuándo pedir ayuda. Psicóloga en Córdoba y terapia online.",
+    seoTitle: "Cómo gestionar la ansiedad: estrategias y cuándo consultar",
+    seoDescription: "Estrategias cotidianas para responder a la ansiedad y señales de cuándo pedir ayuda. Cada técnica puede sentirse distinta; consulta si el malestar persiste.",
     keywords: "gestionar ansiedad, tecnicas ansiedad, ansiedad dia a dia, como calmar ansiedad, psicologo ansiedad cordoba, terapia ansiedad online",
-    excerpt: "La ansiedad no es debilidad: es tu cuerpo intentando protegerte. Aquí tienes técnicas concretas para regularla y señales de cuándo conviene pedir ayuda profesional.",
+    excerpt: "Algunas estrategias pueden ayudarte a orientarte cuando aparece ansiedad. Conoce opciones sencillas, sus límites y cuándo pedir una valoración profesional.",
     date: "2 Enero 2025",
     dateShort: "2 Ene",
     readTime: "6 min",
     category: "Salud Mental",
     image: estres,
     content: `
-      <p>La ansiedad no es un defecto de carácter. Es una respuesta de alerta que, en algunas personas, puede volverse más sensible: el cuerpo reacciona como si hubiera peligro incluso cuando el riesgo real parece bajo. Entender esto puede cambiar la relación con el síntoma: no se trata de "controlarte más", sino de explorar formas de regular la activación y el ciclo que mantiene la ansiedad.</p>
+        <p>La ansiedad puede aparecer ante una amenaza, una etapa exigente o la anticipación de algo que preocupa. Si se repite, puede afectar al descanso, la concentración o las actividades cotidianas. Algunas estrategias ayudan a algunas personas a orientarse en esos momentos, pero no funcionan igual para todo el mundo ni sustituyen una valoración cuando el malestar persiste.</p>
 
       <div class="article-callout">
         <p><strong>Idea clave:</strong> las técnicas de regulación ayudan más cuando se practican con regularidad y antes de que la ansiedad llegue al máximo. Si el malestar es persistente, conviene leer sobre <a href="/blog/ansiedad-persistente-tratamiento-psicologico/">ansiedad persistente y tratamiento psicológico</a>.</p>
@@ -1359,13 +1359,13 @@ const existingBlogPosts: Record<string, BlogPost> = {
       
       <div class="article-grid article-grid--3">
         <div class="article-card text-center">
-          <h3>Respiración diafragmática</h3>
-          <p>Inhala 4 segundos, mantén 4, exhala 6. Repite varias veces. La exhalación más larga activa el sistema parasimpático y ayuda al cuerpo a bajar la activación.</p>
+          <h3>Respirar a un ritmo cómodo</h3>
+          <p>Si te resulta agradable, lleva la atención al aire al entrar y salir, sin forzar ni contener la respiración. Puedes parar y volver a una respiración natural si notas mareo o más incomodidad.</p>
         </div>
         
         <div class="article-card text-center">
           <h3>Técnica 5-4-3-2-1</h3>
-          <p>Nombra 5 cosas que ves, 4 que tocas, 3 que oyes, 2 que hueles y 1 que saboreas. Te devuelve al presente cuando la mente se acelera o se desconecta.</p>
+          <p>Si te resulta útil, nombra cosas que ves, notas al tacto u oyes. Es una forma de dirigir la atención al entorno; si aumenta tu incomodidad, déjala y prueba otra opción.</p>
         </div>
         
         <div class="article-card text-center">
@@ -1399,7 +1399,7 @@ const existingBlogPosts: Record<string, BlogPost> = {
       
       <div class="article-cta">
         <p>¿La ansiedad está limitando tu vida?</p>
-        <p>No tienes que atravesarlo solo. En consulta —presencial en Córdoba u online— podemos entender tu patrón y trabajar con herramientas concretas para recuperar margen y tranquilidad.</p>
+        <p>Si el malestar afecta a tu descanso, trabajo o relaciones, puedes consultar para valorar qué apoyo encaja contigo. La atención es presencial en Córdoba y online cuando el formato resulta adecuado.</p>
         <a href="/contacto/">Consultar disponibilidad</a>
       </div>
     `
@@ -1408,17 +1408,17 @@ const existingBlogPosts: Record<string, BlogPost> = {
     reviewStatus: 'approved',
     slug: "autoestima-saludable",
     title: "Baja autoestima: señales, causas y cómo trabajarla",
-    seoTitle: "Baja autoestima: señales y cómo trabajarla en terapia",
-    seoDescription: "Señales de baja autoestima, causas habituales y cómo trabajarla con ayuda psicológica. Psicóloga en Córdoba y terapia online.",
+    seoTitle: "Baja autoestima: señales y cómo trabajarla",
+    seoDescription: "Señales de baja autoestima y formas de abordarla en terapia individual. Información para entender la autocrítica, los límites y cuándo consultar.",
     keywords: "baja autoestima, autoestima saludable, trabajar autoestima, psicologo autoestima cordoba, terapia autoestima, autocompasion",
-    excerpt: "La autoestima no es sentirse el mejor del mundo. Es aprender a relacionarte contigo con más justicia, límites y autocompasión.",
+    excerpt: "La autoestima también se refleja en cómo te hablas, pones límites y afrontas errores. Revisa señales de autocrítica y cuándo puede servir consultar.",
     date: "28 Diciembre 2024",
     dateShort: "28 Dic",
     readTime: "6 min",
     category: "Crecimiento Personal",
     image: autoestima,
     content: `
-      <p>La autoestima no consiste en sentirse el mejor del mundo ni en repetirse frases positivas frente al espejo. Es, sobre todo, la forma en que te hablas, te tratas y te permites existir con tus aciertos y tus fallos. Cuando esa relación es crítica, exigente o injusta, el impacto se nota en decisiones, relaciones, trabajo y bienestar emocional.</p>
+      <p>La autoestima se refleja, entre otras cosas, en cómo interpretas tus errores, recibes una crítica o pones límites. Si la autocrítica o la necesidad de aprobación están interfiriendo en tus decisiones, relaciones o autocuidado, puedes explorar qué está ocurriendo y qué apoyo te vendría bien.</p>
 
       <div class="article-callout">
         <p><strong>Idea clave:</strong> la autoestima no se construye repitiéndote frases positivas, sino aprendiendo a relacionarte contigo con más justicia, límites y autocompasión. Si dudas de si necesitas ayuda, puedes leer <a href="/blog/cuando-ir-al-psicologo/">cuándo ir al psicólogo</a>.</p>
@@ -1484,7 +1484,7 @@ const existingBlogPosts: Record<string, BlogPost> = {
       
       <div class="article-cta">
         <p>¿Quieres trabajar tu relación contigo mismo?</p>
-        <p>La terapia es un espacio seguro para entender de dónde viene tu autocrítica y aprender a tratarte con más justicia. Presencial en Córdoba u online, según lo que mejor encaje contigo.</p>
+        <p>En una consulta puedes explicar qué te preocupa y conocer cómo se plantea el trabajo. La atención puede ser presencial en Córdoba u online, según el servicio y la adecuación del formato.</p>
         <a href="/contacto/">Consultar disponibilidad</a>
       </div>
     `
@@ -1544,9 +1544,11 @@ export function resolvePostImageUrl(image: ImageMetadata, siteUrl: string): stri
   return `${siteUrl}${src.startsWith('/') ? src : `/${src}`}`;
 }
 
-export const blogPostsList = Object.values(blogPosts).sort(
+export const allBlogPostsList = Object.values(blogPosts).sort(
   (a, b) => parseBlogDate(b.date).getTime() - parseBlogDate(a.date).getTime(),
-).filter((post) => post.reviewStatus === 'approved');
+);
+
+export const blogPostsList = allBlogPostsList.filter((post) => post.reviewStatus === 'approved');
 
 /** Artículo más reciente (destacado en inicio y blog). */
 export function getFeaturedPost(): BlogPost {
@@ -1554,10 +1556,12 @@ export function getFeaturedPost(): BlogPost {
 }
 
 /** Metadatos de fechas para el sitemap, ordenados por publicación. */
-export function getBlogSitemapEntries(): { path: string; lastmod: string }[] {
-  return blogPostsList.map((post) => ({
+export function getBlogSitemapEntries(): { path: string; lastmod?: string }[] {
+  return allBlogPostsList.map((post) => ({
     path: `/blog/${post.slug}/`,
-    lastmod: formatBlogDateISO(post.modifiedDate ?? post.date),
+    ...(post.modifiedDate || post.date
+      ? { lastmod: formatBlogDateISO(post.modifiedDate || post.date) }
+      : {}),
   }));
 }
 

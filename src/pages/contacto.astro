@@ -10,9 +10,9 @@ import Icon from '../components/Icon.astro';
 import { SITE_URL, CONTACT_ADDRESS, CONTACT_EMAIL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_E164, CONTACT_FORM_ENABLED, CONTACT_FORM_DISABLED_MESSAGE, WHATSAPP_URL, GOOGLE_MAPS_EMBED_URL, GOOGLE_MAPS_URL } from '../config/site';
 import { localBusinessData } from '../data/business';
 
-const title = 'Contacto y cita | Psicóloga en Córdoba y online';
+const title = 'Contacto | María Ángeles Mata, psicóloga en Córdoba';
 const description =
-  'Contacta con María Ángeles Mata, psicóloga en Córdoba. Terapia presencial, online y a domicilio. Consulta disponibilidad y pide cita.';
+  'Contacta con María Ángeles Mata Cala por teléfono, WhatsApp o email para consultar disponibilidad, modalidad y tarifas de psicología en Córdoba y online.';
 const keywords =
   'cita psicólogo córdoba, contacto psicóloga, consulta psicología córdoba, terapia online cita, psicóloga rodríguez sánchez';
 
@@ -46,9 +46,9 @@ const contactPageData = {
         <PageHeader
           id="contact-heading"
           label="Contacto"
-          title="Solicita tu cita"
+          title="Consulta disponibilidad"
           highlight="en Córdoba u online"
-          description="Contacta por teléfono, WhatsApp o email. Atiendo en consulta y online; la terapia individual y la estimulación cognitiva también pueden realizarse a domicilio en Córdoba."
+          description="Llama o escribe por WhatsApp o email para preguntar por horarios, modalidad y tarifas. No necesitas tener decidido qué servicio necesitas antes de contactar."
         />
       </div>
     </section>
@@ -72,7 +72,7 @@ const contactPageData = {
               <div class="mb-10">
                 <span class="text-label text-olive mb-6 block">Escríbeme</span>
                 <h2 class="font-serif text-2xl sm:text-3xl lg:text-4xl text-ink">
-                  Solicita una primera consulta
+                  {CONTACT_FORM_ENABLED ? 'Cuéntame qué necesitas' : 'Canales de contacto disponibles'}
                 </h2>
                 <p class="text-body-sm sm:text-body text-charcoal mt-4">
                   {CONTACT_FORM_ENABLED ? 'Indica cómo prefieres que te contacte, sin incluir información clínica sensible.' : 'Para consultar disponibilidad, utiliza el teléfono, WhatsApp o email indicados a continuación.'}
@@ -111,8 +111,8 @@ const contactPageData = {
               )}
               
               <form id="contact-form" class="space-y-6" action="/api/contact/" method="POST" accept-charset="UTF-8" aria-describedby={CONTACT_FORM_ENABLED ? 'contact-form-status' : 'contact-form-disabled-note contact-form-status'} aria-busy="false" data-disabled={String(!CONTACT_FORM_ENABLED)}>
-                <fieldset disabled={!CONTACT_FORM_ENABLED} aria-label={CONTACT_FORM_ENABLED ? 'Datos para solicitar cita' : 'Formulario de contacto deshabilitado'} class="w-full min-w-0 border-0 p-0">
-                <legend class="sr-only">Datos para solicitar cita</legend>
+                <fieldset disabled={!CONTACT_FORM_ENABLED} aria-label={CONTACT_FORM_ENABLED ? 'Datos para consultar disponibilidad' : 'Formulario de contacto deshabilitado'} class="w-full min-w-0 border-0 p-0">
+                <legend class="sr-only">Datos para consultar disponibilidad</legend>
                 <div class="grid sm:grid-cols-2 gap-6">
                   <div class="group">
                     <label for="nombre" class="block text-label text-charcoal mb-3 group-focus-within:text-olive transition-colors">

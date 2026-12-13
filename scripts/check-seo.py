@@ -126,8 +126,6 @@ def main():
             errors.append(f"{path}: {message}")
 
     titles = {}
-    drafts = set()
-    pending_services = set()
     article_count = 0
     for path, page in pages.items():
         check(bool(page.title.strip()), path, "missing title")
@@ -177,9 +175,9 @@ def main():
         is_service_landing = path.startswith("/servicios/") and path != "/servicios/"
         service_pending = is_service_landing and "Pendiente de revisión profesional" in page.text
         if service_pending:
-            pending_services.add(path)
-            check(noindex, path, "pending service landing must be noindex, follow")
-            check(ORIGIN + path not in sitemap, path, "pending service landing appears in sitemap")
+            check(not noindex, path, "pending service landing should be indexable by request")
+            check(ORIGIN + path in sitemap, path, "pending service landing is absent from sitemap")
+            check(any(schema.get("@type") == "Service" for schema in page.schemas), path, "service landing lacks Service schema")
         elif is_service_landing:
             check(not noindex, path, "approved service landing must be indexable")
             check(any(schema.get("@type") == "Service" for schema in page.schemas), path, "approved service landing lacks Service schema")
@@ -196,12 +194,14 @@ def main():
             hero = [image for image in page.images if image.get("aria-hidden") == "true"]
             check(bool(hero) and hero[0].get("loading") == "eager", path, "article hero must not be lazy")
             check(bool(hero) and hero[0].get("fetchpriority") == "high", path, "article hero must have high fetch priority")
-            if noindex:
-                drafts.add(path)
-                check(not page.meta.get("author") and not page.meta.get("article:author"), path, "draft claims professional authorship")
-                check(not any(schema.get("@type") == "BlogPosting" for schema in page.schemas), path, "draft must not claim published BlogPosting")
-                check(not page.meta.get("article:published_time"), path, "draft has publication date")
-                check(not page.post_navigation_links, path, "draft has invented previous/next article")
+            pending_article = "Borrador pendiente de revisión clínica" in page.text
+            if pending_article:
+                check(not noindex, path, "pending article should be indexable by request")
+                check(ORIGIN + path in sitemap, path, "pending article is absent from sitemap")
+                check(not page.meta.get("author") and not page.meta.get("article:author"), path, "pending article claims professional authorship")
+                check(not any(schema.get("@type") == "BlogPosting" for schema in page.schemas), path, "pending article claims published BlogPosting status")
+                check(not page.meta.get("article:published_time"), path, "pending article claims publication date")
+                check(not page.post_navigation_links, path, "pending article has invented previous/next article")
             else:
                 article = next((schema for schema in page.schemas if schema.get("@type") == "BlogPosting"), {})
                 modified = article.get("dateModified", "")[:10]
@@ -235,11 +235,6 @@ def main():
             article = next((schema for schema in target.schemas if schema.get("@type") == "BlogPosting"), {})
             dates.append(article.get("dateModified", "")[:10])
         check(bool(dates) and (sitemap.get(ORIGIN + path) or "")[:10] == max(dates), path, "listing lastmod ignores latest article update")
-    for path, page in pages.items():
-        if "noindex" not in page.meta.get("robots", ""):
-            check(not drafts.intersection(page.links), path, "public page links to a draft article")
-            check(not pending_services.intersection(page.links), path, "public page links to a pending service landing")
-
     contact = pages["/contacto/"]
     contact_html = (ROOT / "contacto/index.html").read_text(encoding="utf-8")
     check('data-disabled="true"' in contact_html and "<fieldset disabled" in contact_html, "/contacto/", "contact form must remain disabled")

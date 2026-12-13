@@ -12,24 +12,26 @@ test('two corrected references retain the identifiers matched to their titles in
   assert.doesNotMatch(olderAdults, /pubmed\.ncbi\.nlm\.nih\.gov\/21709684\//);
 });
 
-test('Christmas anxiety article is generated as an unapproved, non-indexable editorial draft', () => {
+test('Christmas anxiety article is indexable without claiming clinical approval or a publication date', () => {
   const article = readFileSync(new URL('../dist/blog/ansiedad-en-navidad/index.html', import.meta.url), 'utf8');
   const sitemap = readFileSync(new URL('../dist/sitemap-0.xml', import.meta.url), 'utf8');
 
-  assert.match(article, /<title>Ansiedad en Navidad: síntomas y cómo gestionarla<\/title>/);
-  assert.match(article, /<meta name="description" content="Descubre por qué puedes sentir más ansiedad en Navidad/);
-  assert.match(article, /<meta name="robots" content="noindex, follow"/);
+  assert.match(article, /<title>Ansiedad en Navidad: por qué puede aumentar y cómo cuidarte<\/title>/);
+  assert.match(article, /<meta name="description" content="La ansiedad en Navidad puede relacionarse con presión, duelo o cambios de rutina/);
+  assert.doesNotMatch(article, /<meta name="robots" content="noindex/);
   assert.match(article, /<link rel="canonical" href="https:\/\/matacalapsicologia\.es\/blog\/ansiedad-en-navidad\/"/);
   assert.match(article, /Borrador pendiente de revisión clínica/);
   assert.doesNotMatch(article, /<meta name="author"/);
   assert.doesNotMatch(article, /article:published_time/);
   assert.doesNotMatch(article, /"@type":"BlogPosting"/);
-  assert.doesNotMatch(sitemap, /\/blog\/ansiedad-en-navidad\//);
+  assert.match(sitemap, /\/blog\/ansiedad-en-navidad\//);
   assert.match(article, /\/blog\/ansiedad-persistente-tratamiento-psicologico\//);
   assert.match(article, /\/blog\/gestion-ansiedad\//);
+  assert.match(article, /veinte minutos sin pantallas/);
+  assert.match(article, /Si existe un riesgo inmediato[^<]*llama al 112/);
 });
 
-test('service landing review state controls indexing and public recommendations', () => {
+test('pending service landings are indexable and discoverable without activating contact CTAs', () => {
   const sitemap = readFileSync(new URL('../dist/sitemap-0.xml', import.meta.url), 'utf8');
   const servicesIndex = readFileSync(new URL('../dist/servicios/index.html', import.meta.url), 'utf8');
   const paths = [
@@ -44,10 +46,32 @@ test('service landing review state controls indexing and public recommendations'
   for (const slug of paths) {
     const path = `/servicios/${slug}/`;
     const page = readFileSync(new URL(`../dist${path}index.html`, import.meta.url), 'utf8');
-    assert.match(page, /<meta name="robots" content="noindex, follow"/, `${path} should remain pending`);
+    assert.doesNotMatch(page, /<meta name="robots" content="noindex/, `${path} should be indexable`);
     assert.match(page, /Pendiente de revisión profesional/);
-    assert.doesNotMatch(sitemap, new RegExp(path.replaceAll('/', '\\/')));
-    assert.doesNotMatch(servicesIndex, new RegExp(path.replaceAll('/', '\\/')));
+    assert.doesNotMatch(page, /id="contact-heading"|Consultar por WhatsApp|Ver tarifas publicadas/);
+    assert.match(sitemap, new RegExp(path.replaceAll('/', '\\/')));
+    assert.match(servicesIndex, new RegExp(path.replaceAll('/', '\\/')));
+  }
+});
+
+test('all editorial articles are indexable while pending drafts remain clearly labeled and non-commercial', () => {
+  const sitemap = readFileSync(new URL('../dist/sitemap-0.xml', import.meta.url), 'utf8');
+  const slugs = [
+    'ansiedad-en-navidad',
+    'evaluacion-neuropsicologica-cuando-consultar',
+    'estimulacion-cognitiva-domicilio',
+    'mi-madre-padre-olvida-cosas-que-hacer',
+    'olvidos-normales-edad-senales',
+    'precio-psicologo-cordoba-cuanto-cuesta',
+  ];
+
+  for (const slug of slugs) {
+    const article = readFileSync(new URL(`../dist/blog/${slug}/index.html`, import.meta.url), 'utf8');
+    assert.doesNotMatch(article, /<meta name="robots" content="noindex/, `${slug} should be indexable`);
+    assert.match(sitemap, new RegExp(`/blog/${slug}/`.replaceAll('/', '\\/')), `${slug} should be in the sitemap`);
+    assert.match(article, /Borrador pendiente de revisión clínica/, `${slug} should retain its editorial status`);
+    assert.doesNotMatch(article, /href="\/servicios\/(ansiedad-cordoba|terapia-individual|terapia-pareja-cordoba|psicologia-personas-mayores|estimulacion-cognitiva|evaluacion-neuropsicologica)\//, `${slug} should not link to a pending service landing`);
+    assert.doesNotMatch(article, /class="article-cta|id="cta-section"/, `${slug} should not render its draft CTA`);
   }
 });
 

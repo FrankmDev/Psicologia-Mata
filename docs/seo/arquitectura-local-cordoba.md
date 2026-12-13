@@ -25,7 +25,7 @@ Es una referencia temática, no un censo de competidores ni una comparación de 
 | Estimulación cognitiva | estimulación cognitiva a domicilio Córdoba; estimulación cognitiva personas mayores | Comercial local / conocer modalidad y alcance | `/servicios/estimulacion-cognitiva/` | Evaluación neuropsicológica y artículo de estimulación a domicilio, tras aprobación |
 | Evaluación | evaluación neuropsicológica Córdoba; evaluación de memoria y atención | Comercial local / informarse antes de consultar | `/servicios/evaluacion-neuropsicologica/` | Artículo sobre evaluación y contenidos de cambios de memoria, tras aprobación |
 
-Cada landing dispone de `reviewStatus` explícito en `src/data/serviceLandings.ts`. Las seis están en `pending`: tienen `noindex, follow`, canonical autorreferencial, aviso visible y quedan fuera del sitemap y de recomendaciones públicas. Para activar una landing ya revisada, cambiar únicamente su estado a `approved`; el template y el sitemap derivan del mismo estado. No interpretar este cambio como aprobación para las otras páginas.
+Cada landing dispone de `reviewStatus` explícito en `src/data/serviceLandings.ts`. Las seis siguen en `pending`, pero por instrucción expresa se generan como indexables, se incluyen en el sitemap y aparecen enlazadas desde el índice de servicios. El aviso de revisión pendiente se conserva y se ocultan sus CTA comerciales propios. La indexabilidad no equivale a aprobación clínica; no cambiar el estado editorial sin confirmación profesional.
 
 ## Contenidos prioritarios
 
@@ -39,7 +39,7 @@ Cada landing dispone de `reviewStatus` explícito en `src/data/serviceLandings.t
 | 6 | cuándo ir al psicólogo; cómo elegir psicóloga en Córdoba; primera sesión | Informativa con intención local | `/blog/cuando-ir-al-psicologo/` | URL existente ampliada; mantener su canonical y reforzar enlaces a `/servicios/` y `/contacto/` |
 | 7 | ansiedad en Navidad: presión, límites y cuándo pedir ayuda | Informativa estacional evergreen | `/blog/ansiedad-en-navidad/` | Borrador `pending`, sin fecha/autoría publicada; landing de ansiedad como destino comercial solo cuando ambas estén aprobadas |
 
-Los seis artículos nuevos no se deben mostrar en índices públicos ni en el sitemap mientras estén pendientes. Las rutas de revisión llevan `noindex, follow` y schema `WebPage`, sin atribuir autoría ni declarar fechas de publicación. Solo al aprobarse se emite `BlogPosting` con autoría y fechas confirmadas. La URL `/blog/ansiedad-en-navidad/` se creó desde las instrucciones de este encargo porque el ZIP y el kit no estaban disponibles; requiere comparación con el original y aprobación profesional antes de activarse.
+Los seis artículos nuevos se muestran en el índice del blog, son indexables y se incluyen en el sitemap, pero conservan el aviso de revisión pendiente. Se representan con schema `WebPage`, sin autoría ni fechas de publicación no confirmadas, y no muestran CTA comercial propio ni enlaces a landings pendientes. Mantener `reviewStatus: 'pending'` hasta la aprobación profesional; no confundir indexación técnica con aprobación clínica. La URL `/blog/ansiedad-en-navidad/` se redactó provisionalmente antes de localizar el paquete original y recibir el kit; ambos se compararon después. El paquete propone otra URL comercial (`/terapia-individual-ansiedad-cordoba/`), que no se incorpora para evitar duplicar `/servicios/ansiedad-cordoba/`.
 
 `noindex` no es un control de acceso: estas rutas se generan en el build y pueden visitarse si se despliegan. No deben contener datos privados.
 
@@ -48,8 +48,8 @@ Los seis artículos nuevos no se deben mostrar en índices públicos ni en el si
 - Mantener `/servicios/` como índice comercial y conservar sus anchors actuales, incluido `#tarifas`.
 - Conectar inicio, navegación y pie de página con el índice de servicios; usar páginas específicas como destino cuando el servicio encaje con el texto del enlace.
 - Desde cada artículo, enlazar a una página de servicio pertinente y a una guía complementaria; no crear URLs nuevas para consultas que ya cubre un artículo existente.
-- Evitar enlaces a borradores desde módulos editoriales públicos antes de su aprobación.
-- El clúster de ansiedad conecta las guías publicadas de ansiedad persistente, gestión de ansiedad, ansiedad en personas mayores, atención plena y cuándo consultar. La landing específica de ansiedad y el nuevo artículo navideño siguen pendientes; no enlazarlos desde páginas públicas hasta aprobación.
+- El índice del blog enlaza también los artículos con revisión pendiente, identificados como tales; el índice de servicios enlaza las seis landings, que conservan su aviso y no activan CTA comercial propio.
+- El clúster de ansiedad conecta las guías publicadas de ansiedad persistente, gestión de ansiedad, ansiedad en personas mayores, atención plena y cuándo consultar. La landing específica de ansiedad y el nuevo artículo navideño son indexables, pero mantienen su estado pendiente; el artículo no enlaza comercialmente a la landing.
 - Mantener los CTA conectados a canales operativos. El formulario de contacto permanece deshabilitado; no prometer envío mediante ese formulario.
 
 ## Fuentes clínicas para revisión editorial
@@ -58,10 +58,10 @@ Los borradores incluyen referencias enlazadas a guías y recursos institucionale
 
 ## Comprobación antes de publicar
 
-1. Aprobar cada landing o artículo de forma individual con la profesional; confirmar que el servicio, el alcance y las tarifas coinciden con la oferta vigente.
-2. Cambiar `reviewStatus` de `pending` a `approved` en el objeto correspondiente. No se debe cambiar a nivel de colección.
-3. En artículos, añadir autoría y fechas reales solo cuando estén confirmadas. Comprobar `noindex`, canonical, metadatos, JSON-LD y sitemap en el HTML generado.
-4. No enlazar una pieza aprobada a otra landing todavía pendiente. Para ansiedad, aprobar por separado `/servicios/ansiedad-cordoba/` y `/blog/ansiedad-en-navidad/`; el template activa su enlace comercial únicamente cuando ambas estén aprobadas.
+1. La indexación no sustituye la aprobación profesional. Revisar individualmente cada landing y artículo y confirmar que servicios, alcance y tarifas coinciden con la oferta vigente.
+2. Mantener `reviewStatus: 'pending'` hasta que exista aprobación; solo cambiarlo a `approved` con confirmación profesional verificable.
+3. En artículos, añadir autoría y fechas reales solo cuando estén confirmadas. Comprobar robots, canonical, metadatos, JSON-LD y sitemap en el HTML generado.
+4. Antes de activar CTA o enlaces comerciales en borradores, confirmar por separado la aprobación de la pieza y de la landing de destino.
 5. Comprobar todos los enlaces, canales de contacto e imágenes/licencias. Las licencias de los recursos gráficos existentes siguen pendientes.
 6. Ejecutar `npm run build`, `npm run check:seo` y `npm test`; revisar rendimiento real en Search Console cuando haya acceso. No inferir demanda ni resultados.
 

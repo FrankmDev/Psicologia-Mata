@@ -35,7 +35,13 @@ const postImageUrl = resolvePostImageUrl(post.image, SITE_URL);
 const categoryPath = isPendingReview ? '/blog/' : getCategoryUrl(post.category);
 const categoryUrl = absoluteUrl(categoryPath);
 
-const { html: articleHtml, toc: articleToc } = processArticleContent(post.content);
+const articleContentForDisplay = isPendingReview
+  ? post.content
+      .replace(/<div class="article-cta">[\s\S]*?<\/div>/g, '')
+      .replace(/<a href="\/servicios\/[^"]*">([\s\S]*?)<\/a>/g, '$1')
+      .replace(/<a href="tel:[^"]*">([\s\S]*?)<\/a>/g, '$1')
+  : post.content;
+const { html: articleHtml, toc: articleToc } = processArticleContent(articleContentForDisplay);
 const wordCount = articleHtml.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
 const keywordTags = post.keywords
   ? [...new Set(post.keywords.split(',').map((k) => k.trim()).filter(Boolean))].slice(0, 8)
@@ -104,7 +110,7 @@ const shareUrls = {
   ogImage={postImageUrl}
   ogImageAlt={post.title}
   canonical={`/blog/${slug}/`}
-  noindex={isPendingReview}
+  noindex={false}
   author={isPendingReview ? '' : 'María Ángeles Mata Cala'}
   publishedTime={datePublished}
   modifiedTime={dateModified}
@@ -336,10 +342,14 @@ const shareUrls = {
                 <p class="font-sans text-body-sm text-charcoal mb-4">Psicóloga general sanitaria · Colegiada nº AN 12177 · Terapia individual, de pareja y familiar en Córdoba y online</p>
                 <div class="flex items-center gap-4">
                   <a href="/sobre-mi/" class="text-label text-olive hover:text-ink transition-colors">Sobre mí</a>
-                  <span class="text-charcoal">·</span>
-                  <a href="/contacto/" class="text-label text-olive hover:text-ink transition-colors">Contactar</a>
-                  <span class="text-charcoal">·</span>
-                  <a href="/servicios/" class="text-label text-olive hover:text-ink transition-colors">Servicios</a>
+                  {!isPendingReview && (
+                    <>
+                      <span class="text-charcoal">·</span>
+                      <a href="/contacto/" class="text-label text-olive hover:text-ink transition-colors">Contactar</a>
+                      <span class="text-charcoal">·</span>
+                      <a href="/servicios/" class="text-label text-olive hover:text-ink transition-colors">Servicios</a>
+                    </>
+                  )}
                 </div>
               </div>
             </div>
@@ -476,7 +486,7 @@ const shareUrls = {
     </section>
     
     <!-- CTA Final -->
-    <CTASection
+    {!isPendingReview && <CTASection
       label="¿Te ha resultado útil?"
       title="Dar el paso puede ser"
       highlight="más sencillo"
@@ -485,7 +495,7 @@ const shareUrls = {
       secondaryAction={{ text: "697 733 060", href: "tel:+34697733060", icon: "phone" }}
       variant="light"
       centered={true}
-    />
+    />}
     
   </main>
   

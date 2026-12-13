@@ -12,11 +12,11 @@ import estres from '../assets/estres.avif';
 export const editorialPosts: Record<string, BlogPost> = {
   'ansiedad-en-navidad': {
     slug: 'ansiedad-en-navidad',
-    title: 'Ansiedad en Navidad: por qué aumenta y cómo gestionarla',
-    seoTitle: 'Ansiedad en Navidad: síntomas y cómo gestionarla',
-    seoDescription: 'Descubre por qué puedes sentir más ansiedad en Navidad, cómo afrontar la presión familiar, el duelo y la soledad, y cuándo pedir ayuda psicológica.',
+    title: 'Ansiedad en Navidad: por qué puede aumentar y cómo cuidarte',
+    seoTitle: 'Ansiedad en Navidad: por qué puede aumentar y cómo cuidarte',
+    seoDescription: 'La ansiedad en Navidad puede relacionarse con presión, duelo o cambios de rutina. Ideas para poner límites y saber cuándo pedir apoyo psicológico.',
     keywords: 'ansiedad en Navidad, estrés en fiestas, presión familiar Navidad, duelo Navidad, soledad en Navidad, ayuda psicológica ansiedad',
-    excerpt: 'Las fiestas pueden reunir expectativas, cambios de rutina y emociones distintas. No tienes que sentirte bien a la fuerza: puedes reconocer lo que necesitas y buscar apoyo.',
+    excerpt: 'Las fiestas pueden reunir expectativas, cambios de rutina y emociones distintas. Reconoce qué necesitas, prueba algunas pausas posibles y busca apoyo si el malestar te preocupa.',
     date: '',
     dateShort: 'Revisión',
     readTime: '6 min',
@@ -59,6 +59,8 @@ export const editorialPosts: Record<string, BlogPost> = {
         <li><strong>Elige lo esencial.</strong> Decide qué encuentros o tradiciones te importan y cuáles puedes dejar para otro momento.</li>
         <li><strong>Haz planes con margen.</strong> Evita encadenar compromisos si sabes que necesitas tiempo de descanso o desplazamiento.</li>
         <li><strong>Prepara límites concretos.</strong> Puedes decir «prefiero no hablar de eso», «me quedaré hasta las ocho» o «este año no podré ir».</li>
+        <li><strong>Reserva una pausa posible.</strong> Si te ayuda, prueba veinte minutos sin pantallas ni obligaciones: un paseo, música o simplemente estar en calma.</li>
+        <li><strong>Cuida una rutina sencilla.</strong> Mantén horarios de descanso que te resulten viables y algo de movimiento si te sienta bien, sin convertirlo en otra exigencia.</li>
         <li><strong>Busca apoyo sin esperar a estar al límite.</strong> Habla con alguien de confianza y explica qué tipo de compañía te vendría bien.</li>
         <li><strong>Permítete cambiar de idea.</strong> Si un plan deja de resultarte llevadero, puedes hacer una pausa o marcharte.</li>
         <li><strong>Reduce la exigencia.</strong> No hace falta resolver todas las relaciones ni compensar cada emoción con una actividad.</li>
@@ -77,6 +79,9 @@ export const editorialPosts: Record<string, BlogPost> = {
         <div class="article-card"><h3>¿Qué hago si me siento sola?</h3><p>Si te apetece, puedes contactar con alguien de confianza o buscar una actividad o espacio comunitario que te resulte accesible. Si la soledad te genera un malestar persistente, también puedes pedir apoyo profesional.</p></div>
         <div class="article-card"><h3>¿Cómo digo que no a una reunión?</h3><p>Una frase breve y clara puede bastar: «Gracias por invitarme; esta vez necesito descansar». No estás obligada a explicar más de lo que quieras compartir.</p></div>
         <div class="article-card"><h3>¿Cuándo debería consultar?</h3><p>Si el malestar continúa, afecta a tu día a día o te preocupa, puedes solicitar una valoración. Si hay síntomas físicos nuevos o intensos, consulta también con atención sanitaria.</p></div>
+      </div>
+      <div class="article-warning">
+        <p>Este artículo ofrece información general y no sustituye una valoración profesional. Si existe un riesgo inmediato para ti o para otra persona, llama al 112 o acude a urgencias.</p>
       </div>
     `
   },
