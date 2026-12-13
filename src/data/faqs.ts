@@ -26,11 +26,11 @@ export const faqs: FAQ[] = [
   },
   {
     question: "¿Con qué frecuencia debo acudir a terapia?",
-    answer: "Al inicio suele ayudar una frecuencia semanal para mantener el ritmo y la continuidad. A medida que avanzamos y según tu evolución, podemos espaciarlas a cada dos semanas o mensualmente. El ritmo se adapta a tus necesidades y circunstancias."
+    answer: "La frecuencia se acuerda según el motivo de consulta, tus necesidades y tus circunstancias. Puede revisarse a lo largo del proceso para comprobar que el ritmo sigue siendo adecuado."
   },
   {
     question: "¿Cuánto tiempo se tarda en ver resultados en terapia?",
-    answer: "Depende de lo que quieras trabajar, de la situación de partida y de la evolución. Algunos objetivos concretos pueden abordarse en procesos breves, mientras que otros requieren más tiempo para consolidar cambios. En la primera consulta podemos concretar objetivos y revisar periódicamente si el ritmo y el enfoque siguen teniendo sentido."
+    answer: "No hay un plazo igual para todas las personas. Depende de lo que quieras trabajar, de tu situación y de cómo evolucione el proceso. Los objetivos y el enfoque pueden revisarse periódicamente; no se pueden garantizar resultados ni un número concreto de sesiones."
   },
   {
     question: "¿Es confidencial todo lo que digo en consulta?",

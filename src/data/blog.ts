@@ -340,7 +340,7 @@ const existingBlogPosts: Record<string, BlogPost> = {
       <div class="article-cta">
         <p>¿Te reconoces en alguna de estas señales?</p>
         <p>Si llevas tiempo dándole vueltas, puedes solicitar una cita para hablar de lo que te ocurre y conocer el encuadre de la terapia, presencial en Córdoba u online.</p>
-        <a href="/contacto/">Solicitar una primera sesión</a>
+        <a href="/contacto/">Consultar disponibilidad</a>
       </div>
 
       <h2>Preguntas frecuentes</h2>
@@ -639,7 +639,7 @@ const existingBlogPosts: Record<string, BlogPost> = {
       <div class="article-cta">
         <p>¿La ansiedad está reduciendo tu vida o la de una persona cercana?</p>
         <p>Podemos valorar qué está ocurriendo y qué tipo de ayuda encaja mejor. Atiendo en consulta presencial en Córdoba y también online cuando el formato es adecuado para la persona.</p>
-        <a href="/contacto/">Solicitar cita</a>
+        <a href="/contacto/">Consultar disponibilidad</a>
       </div>
 
       <h2>Preguntas frecuentes</h2>
@@ -811,7 +811,7 @@ const existingBlogPosts: Record<string, BlogPost> = {
       <div class="article-cta">
         <p>¿Quieres aprender a regularte sin pelearte contigo?</p>
         <p>Si la ansiedad, el estrés o la autocrítica están ocupando demasiado espacio, podemos valorar qué herramientas tienen sentido para tu caso. Atiendo en consulta presencial en Córdoba y también en formato online.</p>
-        <a href="/contacto/">Solicitar cita</a>
+        <a href="/contacto/">Consultar disponibilidad</a>
       </div>
 
       <h2>También puede interesarte</h2>
@@ -989,7 +989,7 @@ const existingBlogPosts: Record<string, BlogPost> = {
       <div class="article-cta">
         <p>¿Cuándo pedir ayuda profesional?</p>
         <p>Si la ansiedad te está quitando sueño, energía, concentración o libertad para hacer vida normal, merece una valoración seria. Si buscas una psicóloga para ansiedad en Córdoba o prefieres trabajar online, el objetivo no es solo “aguantar mejor”, sino entender el patrón y reducirlo de forma estable.</p>
-        <a href="/contacto/">Solicitar cita</a>
+        <a href="/contacto/">Consultar disponibilidad</a>
       </div>
 
       <h2>Referencias y fuentes</h2>
@@ -1136,7 +1136,7 @@ const existingBlogPosts: Record<string, BlogPost> = {
       <div class="article-cta">
         <p>¿Cuándo tiene sentido consultar?</p>
         <p>Si notáis que os queréis pero no conseguís entenderos, o si una crisis os ha dejado sin forma útil de hablar, una valoración profesional puede orientaros. Si estáis buscando terapia de pareja en Córdoba, presencial u online, el primer objetivo no es forzar acuerdos rápidos, sino entender si todavía hay base para trabajar y cómo hacerlo bien.</p>
-        <a href="/contacto/">Solicitar cita de pareja</a>
+        <a href="/contacto/">Consultar disponibilidad para terapia de pareja</a>
       </div>
 
       <h2>Referencias y fuentes</h2>
@@ -1230,7 +1230,7 @@ const existingBlogPosts: Record<string, BlogPost> = {
       <div class="article-cta">
         <p>¿Tienes dudas sobre la terapia individual?</p>
         <p>La primera sesión permite hablar de tu motivo, conocer el encuadre y plantear qué pasos podrían seguir.</p>
-        <a href="/contacto/">Solicitar una primera sesión</a>
+        <a href="/contacto/">Consultar disponibilidad</a>
       </div>
     `
   },
@@ -1324,7 +1324,7 @@ const existingBlogPosts: Record<string, BlogPost> = {
       <div class="article-cta">
         <p>¿Sientes que vuestra comunicación se ha roto?</p>
         <p>La terapia de pareja puede ayudaros a salir del bucle antes de que el resentimiento se instale. Si buscáis apoyo en Córdoba o en formato online, el primer paso es una valoración para ver si tiene sentido continuar juntos.</p>
-        <a href="/contacto/">Solicitar cita de pareja</a>
+        <a href="/contacto/">Consultar disponibilidad para terapia de pareja</a>
       </div>
     `
   },
@@ -1400,7 +1400,7 @@ const existingBlogPosts: Record<string, BlogPost> = {
       <div class="article-cta">
         <p>¿La ansiedad está limitando tu vida?</p>
         <p>No tienes que atravesarlo solo. En consulta —presencial en Córdoba u online— podemos entender tu patrón y trabajar con herramientas concretas para recuperar margen y tranquilidad.</p>
-        <a href="/contacto/">Solicitar cita</a>
+        <a href="/contacto/">Consultar disponibilidad</a>
       </div>
     `
   },
@@ -1485,7 +1485,7 @@ const existingBlogPosts: Record<string, BlogPost> = {
       <div class="article-cta">
         <p>¿Quieres trabajar tu relación contigo mismo?</p>
         <p>La terapia es un espacio seguro para entender de dónde viene tu autocrítica y aprender a tratarte con más justicia. Presencial en Córdoba u online, según lo que mejor encaje contigo.</p>
-        <a href="/contacto/">Solicitar una primera sesión</a>
+        <a href="/contacto/">Consultar disponibilidad</a>
       </div>
     `
   }

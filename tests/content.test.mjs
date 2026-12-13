@@ -50,3 +50,28 @@ test('service landing review state controls indexing and public recommendations'
     assert.doesNotMatch(servicesIndex, new RegExp(path.replaceAll('/', '\\/')));
   }
 });
+
+test('public appointment CTAs set an accurate expectation while the form is disabled', () => {
+  const homepage = readFileSync(new URL('../dist/index.html', import.meta.url), 'utf8');
+  const contact = readFileSync(new URL('../dist/contacto/index.html', import.meta.url), 'utf8');
+  const publicArticles = [
+    'cuando-ir-al-psicologo',
+    'ansiedad-personas-mayores',
+    'atencion-plena-mindfulness-psicologia',
+    'ansiedad-persistente-tratamiento-psicologico',
+    'terapia-de-pareja-cuando-empezar',
+    'beneficios-terapia-individual',
+    'comunicacion-pareja',
+    'gestion-ansiedad',
+    'autoestima-saludable',
+  ];
+
+  assert.match(homepage, /Consultar disponibilidad/);
+  assert.doesNotMatch(homepage, /Solicitar cita/);
+  assert.match(contact, /<fieldset disabled/);
+  assert.match(contact, /Contacta sin formulario/);
+  for (const slug of publicArticles) {
+    const article = readFileSync(new URL(`../dist/blog/${slug}/index.html`, import.meta.url), 'utf8');
+    assert.doesNotMatch(article, /Solicitar cita|Solicitar una primera sesión/);
+  }
+});
