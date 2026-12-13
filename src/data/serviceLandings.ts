@@ -1,4 +1,5 @@
 import type { ImageMetadata } from 'astro';
+import type { ReviewStatus } from './editorialStatus';
 import ansiedadImage from '../assets/terapia-individual.avif';
 import parejaImage from '../assets/terapia-pareja.avif';
 import mayoresImage from '../assets/estimulacion-cognitiva.avif';
@@ -7,6 +8,7 @@ import evaluacionImage from '../assets/evaluacion.avif';
 import individualImage from '../assets/terapia-individual.avif';
 
 export interface ServiceLandingPage {
+  reviewStatus: ReviewStatus;
   slug: string;
   serviceId: string;
   label: string;
@@ -31,6 +33,7 @@ export interface ServiceLandingPage {
 
 export const serviceLandingPages: ServiceLandingPage[] = [
   {
+    reviewStatus: 'pending',
     slug: 'ansiedad-cordoba',
     serviceId: 'individual',
     label: 'Ansiedad · terapia individual',
@@ -79,6 +82,7 @@ export const serviceLandingPages: ServiceLandingPage[] = [
     ]
   },
   {
+    reviewStatus: 'pending',
     slug: 'terapia-pareja-cordoba',
     serviceId: 'pareja',
     label: 'Relaciones · terapia de pareja',
@@ -126,6 +130,7 @@ export const serviceLandingPages: ServiceLandingPage[] = [
     ]
   },
   {
+    reviewStatus: 'pending',
     slug: 'psicologia-personas-mayores',
     serviceId: 'mayores',
     label: 'Bienestar psicológico · personas mayores',
@@ -176,6 +181,7 @@ export const serviceLandingPages: ServiceLandingPage[] = [
     ]
   },
   {
+    reviewStatus: 'pending',
     slug: 'estimulacion-cognitiva',
     serviceId: 'cognitiva',
     label: 'Memoria · estimulación cognitiva',
@@ -224,6 +230,7 @@ export const serviceLandingPages: ServiceLandingPage[] = [
     ]
   },
   {
+    reviewStatus: 'pending',
     slug: 'evaluacion-neuropsicologica',
     serviceId: 'evaluacion',
     label: 'Memoria · evaluación neuropsicológica',
@@ -272,6 +279,7 @@ export const serviceLandingPages: ServiceLandingPage[] = [
     ]
   },
   {
+    reviewStatus: 'pending',
     slug: 'terapia-individual',
     serviceId: 'individual',
     label: 'Bienestar emocional · terapia individual',
@@ -321,7 +329,10 @@ export const serviceLandingPages: ServiceLandingPage[] = [
   }
 ];
 
-export const PENDING_SERVICE_PATHS = serviceLandingPages.map((page) => `/servicios/${page.slug}/`);
+export const approvedServiceLandingPages = serviceLandingPages.filter((page) => page.reviewStatus === 'approved');
+export const pendingServiceLandingPaths = serviceLandingPages
+  .filter((page) => page.reviewStatus === 'pending')
+  .map((page) => `/servicios/${page.slug}/`);
 
 export function getServiceLanding(slug: string): ServiceLandingPage | undefined {
   return serviceLandingPages.find((page) => page.slug === slug);

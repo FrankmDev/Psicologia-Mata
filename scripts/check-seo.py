@@ -34,6 +34,7 @@ class Page(HTMLParser):
         self.headings = []
         self.post_navigation_links = []
         self.title = ""
+        self.text = ""
         self._in_title = False
         self._in_label = False
         self._script = None
@@ -83,6 +84,7 @@ class Page(HTMLParser):
             self._script = {**attrs, "text": ""}
 
     def handle_data(self, data):
+        self.text += data
         if self._script is not None:
             self._script["text"] += data
         if self._in_title:
@@ -125,6 +127,7 @@ def main():
 
     titles = {}
     drafts = set()
+    pending_services = set()
     article_count = 0
     for path, page in pages.items():
         check(bool(page.title.strip()), path, "missing title")
@@ -171,8 +174,15 @@ def main():
                     check((ROOT / unquote(url.path).lstrip("/")).is_file(), path, "missing social image asset")
 
         noindex = "noindex" in page.meta.get("robots", "")
-        if path.startswith("/servicios/") and path != "/servicios/":
-            check(noindex, path, "service landing must remain noindex pending clinical review")
+        is_service_landing = path.startswith("/servicios/") and path != "/servicios/"
+        service_pending = is_service_landing and "Pendiente de revisión profesional" in page.text
+        if service_pending:
+            pending_services.add(path)
+            check(noindex, path, "pending service landing must be noindex, follow")
+            check(ORIGIN + path not in sitemap, path, "pending service landing appears in sitemap")
+        elif is_service_landing:
+            check(not noindex, path, "approved service landing must be indexable")
+            check(any(schema.get("@type") == "Service" for schema in page.schemas), path, "approved service landing lacks Service schema")
         if noindex:
             check(ORIGIN + path not in sitemap, path, "noindex URL appears in sitemap")
         else:
@@ -228,6 +238,7 @@ def main():
     for path, page in pages.items():
         if "noindex" not in page.meta.get("robots", ""):
             check(not drafts.intersection(page.links), path, "public page links to a draft article")
+            check(not pending_services.intersection(page.links), path, "public page links to a pending service landing")
 
     contact = pages["/contacto/"]
     contact_html = (ROOT / "contacto/index.html").read_text(encoding="utf-8")

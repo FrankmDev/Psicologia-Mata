@@ -16,6 +16,7 @@ import evaluacion from '../assets/evaluacion.avif';
 import cognitiva from '../assets/estimulacion-cognitiva.avif';
 import { SITE_URL } from '../config/site';
 import { serviceOffers } from '../data/business';
+import { approvedServiceLandingPages } from '../data/serviceLandings';
 
 const title = 'Servicios y tarifas de psicología en Córdoba | Mata Cala';
 const description =
@@ -39,14 +40,11 @@ const serviceAlts: Record<string, string> = {
   cognitiva: 'Estimulación cognitiva con personas mayores',
 };
 
-const serviceDetailUrls: Record<string, string> = {
-  individual: '/servicios/terapia-individual/',
-  pareja: '/servicios/terapia-pareja-cordoba/',
-  evaluacion: '/servicios/evaluacion-neuropsicologica/',
-  cognitiva: '/servicios/estimulacion-cognitiva/',
-};
+const serviceDetailUrls: Record<string, string> = Object.fromEntries(
+  approvedServiceLandingPages.map((page) => [page.serviceId, `/servicios/${page.slug}/`]),
+);
 
-const additionalServices = [
+const additionalServiceCandidates = [
   {
     title: 'Terapia para la ansiedad en Córdoba',
     description: 'Atención individual para comprender el malestar y valorar qué apoyo puede encajar.',
@@ -62,6 +60,9 @@ const additionalServices = [
     imageAlt: 'Material para una actividad cognitiva, imagen ilustrativa',
   },
 ];
+const additionalServices = additionalServiceCandidates.filter((service) =>
+  approvedServiceLandingPages.some((page) => service.href === `/servicios/${page.slug}/`),
+);
 
 const serviceContent: Record<string, {
   subtitle: string;
@@ -267,7 +268,7 @@ const faqSchemaData = faqs.map(faq => ({
       );
     })}
 
-    <section class="section bg-cream" aria-labelledby="additional-services-heading">
+    {additionalServices.length > 0 && <section class="section bg-cream" aria-labelledby="additional-services-heading">
       <div class="container-editorial">
         <div class="max-w-3xl mb-12" data-reveal>
           <span class="label-section">Atención específica</span>
@@ -286,7 +287,7 @@ const faqSchemaData = faqs.map(faq => ({
           ))}
         </div>
       </div>
-    </section>
+    </section>}
 
     <!-- Tarifas -->
     <section class="section bg-alabaster relative overflow-hidden scroll-mt-24 lg:scroll-mt-28" id="tarifas" aria-labelledby="tarifas-heading">

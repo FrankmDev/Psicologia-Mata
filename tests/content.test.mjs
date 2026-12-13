@@ -11,3 +11,42 @@ test('two corrected references retain the identifiers matched to their titles in
   assert.match(olderAdults, /https:\/\/pubmed\.ncbi\.nlm\.nih\.gov\/22283717\//);
   assert.doesNotMatch(olderAdults, /pubmed\.ncbi\.nlm\.nih\.gov\/21709684\//);
 });
+
+test('Christmas anxiety article is generated as an unapproved, non-indexable editorial draft', () => {
+  const article = readFileSync(new URL('../dist/blog/ansiedad-en-navidad/index.html', import.meta.url), 'utf8');
+  const sitemap = readFileSync(new URL('../dist/sitemap-0.xml', import.meta.url), 'utf8');
+
+  assert.match(article, /<title>Ansiedad en Navidad: síntomas y cómo gestionarla<\/title>/);
+  assert.match(article, /<meta name="description" content="Descubre por qué puedes sentir más ansiedad en Navidad/);
+  assert.match(article, /<meta name="robots" content="noindex, follow"/);
+  assert.match(article, /<link rel="canonical" href="https:\/\/matacalapsicologia\.es\/blog\/ansiedad-en-navidad\/"/);
+  assert.match(article, /Borrador pendiente de revisión clínica/);
+  assert.doesNotMatch(article, /<meta name="author"/);
+  assert.doesNotMatch(article, /article:published_time/);
+  assert.doesNotMatch(article, /"@type":"BlogPosting"/);
+  assert.doesNotMatch(sitemap, /\/blog\/ansiedad-en-navidad\//);
+  assert.match(article, /\/blog\/ansiedad-persistente-tratamiento-psicologico\//);
+  assert.match(article, /\/blog\/gestion-ansiedad\//);
+});
+
+test('service landing review state controls indexing and public recommendations', () => {
+  const sitemap = readFileSync(new URL('../dist/sitemap-0.xml', import.meta.url), 'utf8');
+  const servicesIndex = readFileSync(new URL('../dist/servicios/index.html', import.meta.url), 'utf8');
+  const paths = [
+    'ansiedad-cordoba',
+    'terapia-individual',
+    'terapia-pareja-cordoba',
+    'psicologia-personas-mayores',
+    'estimulacion-cognitiva',
+    'evaluacion-neuropsicologica',
+  ];
+
+  for (const slug of paths) {
+    const path = `/servicios/${slug}/`;
+    const page = readFileSync(new URL(`../dist${path}index.html`, import.meta.url), 'utf8');
+    assert.match(page, /<meta name="robots" content="noindex, follow"/, `${path} should remain pending`);
+    assert.match(page, /Pendiente de revisión profesional/);
+    assert.doesNotMatch(sitemap, new RegExp(path.replaceAll('/', '\\/')));
+    assert.doesNotMatch(servicesIndex, new RegExp(path.replaceAll('/', '\\/')));
+  }
+});

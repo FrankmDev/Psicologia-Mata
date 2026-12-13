@@ -25,7 +25,7 @@ Es una referencia temática, no un censo de competidores ni una comparación de 
 | Estimulación cognitiva | estimulación cognitiva a domicilio Córdoba; estimulación cognitiva personas mayores | Comercial local / conocer modalidad y alcance | `/servicios/estimulacion-cognitiva/` | Evaluación neuropsicológica y artículo de estimulación a domicilio, tras aprobación |
 | Evaluación | evaluación neuropsicológica Córdoba; evaluación de memoria y atención | Comercial local / informarse antes de consultar | `/servicios/evaluacion-neuropsicologica/` | Artículo sobre evaluación y contenidos de cambios de memoria, tras aprobación |
 
-Las páginas nuevas tienen `noindex` y aviso de revisión profesional. No incorporarlas al índice ni al sitemap hasta que María Ángeles Mata Cala revise y apruebe el contenido. Antes de indexarlas, comprobar otra vez tarifas, duración, modalidades, límites clínicos, datos estructurados y enlaces.
+Cada landing dispone de `reviewStatus` explícito en `src/data/serviceLandings.ts`. Las seis están en `pending`: tienen `noindex, follow`, canonical autorreferencial, aviso visible y quedan fuera del sitemap y de recomendaciones públicas. Para activar una landing ya revisada, cambiar únicamente su estado a `approved`; el template y el sitemap derivan del mismo estado. No interpretar este cambio como aprobación para las otras páginas.
 
 ## Contenidos prioritarios
 
@@ -37,8 +37,9 @@ Las páginas nuevas tienen `noindex` y aviso de revisión profesional. No incorp
 | 4 | olvidos normales con la edad y señales para consultar | Informativa / orientación | `/blog/olvidos-normales-edad-senales/` | Borrador `pending`; enlazar a evaluación y estimulación tras aprobación |
 | 5 | precio de psicólogo en Córdoba; tarifas y duración por servicio | Comercial / comparar precio | `/blog/precio-psicologo-cordoba-cuanto-cuesta/` | Borrador `pending`; verificar tarifas al aprobar y enlazar a `/servicios/#tarifas` |
 | 6 | cuándo ir al psicólogo; cómo elegir psicóloga en Córdoba; primera sesión | Informativa con intención local | `/blog/cuando-ir-al-psicologo/` | URL existente ampliada; mantener su canonical y reforzar enlaces a `/servicios/` y `/contacto/` |
+| 7 | ansiedad en Navidad: presión, límites y cuándo pedir ayuda | Informativa estacional evergreen | `/blog/ansiedad-en-navidad/` | Borrador `pending`, sin fecha/autoría publicada; landing de ansiedad como destino comercial solo cuando ambas estén aprobadas |
 
-Los cinco artículos nuevos no se deben mostrar en el índice ni en el sitemap mientras estén pendientes. Las rutas de revisión llevan `noindex, follow` y schema `WebPage`, sin atribuir autoría ni declarar fechas de publicación. Solo al aprobarse se emite `BlogPosting` con autoría y fechas. La versión final de todo contenido clínico requiere revisión profesional.
+Los seis artículos nuevos no se deben mostrar en índices públicos ni en el sitemap mientras estén pendientes. Las rutas de revisión llevan `noindex, follow` y schema `WebPage`, sin atribuir autoría ni declarar fechas de publicación. Solo al aprobarse se emite `BlogPosting` con autoría y fechas confirmadas. La URL `/blog/ansiedad-en-navidad/` se creó desde las instrucciones de este encargo porque el ZIP y el kit no estaban disponibles; requiere comparación con el original y aprobación profesional antes de activarse.
 
 `noindex` no es un control de acceso: estas rutas se generan en el build y pueden visitarse si se despliegan. No deben contener datos privados.
 
@@ -48,6 +49,7 @@ Los cinco artículos nuevos no se deben mostrar en el índice ni en el sitemap m
 - Conectar inicio, navegación y pie de página con el índice de servicios; usar páginas específicas como destino cuando el servicio encaje con el texto del enlace.
 - Desde cada artículo, enlazar a una página de servicio pertinente y a una guía complementaria; no crear URLs nuevas para consultas que ya cubre un artículo existente.
 - Evitar enlaces a borradores desde módulos editoriales públicos antes de su aprobación.
+- El clúster de ansiedad conecta las guías publicadas de ansiedad persistente, gestión de ansiedad, ansiedad en personas mayores, atención plena y cuándo consultar. La landing específica de ansiedad y el nuevo artículo navideño siguen pendientes; no enlazarlos desde páginas públicas hasta aprobación.
 - Mantener los CTA conectados a canales operativos. El formulario de contacto permanece deshabilitado; no prometer envío mediante ese formulario.
 
 ## Fuentes clínicas para revisión editorial
@@ -56,11 +58,12 @@ Los borradores incluyen referencias enlazadas a guías y recursos institucionale
 
 ## Comprobación antes de publicar
 
-1. Aprobar cada página y artículo con la profesional; confirmar que el servicio, el alcance y las tarifas coinciden con la oferta vigente.
-2. Cambiar el estado editorial y retirar el `noindex` solo para contenido aprobado.
-3. Incluir únicamente URLs aprobadas en el sitemap y revisar canonical, robots, títulos, descripciones, autoría y datos estructurados en el HTML generado.
-4. Comprobar todos los enlaces internos, los canales de contacto y las imágenes/licencias de uso. Las licencias de los recursos gráficos existentes siguen pendientes de verificación.
-5. Revisar rendimiento real en Search Console cuando haya acceso; no inferir demanda ni resultados a partir de esta planificación.
+1. Aprobar cada landing o artículo de forma individual con la profesional; confirmar que el servicio, el alcance y las tarifas coinciden con la oferta vigente.
+2. Cambiar `reviewStatus` de `pending` a `approved` en el objeto correspondiente. No se debe cambiar a nivel de colección.
+3. En artículos, añadir autoría y fechas reales solo cuando estén confirmadas. Comprobar `noindex`, canonical, metadatos, JSON-LD y sitemap en el HTML generado.
+4. No enlazar una pieza aprobada a otra landing todavía pendiente. Para ansiedad, aprobar por separado `/servicios/ansiedad-cordoba/` y `/blog/ansiedad-en-navidad/`; el template activa su enlace comercial únicamente cuando ambas estén aprobadas.
+5. Comprobar todos los enlaces, canales de contacto e imágenes/licencias. Las licencias de los recursos gráficos existentes siguen pendientes.
+6. Ejecutar `npm run build`, `npm run check:seo` y `npm test`; revisar rendimiento real en Search Console cuando haya acceso. No inferir demanda ni resultados.
 
 ## Comprobaciones técnicas repetibles
 

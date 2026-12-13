@@ -3,7 +3,7 @@ import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 import { blogPosts, blogPostsList, getBlogSitemapEntries, getCategorySitemapEntries, getIndexableCategoryPaths, getLatestPostModifiedDate } from './src/data/blog.ts';
-import { PENDING_SERVICE_PATHS } from './src/data/serviceLandings.ts';
+import { pendingServiceLandingPaths } from './src/data/serviceLandings.ts';
 
 // https://astro.build/config
 const SITE = 'https://matacalapsicologia.es';
@@ -17,7 +17,7 @@ const categorySitemapByPath = new Map(
 );
 
 const pendingEditorialPaths = new Set([
-  ...PENDING_SERVICE_PATHS,
+  ...pendingServiceLandingPaths,
   ...Object.values(blogPosts)
     .filter((post) => post.reviewStatus === 'pending')
     .map((post) => `/blog/${post.slug}/`),

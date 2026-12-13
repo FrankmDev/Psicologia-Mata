@@ -1,4 +1,5 @@
 import type { ImageMetadata } from 'astro';
+import type { ReviewStatus } from './editorialStatus';
 
 // Import images
 import autoestima from '../assets/autoestima.avif';
@@ -27,7 +28,7 @@ export interface BlogPost {
   category: string;
   image: ImageMetadata;
   imageAlt?: string;
-  reviewStatus?: 'pending' | 'approved';
+  reviewStatus: ReviewStatus;
   modifiedDate?: string;
   faq?: {
     question: string;
@@ -38,6 +39,7 @@ export interface BlogPost {
 
 const existingBlogPosts: Record<string, BlogPost> = {
   "cuando-ir-al-psicologo": {
+    reviewStatus: 'approved',
     slug: "cuando-ir-al-psicologo",
     title: "Cuándo ir al psicólogo: señales, mitos y qué esperar en la primera sesión",
     seoTitle: "Cuándo ir al psicólogo: señales, mitos y qué esperar",
@@ -268,7 +270,7 @@ const existingBlogPosts: Record<string, BlogPost> = {
 
       <p>En una conversación inicial puedes pedir que te expliquen el encuadre en palabras sencillas y valorar si la forma de trabajo encaja contigo. Desconfía de promesas de curación garantizada, plazos cerrados para todo el mundo o mensajes que te hagan sentir culpable por dudar.</p>
 
-      <p>La consulta de María Ángeles Mata Cala está en C/ Rodríguez Sánchez, 9, Córdoba, y ofrece atención presencial y online en los servicios indicados. Puedes ver las opciones de <a href="/servicios/terapia-individual/">terapia individual</a>, <a href="/servicios/terapia-pareja-cordoba/">terapia de pareja</a> y <a href="/servicios/#tarifas">tarifas publicadas</a> antes de contactar.</p>
+      <p>La consulta de María Ángeles Mata Cala está en C/ Rodríguez Sánchez, 9, Córdoba, y ofrece atención presencial y online en los servicios indicados. Puedes ver las opciones de <a href="/servicios/#individual">terapia individual</a>, <a href="/servicios/#pareja">terapia de pareja</a> y <a href="/servicios/#tarifas">tarifas publicadas</a> antes de contactar.</p>
 
       <h2>Presencial u online: qué conviene en cada caso</h2>
 
@@ -396,6 +398,7 @@ const existingBlogPosts: Record<string, BlogPost> = {
     `
   },
   "ansiedad-personas-mayores": {
+    reviewStatus: 'approved',
     slug: "ansiedad-personas-mayores",
     title: "Ansiedad en personas mayores: señales, causas y cómo ayudar",
     seoTitle: "Ansiedad en personas mayores: síntomas y tratamiento psicológico",
@@ -682,6 +685,7 @@ const existingBlogPosts: Record<string, BlogPost> = {
     `
   },
   "atencion-plena-mindfulness-psicologia": {
+    reviewStatus: 'approved',
     slug: "atencion-plena-mindfulness-psicologia",
     title: "Atención plena: qué es, para qué sirve y cómo integrarla en terapia",
     seoTitle: "Atención plena y mindfulness: guía psicológica profesional",
@@ -833,6 +837,7 @@ const existingBlogPosts: Record<string, BlogPost> = {
     `
   },
   "ansiedad-persistente-tratamiento-psicologico": {
+    reviewStatus: 'approved',
     slug: "ansiedad-persistente-tratamiento-psicologico",
     title: "Ansiedad persistente: cómo reconocerla y qué opciones de tratamiento existen",
     seoTitle: "Ansiedad persistente y tratamiento psicológico en Córdoba",
@@ -999,6 +1004,7 @@ const existingBlogPosts: Record<string, BlogPost> = {
     `
   },
   "terapia-de-pareja-cuando-empezar": {
+    reviewStatus: 'approved',
     slug: "terapia-de-pareja-cuando-empezar",
     title: "Terapia de pareja: cuándo empezar, qué esperar y qué dice la evidencia",
     seoTitle: "Terapia de pareja en Córdoba: cuándo empezar y cómo puede ayudar",
@@ -1145,6 +1151,7 @@ const existingBlogPosts: Record<string, BlogPost> = {
     `
   },
   "beneficios-terapia-individual": {
+    reviewStatus: 'approved',
     slug: "beneficios-terapia-individual",
     title: "Beneficios de la terapia individual: cómo puede ayudar y qué esperar",
     seoTitle: "Terapia individual en Córdoba: beneficios y qué esperar",
@@ -1228,6 +1235,7 @@ const existingBlogPosts: Record<string, BlogPost> = {
     `
   },
   "comunicacion-pareja": {
+    reviewStatus: 'approved',
     slug: "comunicacion-pareja",
     title: "Comunicación en pareja: cuando hablar no basta",
     seoTitle: "Comunicación en pareja: cómo mejorarla con ayuda psicológica",
@@ -1321,6 +1329,7 @@ const existingBlogPosts: Record<string, BlogPost> = {
     `
   },
   "gestion-ansiedad": {
+    reviewStatus: 'approved',
     slug: "gestion-ansiedad",
     title: "Cómo gestionar la ansiedad cuando el cuerpo se activa",
     seoTitle: "Gestionar la ansiedad: técnicas psicológicas que pueden ayudar",
@@ -1396,6 +1405,7 @@ const existingBlogPosts: Record<string, BlogPost> = {
     `
   },
   "autoestima-saludable": {
+    reviewStatus: 'approved',
     slug: "autoestima-saludable",
     title: "Baja autoestima: señales, causas y cómo trabajarla",
     seoTitle: "Baja autoestima: señales y cómo trabajarla en terapia",
@@ -1536,7 +1546,7 @@ export function resolvePostImageUrl(image: ImageMetadata, siteUrl: string): stri
 
 export const blogPostsList = Object.values(blogPosts).sort(
   (a, b) => parseBlogDate(b.date).getTime() - parseBlogDate(a.date).getTime(),
-).filter((post) => post.reviewStatus !== 'pending');
+).filter((post) => post.reviewStatus === 'approved');
 
 /** Artículo más reciente (destacado en inicio y blog). */
 export function getFeaturedPost(): BlogPost {
