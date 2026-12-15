@@ -1,5 +1,4 @@
 import type { ImageMetadata } from 'astro';
-import type { ReviewStatus } from './editorialStatus';
 import mariaAngelesImage from '../assets/maria-angeles-mata.avif';
 import parejaImage from '../assets/terapia-pareja.avif';
 import mayoresImage from '../assets/estimulacion-cognitiva.avif';
@@ -8,7 +7,6 @@ import evaluacionImage from '../assets/evaluacion.avif';
 import individualImage from '../assets/terapia-individual.avif';
 
 export interface ServiceLandingPage {
-  reviewStatus: ReviewStatus;
   slug: string;
   serviceId: string;
   label: string;
@@ -33,7 +31,6 @@ export interface ServiceLandingPage {
 
 export const serviceLandingPages: ServiceLandingPage[] = [
   {
-    reviewStatus: 'approved',
     slug: 'ansiedad-cordoba',
     serviceId: 'individual',
     label: 'Ansiedad · terapia individual',
@@ -77,6 +74,7 @@ export const serviceLandingPages: ServiceLandingPage[] = [
       { question: '¿Qué diferencia hay entre psicólogo y psiquiatra?', answer: 'El psiquiatra es un médico especialista y puede prescribir medicación. La psicóloga interviene mediante procedimientos psicológicos y no prescribe fármacos. En algunos casos, ambos profesionales pueden coordinarse.' }
     ],
     relatedServices: [
+      { title: 'Terapia para la depresión', href: '/servicios/depresion-cordoba/', description: 'Cuando el ánimo bajo y la desmotivación se mantienen en el tiempo.' },
       { title: 'Terapia de pareja', href: '/servicios/terapia-pareja-cordoba/', description: 'Un espacio conjunto para trabajar comunicación y conflictos.' },
       { title: 'Terapia familiar', href: '/servicios/#familiar', description: 'Roles, límites y convivencia cuando el conflicto afecta a la familia.' },
       { title: 'Evaluación neuropsicológica', href: '/servicios/evaluacion-neuropsicologica/', description: 'Cuando preocupan cambios en memoria, atención o concentración.' },
@@ -92,7 +90,62 @@ export const serviceLandingPages: ServiceLandingPage[] = [
     ]
   },
   {
-    reviewStatus: 'pending',
+    slug: 'depresion-cordoba',
+    serviceId: 'individual',
+    label: 'Depresión · terapia individual',
+    title: 'Terapia para la depresión en Córdoba',
+    seoTitle: 'Psicóloga para depresión en Córdoba | María Ángeles Mata',
+    description: 'Terapia psicológica para la depresión en Córdoba, presencial, online y a domicilio. Psicóloga general sanitaria AN 12177. Sesión de 50 min, 60 €. Pide cita.',
+    excerpt: 'Cuando la tristeza, el cansancio o la falta de ganas se alargan, no tienes que sostenerlo en soledad. Terapia individual presencial en Córdoba, online o a domicilio en determinados casos.',
+    image: individualImage,
+    imageAlt: 'Espacio de terapia individual para trabajar el estado de ánimo, imagen ilustrativa',
+    intro: 'Soy María Ángeles Mata Cala, psicóloga general sanitaria (AN 12177). En mi consulta de Córdoba acompaño a personas adultas que atraviesan un bajo estado de ánimo, desmotivación, una pérdida o un periodo en el que todo cuesta más de lo habitual.',
+    situations: [
+      'Llevas semanas con tristeza, vacío o desánimo que no mejoran aunque descanses.',
+      'Has perdido el interés o el disfrute por cosas que antes te gustaban.',
+      'Te cuesta levantarte, concentrarte o relacionarte con la energía de antes.',
+      'Duermes mucho más o mucho menos, o notas cambios en el apetito.',
+      'Te criticas con dureza, te sientes culpable o piensas que no vales.',
+      'Atraviesas un duelo, una ruptura, una pérdida laboral u otro cambio que te ha dejado sin fuerzas.'
+    ],
+    serviceExplanation: 'La depresión es frecuente y puede abordarse con psicoterapia. Trabajo principalmente con Terapia Cognitivo-Conductual (TCC), un enfoque con respaldo científico para los problemas del estado de ánimo, que incluye herramientas como la activación conductual, el trabajo con los pensamientos autocríticos y la recuperación gradual de rutinas y actividades con sentido. Cuando encaja, puedo integrar elementos de ACT y mindfulness. Según tu caso, la terapia puede ir sola o combinarse con seguimiento médico o psiquiátrico, con quien puedo coordinarme si resulta útil.',
+    process: [
+      { title: 'Primera sesión', description: 'Me cuentas cómo te encuentras, desde cuándo y qué ha cambiado. Te explico cómo trabajo, la confidencialidad, la duración y el coste, para que decidas con calma.' },
+      { title: 'Valoración y objetivos', description: 'Revisamos tu estado de ánimo, el sueño, las rutinas y los factores que mantienen el malestar. Si creo que también necesitas una valoración médica o psiquiátrica, te lo digo con claridad.' },
+      { title: 'Trabajo y seguimiento', description: 'Acordamos pasos pequeños y realistas para recuperar actividad, descanso y relaciones, y revisamos cómo te está resultando. La terapia no se alarga sin motivo.' }
+    ],
+    modality: 'Presencial en C/ Rodríguez Sánchez, 9, 14003 Córdoba; online por videollamada cuando el formato es adecuado; o a domicilio en Córdoba en determinados casos. La zona, la disponibilidad y cualquier posible coste de desplazamiento se confirman al contactar.',
+    duration: '50 minutos por sesión individual.',
+    price: '60 € por sesión de 50 minutos. La primera sesión tiene la misma tarifa que las siguientes.',
+    limits: [
+      'Esta consulta es privada y no tiene convenio con la Seguridad Social.',
+      'La psicóloga no prescribe fármacos; cuando procede, puede coordinarse con medicina o psiquiatría.',
+      'No se prometen resultados ni plazos cerrados: el ritmo y el enfoque se revisan contigo.',
+      'Si tienes pensamientos de hacerte daño o hay riesgo para tu vida, llama al 112 o al 024 (línea gratuita de atención a la conducta suicida, 24 horas).'
+    ],
+    faqs: [
+      { question: '¿Cómo sé si es depresión o una mala racha?', answer: 'Todas las personas pasan por épocas de tristeza o cansancio. Conviene consultar cuando el bajo estado de ánimo o la pérdida de interés se mantienen durante semanas y afectan al sueño, al trabajo, a las relaciones o a tu día a día. En la primera sesión valoramos tu situación y, si hace falta, te oriento hacia otros profesionales.' },
+      { question: '¿Necesito derivación médica para pedir cita?', answer: 'No. Puedes contactar directamente, sin derivación ni informe previo. Si por tu situación conviene una valoración médica o psiquiátrica, te lo indicaré.' },
+      { question: '¿La terapia psicológica es suficiente o necesito medicación?', answer: 'La psicoterapia es un tratamiento de primera línea para la depresión. En depresión leve puede bastar por sí sola; en cuadros moderados o graves suele valorarse junto con seguimiento médico. Esa decisión corresponde al médico o psiquiatra, y puedo coordinarme con ellos.' },
+      { question: '¿Cuánto cuesta y cuánto dura una sesión?', answer: 'La sesión individual cuesta 60 € y dura 50 minutos.' },
+      { question: '¿Cuánto tiempo tardaré en notar mejoría?', answer: 'Depende de cada persona, de la intensidad del malestar y del tiempo que lleve. Los primeros cambios suelen notarse al recuperar rutinas, sueño y actividad, pero no puedo prometer plazos: revisamos juntas cómo evoluciona.' },
+      { question: '¿Puedo hacer la terapia online?', answer: 'En muchos casos sí, siempre que tengas privacidad, una conexión estable y el formato encaje con tu situación. Si considero que otro formato sería más adecuado, te lo comentaré.' },
+      { question: '¿Qué hago si tengo pensamientos de hacerme daño?', answer: 'No esperes a la próxima sesión. Si hay riesgo inmediato, llama al 112. Si tienes pensamientos suicidas o te preocupa otra persona, el 024 es una línea gratuita, confidencial y atendida las 24 horas. También puedes acudir a urgencias o a tu centro de salud.' }
+    ],
+    relatedServices: [
+      { title: 'Terapia para la ansiedad', href: '/servicios/ansiedad-cordoba/', description: 'Cuando el malestar principal es la ansiedad o el estrés.' },
+      { title: 'Terapia individual', href: '/servicios/terapia-individual/', description: 'Un espacio confidencial para trabajar objetivos personales.' },
+      { title: 'Terapia de pareja', href: '/servicios/terapia-pareja-cordoba/', description: 'Un espacio conjunto para trabajar comunicación y conflictos.' },
+      { title: 'Contacto', href: '/contacto/', description: 'Teléfono, WhatsApp, email y cómo llegar a la consulta.' }
+    ],
+    relatedArticles: [
+      { title: 'Depresión: señales, diferencias con la tristeza y cuándo pedir ayuda', href: '/blog/depresion-senales-cuando-pedir-ayuda/' },
+      { title: 'Cuándo ir al psicólogo y qué esperar de la primera sesión', href: '/blog/cuando-ir-al-psicologo/' },
+      { title: 'Baja autoestima: señales, causas y cómo trabajarla', href: '/blog/autoestima-saludable/' },
+      { title: 'Beneficios de la terapia individual: qué esperar', href: '/blog/beneficios-terapia-individual/' }
+    ]
+  },
+  {
     slug: 'terapia-pareja-cordoba',
     serviceId: 'pareja',
     label: 'Relaciones · terapia de pareja',
@@ -118,7 +171,7 @@ export const serviceLandingPages: ServiceLandingPage[] = [
     ],
     modality: 'Sesiones presenciales en Córdoba y modalidad online, si resulta adecuada. La modalidad y la participación de cada persona se acuerdan al iniciar.',
     duration: '60 minutos por sesión de pareja.',
-    price: '70 € por sesión de 60 minutos, según la tarifa publicada actualmente en Servicios. Confirma el importe antes de reservar.',
+    price: '70 € por sesión de 60 minutos.',
     limits: [
       'La terapia no sirve para asignar culpables ni garantiza reconciliación o continuidad de la relación.',
       'Si existe violencia, coerción, miedo o riesgo, una sesión conjunta puede no ser segura. Es importante comunicarlo para valorar otros recursos.',
@@ -128,7 +181,7 @@ export const serviceLandingPages: ServiceLandingPage[] = [
       { question: '¿Tenemos que acudir las dos personas desde el principio?', answer: 'La terapia de pareja está pensada para trabajar la relación con ambas personas. La primera toma de contacto sirve para acordar cómo organizar la valoración y resolver dudas.' },
       { question: '¿La terapeuta nos dirá si debemos seguir juntos?', answer: 'No. El espacio ayuda a comprender la situación y valorar opciones; no decide por vosotros ni impone una decisión.' },
       { question: '¿Qué ocurre si una persona no quiere acudir?', answer: 'Puedes pedir información individual sobre cómo abordar la situación. La terapia de pareja requiere valorar la disposición y seguridad de ambas personas.' },
-      { question: '¿Cuánto cuesta la terapia de pareja?', answer: 'La tarifa publicada actualmente es de 70 € por una sesión de 60 minutos. Conviene confirmarla antes de reservar.' }
+      { question: '¿Cuánto cuesta la terapia de pareja?', answer: 'La sesión de terapia de pareja cuesta 70 € y dura 60 minutos.' }
     ],
     relatedServices: [
       { title: 'Terapia individual', href: '/servicios/terapia-individual/', description: 'Un espacio individual para abordar decisiones o malestar personal.' },
@@ -140,7 +193,6 @@ export const serviceLandingPages: ServiceLandingPage[] = [
     ]
   },
   {
-    reviewStatus: 'pending',
     slug: 'psicologia-personas-mayores',
     serviceId: 'mayores',
     label: 'Bienestar psicológico · personas mayores',
@@ -167,7 +219,7 @@ export const serviceLandingPages: ServiceLandingPage[] = [
     ],
     modality: 'La terapia individual y la estimulación cognitiva están disponibles online o a domicilio en Córdoba; la terapia individual también se realiza en consulta. La disponibilidad y la zona de atención domiciliaria deben confirmarse al contactar.',
     duration: 'Depende del servicio: terapia individual 50 minutos; estimulación cognitiva 45–60 minutos. La evaluación neuropsicológica requiere acordar duración y alcance.',
-    price: 'La tarifa publicada para terapia individual es 60 € por 50 minutos. Evaluación neuropsicológica y estimulación cognitiva: precio a consultar. Confirma modalidad, desplazamiento y tarifa antes de reservar.',
+    price: 'Terapia individual: 60 € por sesión de 50 minutos. Evaluación neuropsicológica y estimulación cognitiva: precio a consultar. Modalidad, desplazamiento y tarifa se confirman antes de reservar.',
     limits: [
       'La edad por sí sola no indica un problema psicológico ni cognitivo.',
       'Los cambios de memoria tienen posibles causas distintas y deben valorarse clínicamente; esta página no diagnostica.',
@@ -191,7 +243,6 @@ export const serviceLandingPages: ServiceLandingPage[] = [
     ]
   },
   {
-    reviewStatus: 'pending',
     slug: 'estimulacion-cognitiva',
     serviceId: 'cognitiva',
     label: 'Memoria · estimulación cognitiva',
@@ -209,25 +260,25 @@ export const serviceLandingPages: ServiceLandingPage[] = [
       'La familia quiere consultar opciones de acompañamiento no diagnóstico.',
       'Se desea conocer si encaja mejor una atención a domicilio o una sesión online.'
     ],
-    serviceExplanation: 'El servicio publicado por Mata Cala Psicología incluye estimulación cognitiva online o a domicilio en Córdoba, con actividades y materiales adaptados. La estimulación no permite establecer por sí sola la causa de un olvido y no sustituye una evaluación médica o neuropsicológica cuando hay cambios que afectan a la vida cotidiana.',
+    serviceExplanation: 'Ofrezco estimulación cognitiva online o a domicilio en Córdoba, con actividades y materiales adaptados. La estimulación no permite establecer por sí sola la causa de un olvido y no sustituye una evaluación médica o neuropsicológica cuando hay cambios que afectan a la vida cotidiana.',
     process: [
       { title: 'Conversación inicial', description: 'Se pregunta por la situación, los intereses de la persona, sus preferencias y las condiciones para trabajar en casa o por videollamada.' },
       { title: 'Acordar objetivos de actividad', description: 'Se concreta qué funciones o rutinas se quieren ejercitar y se adaptan las tareas. Si hace falta aclarar primero un cambio cognitivo, se valora una evaluación.' },
       { title: 'Sesiones y revisión', description: 'Las actividades se ajustan según la experiencia de la persona. El seguimiento permite revisar si el formato continúa siendo útil y adecuado.' }
     ],
-    modality: 'Online o a domicilio en Córdoba, de acuerdo con la información actual del servicio. El desplazamiento y la disponibilidad del domicilio deben confirmarse al solicitar información.',
-    duration: '45–60 minutos por sesión, según la información publicada actualmente.',
-    price: 'La tarifa de estimulación cognitiva no aparece publicada; se consulta antes de reservar. Pregunta si existe coste de desplazamiento para la zona del domicilio.',
+    modality: 'Online o a domicilio en Córdoba. El desplazamiento y la disponibilidad del domicilio se confirman al solicitar información.',
+    duration: '45–60 minutos por sesión.',
+    price: 'El precio de la estimulación cognitiva se confirma al consultar. Pregunta también por el posible coste de desplazamiento según la zona del domicilio.',
     limits: [
       'No es una prueba diagnóstica ni determina si una persona tiene deterioro cognitivo o demencia.',
       'No se debe anunciar como un método que previene el Alzheimer, revierte un deterioro o garantiza mejoras.',
       'Si los cambios de memoria son recientes, progresivos o interfieren con la vida diaria, consulta con un profesional sanitario para valorar su causa.'
     ],
     faqs: [
-      { question: '¿En qué consiste la estimulación cognitiva a domicilio?', answer: 'En realizar en casa actividades adaptadas a la persona, sus preferencias y el objetivo acordado. El servicio publicado tiene una duración orientativa de 45–60 minutos por sesión.' },
+      { question: '¿En qué consiste la estimulación cognitiva a domicilio?', answer: 'En realizar en casa actividades adaptadas a la persona, sus preferencias y el objetivo acordado. Cada sesión dura entre 45 y 60 minutos.' },
       { question: '¿Para quién puede ser adecuada?', answer: 'La adecuación depende de las necesidades y del objetivo. Se conversa antes de comenzar; no todas las dificultades de memoria se abordan con estimulación cognitiva.' },
       { question: '¿La estimulación cognitiva previene la demencia?', answer: 'No se puede garantizar que una actividad individual prevenga una demencia. Este servicio se presenta como trabajo de actividad cognitiva, no como prevención ni tratamiento de una enfermedad.' },
-      { question: '¿Cuánto cuesta y qué zonas cubre el domicilio?', answer: 'El precio no está publicado en la ficha actual y se confirma al consultar. El servicio indica domicilio en Córdoba; pregunta por disponibilidad y posible desplazamiento según la zona.' }
+      { question: '¿Cuánto cuesta y qué zonas cubre el domicilio?', answer: 'El precio se confirma al consultar. Atiendo a domicilio en Córdoba; pregunta por disponibilidad y posible desplazamiento según la zona.' }
     ],
     relatedServices: [
       { title: 'Evaluación neuropsicológica', href: '/servicios/evaluacion-neuropsicologica/', description: 'Una valoración para explorar cambios en memoria, atención u otras funciones.' },
@@ -240,7 +291,6 @@ export const serviceLandingPages: ServiceLandingPage[] = [
     ]
   },
   {
-    reviewStatus: 'pending',
     slug: 'evaluacion-neuropsicologica',
     serviceId: 'evaluacion',
     label: 'Memoria · evaluación neuropsicológica',
@@ -258,15 +308,15 @@ export const serviceLandingPages: ServiceLandingPage[] = [
       'Necesidad de describir fortalezas y dificultades para orientar una consulta posterior.',
       'Derivación o recomendación de otro profesional sanitario para explorar el funcionamiento cognitivo.'
     ],
-    serviceExplanation: 'La evaluación publicada por el centro contempla entrevista psicológica y pruebas estandarizadas seleccionadas según el objetivo, con informe incluido según la información actual del servicio. Una evaluación describe resultados en un contexto y momento determinados; no sustituye por sí sola una valoración médica, neurológica ni el diagnóstico diferencial de todas las posibles causas.',
+    serviceExplanation: 'La evaluación contempla entrevista psicológica y pruebas estandarizadas seleccionadas según el objetivo, con informe incluido. Una evaluación describe resultados en un contexto y momento determinados; no sustituye por sí sola una valoración médica, neurológica ni el diagnóstico diferencial de todas las posibles causas.',
     process: [
       { title: 'Entrevista inicial', description: 'Se concreta el motivo, la historia relevante, las dificultades observadas y cómo afectan a la vida cotidiana. La persona atendida participa en las decisiones.' },
       { title: 'Selección de pruebas', description: 'Las pruebas se eligen según la pregunta de evaluación y las características de la persona. No se aplica necesariamente la misma batería a todo el mundo.' },
       { title: 'Devolución e informe', description: 'Se explican los resultados y los límites de la valoración. El alcance del informe y las recomendaciones se acuerdan antes de iniciar el proceso.' }
     ],
-    modality: 'La ficha actual del servicio indica modalidad presencial y online cuando procede. La adecuación de las pruebas a distancia depende del objetivo, las condiciones técnicas y las características de cada persona; se acuerda previamente.',
-    duration: 'La ficha de Servicios publica una referencia de 90–120 minutos. El tiempo total puede variar según el número de encuentros y el alcance acordado.',
-    price: 'Precio a consultar. La información actual del centro indica informe incluido; confirma antes de reservar qué incluye el presupuesto, cuántos encuentros contempla y el alcance del documento.',
+    modality: 'Presencial u online cuando procede. La adecuación de las pruebas a distancia depende del objetivo, las condiciones técnicas y las características de cada persona; se acuerda previamente.',
+    duration: 'Como referencia, entre 90 y 120 minutos. El tiempo total puede variar según el número de encuentros y el alcance acordado.',
+    price: 'Presupuesto a consultar, con informe incluido. Antes de empezar te explico qué incluye, cuántos encuentros contempla y el alcance del documento.',
     limits: [
       'Una evaluación neuropsicológica no identifica por sí sola todas las causas médicas de un cambio cognitivo.',
       'El resultado de una prueba aislada no equivale a un diagnóstico y debe interpretarse junto con la entrevista y el contexto.',
@@ -276,7 +326,7 @@ export const serviceLandingPages: ServiceLandingPage[] = [
       { question: '¿Necesito un diagnóstico médico para solicitar una evaluación?', answer: 'No necesariamente. Puedes preguntar por una valoración si hay cambios que te preocupan; en la primera conversación se aclara si la evaluación es el paso adecuado o si conviene consultar primero otro servicio sanitario.' },
       { question: '¿Qué funciones se pueden valorar?', answer: 'Según la pregunta de evaluación, pueden explorarse memoria, atención, lenguaje, orientación, planificación y otras funciones. La selección de pruebas se decide para cada caso.' },
       { question: '¿La evaluación confirma si existe Alzheimer?', answer: 'No por sí sola. El diagnóstico requiere una valoración clínica más amplia y, cuando procede, pruebas médicas y coordinación con los profesionales correspondientes.' },
-      { question: '¿Cuánto dura y cuál es el precio?', answer: 'La ficha actual indica 90–120 minutos como referencia y precio a consultar. El tiempo total y el presupuesto dependen del alcance; pide que te lo aclaren antes de empezar.' }
+      { question: '¿Cuánto dura y cuál es el precio?', answer: 'Como referencia, entre 90 y 120 minutos, con presupuesto a consultar. El tiempo total y el precio dependen del alcance; te los aclaro antes de empezar.' }
     ],
     relatedServices: [
       { title: 'Estimulación cognitiva', href: '/servicios/estimulacion-cognitiva/', description: 'Conoce el servicio de actividades cognitivas online o a domicilio.' },
@@ -289,7 +339,6 @@ export const serviceLandingPages: ServiceLandingPage[] = [
     ]
   },
   {
-    reviewStatus: 'pending',
     slug: 'terapia-individual',
     serviceId: 'individual',
     label: 'Bienestar emocional · terapia individual',
@@ -315,7 +364,7 @@ export const serviceLandingPages: ServiceLandingPage[] = [
     ],
     modality: 'Presencial en la consulta, online o a domicilio en Córdoba. La modalidad se acuerda en función de tus preferencias y de si es adecuada para tu situación; consulta disponibilidad y zona para las sesiones en casa.',
     duration: '50 minutos por sesión.',
-    price: '60 € por sesión de 50 minutos, según la tarifa publicada actualmente. La web no indica una tarifa distinta para la primera sesión; confirma el importe antes de reservar.',
+    price: '60 € por sesión de 50 minutos. La primera sesión tiene la misma tarifa que las siguientes.',
     limits: [
       'La terapia no reemplaza atención médica o psiquiátrica cuando esta sea necesaria.',
       'El psicólogo general sanitario no prescribe medicación.',
@@ -323,12 +372,13 @@ export const serviceLandingPages: ServiceLandingPage[] = [
     ],
     faqs: [
       { question: '¿Qué pasa en la primera sesión?', answer: 'Se conversa sobre lo que te trae, el contexto y tus expectativas. También puedes conocer la forma de trabajo y decidir con calma si quieres continuar.' },
-      { question: '¿Cuánto cuesta la terapia individual?', answer: 'La tarifa publicada actualmente es de 60 € por sesión de 50 minutos. Confirma el importe al consultar disponibilidad.' },
-      { question: '¿La primera sesión es gratuita?', answer: 'La web no indica una tarifa distinta para la primera sesión. La tarifa individual publicada es de 60 € por 50 minutos; confirma el importe al contactar.' },
+      { question: '¿Cuánto cuesta la terapia individual?', answer: 'La sesión individual cuesta 60 € y dura 50 minutos.' },
+      { question: '¿La primera sesión es gratuita?', answer: 'No. La primera sesión tiene la misma tarifa que las siguientes: 60 € por 50 minutos. Antes de reservar puedes escribirme o llamarme para resolver dudas.' },
       { question: '¿Puedo elegir sesiones online o a domicilio?', answer: 'Sí. Se ofrece terapia online y terapia individual a domicilio en Córdoba. La conveniencia y disponibilidad de cada modalidad se hablan contigo antes de empezar.' }
     ],
     relatedServices: [
       { title: 'Terapia para la ansiedad', href: '/servicios/ansiedad-cordoba/', description: 'Información específica si el malestar principal es la ansiedad.' },
+      { title: 'Terapia para la depresión', href: '/servicios/depresion-cordoba/', description: 'Información específica si el malestar principal es el ánimo bajo.' },
       { title: 'Terapia de pareja', href: '/servicios/terapia-pareja-cordoba/', description: 'Un espacio conjunto para trabajar dificultades relacionales.' }
     ],
     relatedArticles: [
@@ -338,11 +388,6 @@ export const serviceLandingPages: ServiceLandingPage[] = [
     ]
   }
 ];
-
-export const approvedServiceLandingPages = serviceLandingPages.filter((page) => page.reviewStatus === 'approved');
-export const pendingServiceLandingPaths = serviceLandingPages
-  .filter((page) => page.reviewStatus === 'pending')
-  .map((page) => `/servicios/${page.slug}/`);
 
 export function getServiceLanding(slug: string): ServiceLandingPage | undefined {
   return serviceLandingPages.find((page) => page.slug === slug);

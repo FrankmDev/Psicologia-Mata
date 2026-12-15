@@ -3,6 +3,7 @@
 from collections import Counter
 from html.parser import HTMLParser
 import json
+import re
 from pathlib import Path
 import sys
 from urllib.parse import unquote, urljoin, urlsplit
@@ -173,14 +174,10 @@ def main():
 
         noindex = "noindex" in page.meta.get("robots", "")
         is_service_landing = path.startswith("/servicios/") and path != "/servicios/"
-        service_pending = is_service_landing and "Pendiente de revisión profesional" in page.text
-        if service_pending:
-            check(not noindex, path, "pending service landing should be indexable by request")
-            check(ORIGIN + path in sitemap, path, "pending service landing is absent from sitemap")
+        if is_service_landing:
+            check(not noindex, path, "service landing must be indexable")
             check(any(schema.get("@type") == "Service" for schema in page.schemas), path, "service landing lacks Service schema")
-        elif is_service_landing:
-            check(not noindex, path, "approved service landing must be indexable")
-            check(any(schema.get("@type") == "Service" for schema in page.schemas), path, "approved service landing lacks Service schema")
+        check(not re.search(r"pendiente de revisi|borrador|aprobaci[oó]n cl[ií]nica", page.text, re.I), path, "page shows editorial-status text")
         if noindex:
             check(ORIGIN + path not in sitemap, path, "noindex URL appears in sitemap")
         else:
@@ -194,20 +191,11 @@ def main():
             hero = [image for image in page.images if image.get("aria-hidden") == "true"]
             check(bool(hero) and hero[0].get("loading") == "eager", path, "article hero must not be lazy")
             check(bool(hero) and hero[0].get("fetchpriority") == "high", path, "article hero must have high fetch priority")
-            pending_article = "Borrador pendiente de revisión clínica" in page.text
-            if pending_article:
-                check(not noindex, path, "pending article should be indexable by request")
-                check(ORIGIN + path in sitemap, path, "pending article is absent from sitemap")
-                check(not page.meta.get("author") and not page.meta.get("article:author"), path, "pending article claims professional authorship")
-                check(not any(schema.get("@type") == "BlogPosting" for schema in page.schemas), path, "pending article claims published BlogPosting status")
-                check(not page.meta.get("article:published_time"), path, "pending article claims publication date")
-                check(not page.post_navigation_links, path, "pending article has invented previous/next article")
-            else:
-                article = next((schema for schema in page.schemas if schema.get("@type") == "BlogPosting"), {})
-                modified = article.get("dateModified", "")[:10]
-                check(bool(article.get("author", {}).get("name")), path, "missing article author")
-                check(bool(modified) and (sitemap.get(ORIGIN + path) or "")[:10] == modified, path, "sitemap lastmod differs from article dateModified")
-                check(page.meta.get("article:modified_time") == article.get("dateModified"), path, "Open Graph/schema modification dates differ")
+            article = next((schema for schema in page.schemas if schema.get("@type") == "BlogPosting"), {})
+            modified = article.get("dateModified", "")[:10]
+            check(bool(article.get("author", {}).get("name")), path, "missing article author")
+            check(bool(modified) and (sitemap.get(ORIGIN + path) or "")[:10] == modified, path, "sitemap lastmod differs from article dateModified")
+            check(page.meta.get("article:modified_time") == article.get("dateModified"), path, "Open Graph/schema modification dates differ")
         for schema in page.schemas:
             check(schema.get("@context") == "https://schema.org", path, "unexpected schema context")
             if schema.get("@type") in ("Person", "ProfessionalService"):

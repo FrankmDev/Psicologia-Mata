@@ -25,22 +25,13 @@ if (!post) {
 const title = post.seoTitle ?? `${post.title} | Blog de psicología en Córdoba`;
 const canonicalUrl = absoluteUrl(`/blog/${slug}/`);
 
-const isPendingReview = post.reviewStatus === 'pending';
-const datePublished = isPendingReview ? undefined : formatBlogDateISO8601(post.date);
-const dateModified = isPendingReview
-  ? undefined
-  : formatBlogDateISO8601(post.modifiedDate ?? post.date);
+const datePublished = formatBlogDateISO8601(post.date);
+const dateModified = formatBlogDateISO8601(post.modifiedDate ?? post.date);
 const postImageUrl = resolvePostImageUrl(post.image, SITE_URL);
-const categoryPath = isPendingReview ? '/blog/' : getCategoryUrl(post.category);
+const categoryPath = getCategoryUrl(post.category);
 const categoryUrl = absoluteUrl(categoryPath);
 
-const articleContentForDisplay = isPendingReview
-  ? post.content
-      .replace(/<div class="article-cta">[\s\S]*?<\/div>/g, '')
-      .replace(/<a href="\/servicios\/[^"]*">([\s\S]*?)<\/a>/g, '$1')
-      .replace(/<a href="tel:[^"]*">([\s\S]*?)<\/a>/g, '$1')
-  : post.content;
-const { html: articleHtml, toc: articleToc } = processArticleContent(articleContentForDisplay);
+const { html: articleHtml, toc: articleToc } = processArticleContent(post.content);
 const wordCount = articleHtml.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
 const keywordTags = post.keywords
   ? [...new Set(post.keywords.split(',').map((k) => k.trim()).filter(Boolean))].slice(0, 8)
@@ -50,8 +41,8 @@ const articleData = {
   headline: post.title,
   description: post.seoDescription ?? post.excerpt,
   image: postImageUrl,
-  ...(datePublished ? { datePublished } : {}),
-  ...(dateModified ? { dateModified } : {}),
+  datePublished,
+  dateModified,
   articleSection: post.category,
   keywords: keywordTags,
   wordCount,
@@ -69,7 +60,7 @@ const articleData = {
 const breadcrumbData = [
   { name: "Inicio", url: absoluteUrl('/') },
   { name: "Blog", url: absoluteUrl('/blog/') },
-  ...(!isPendingReview ? [{ name: post.category, url: categoryUrl }] : []),
+  { name: post.category, url: categoryUrl },
   { name: post.title, url: canonicalUrl }
 ];
 
@@ -105,12 +96,12 @@ const shareUrls = {
   {title}
   description={post.seoDescription ?? post.excerpt}
   keywords={post.keywords}
-  type={isPendingReview ? 'website' : 'article'}
+  type="article"
   ogImage={postImageUrl}
   ogImageAlt={post.title}
   canonical={`/blog/${slug}/`}
   noindex={false}
-  author={isPendingReview ? '' : 'María Ángeles Mata Cala'}
+  author="María Ángeles Mata Cala"
   publishedTime={datePublished}
   modifiedTime={dateModified}
   articleSection={post.category}
@@ -118,11 +109,7 @@ const shareUrls = {
   prevUrl={prevUrl}
   nextUrl={nextUrl}
 >
-  {isPendingReview ? (
-    <Schema slot="schema" type="webpage" data={{ name: post.title, description: post.seoDescription ?? post.excerpt, url: canonicalUrl, image: postImageUrl }} />
-  ) : (
-    <Schema slot="schema" type="article" data={articleData} />
-  )}
+  <Schema slot="schema" type="article" data={articleData} />
   <Schema slot="schema" type="breadcrumbs" data={breadcrumbData} />
   {post.faq && <Schema slot="schema" type="faqpage" data={post.faq} />}
   
@@ -174,7 +161,7 @@ const shareUrls = {
             <li><a href="/blog/" class="hover:text-alabaster transition-colors duration-300">Blog</a></li>
             <li aria-hidden="true" class="text-alabaster/20">/</li>
             <li class="text-terracotta-light">
-              {isPendingReview ? <span>{post.category}</span> : <a href={categoryPath} class="hover:text-alabaster transition-colors duration-300">{post.category}</a>}
+              <a href={categoryPath} class="hover:text-alabaster transition-colors duration-300">{post.category}</a>
             </li>
           </ol>
         </nav>
@@ -189,13 +176,9 @@ const shareUrls = {
               <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
               </svg>
-              {isPendingReview ? (
-                <span>Borrador · revisión clínica pendiente</span>
-              ) : (
-                <time datetime={formatBlogDateISO(post.date)}>{post.date}</time>
-              )}
+              <time datetime={formatBlogDateISO(post.date)}>{post.date}</time>
             </span>
-            {!isPendingReview && post.modifiedDate && post.modifiedDate !== post.date && (
+            {post.modifiedDate && post.modifiedDate !== post.date && (
               <span>Actualizado: <time datetime={formatBlogDateISO(post.modifiedDate)}>{post.modifiedDate}</time></span>
             )}
             <span class="w-1 h-1 rounded-full bg-alabaster/30"></span>
@@ -230,15 +213,6 @@ const shareUrls = {
       </div>
     </section>
 
-    {isPendingReview && (
-      <div class="container-editorial pt-8">
-        <aside class="border border-terracotta/35 bg-cream px-5 py-4 text-body-sm text-charcoal" role="note" aria-label="Estado editorial">
-          <strong class="text-ink">Borrador pendiente de revisión clínica por María Ángeles Mata Cala.</strong>
-          Este contenido aún no está aprobado para publicación definitiva.
-        </aside>
-      </div>
-    )}
-    
     <!-- Article Content - Editorial Layout -->
     <article class="bg-alabaster relative">
       
@@ -328,19 +302,14 @@ const shareUrls = {
                 />
               </a>
               <div class="min-w-0 flex-1">
-                {isPendingReview && <p class="text-label-sm text-charcoal mb-2">Profesional encargada de la revisión · aprobación pendiente</p>}
                 <p class="font-serif text-2xl text-ink mb-2">
                   <a href="/sobre-mi/" class="hover:text-olive transition-colors">María Ángeles Mata</a>
                 </p>
                 <p class="font-sans text-body-sm text-charcoal mb-4">Psicóloga general sanitaria · Colegiada nº AN 12177 · Terapia individual, de pareja y familiar en Córdoba y online</p>
                 <div class="flex flex-wrap items-center gap-x-6">
                   <a href="/sobre-mi/" class="inline-flex min-h-11 items-center text-label text-olive hover:text-ink transition-colors">Sobre mí</a>
-                  {!isPendingReview && (
-                    <>
-                      <a href="/contacto/" class="inline-flex min-h-11 items-center text-label text-olive hover:text-ink transition-colors">Contactar</a>
-                      <a href="/servicios/" class="inline-flex min-h-11 items-center text-label text-olive hover:text-ink transition-colors">Servicios</a>
-                    </>
-                  )}
+                  <a href="/contacto/" class="inline-flex min-h-11 items-center text-label text-olive hover:text-ink transition-colors">Contactar</a>
+                  <a href="/servicios/" class="inline-flex min-h-11 items-center text-label text-olive hover:text-ink transition-colors">Servicios</a>
                 </div>
               </div>
             </div>
@@ -455,7 +424,7 @@ const shareUrls = {
     </section>
     
     <!-- CTA Final -->
-    {!isPendingReview && <CTASection
+    <CTASection
       label="¿Te ha resultado útil?"
       title="Dar el paso puede ser"
       highlight="más sencillo"
@@ -464,7 +433,7 @@ const shareUrls = {
       secondaryAction={{ text: "697 733 060", href: "tel:+34697733060", icon: "phone" }}
       variant="light"
       centered={true}
-    />}
+    />
     
   </main>
   

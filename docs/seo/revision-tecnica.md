@@ -38,3 +38,5 @@
 - `astro check` requiere `@astrojs/check` y TypeScript, ausentes del proyecto; no se instalaron dependencias.
 - Los cinco borradores y seis páginas de servicio siguen pendientes de aprobación clínica y excluidos del sitemap. `noindex` no restringe el acceso por URL.
 - Revisar licencias de las imágenes y validar la versión clínica definitiva antes de publicar.
+
+> **Actualización 15-12-2026:** los artículos y landings que figuraban como pendientes se han publicado y ya no existe el estado `reviewStatus`. Todo el contenido es indexable y está en el sitemap; las menciones a «borrador» o «pendiente» de este documento son históricas.

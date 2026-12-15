@@ -15,7 +15,6 @@ interface Props {
 const { post, variant = 'default', headingLevel = 3, loading = 'lazy', delay = 0 } = Astro.props;
 
 const Heading = `h${headingLevel}` as 'h2' | 'h3';
-const isPending = post.reviewStatus === 'pending';
 const isFeatured = variant === 'featured';
 
 const imageWidths = isFeatured ? [480, 720, 960] : [360, 560, 760];
@@ -45,11 +44,7 @@ const imageSizes = isFeatured
 
     <div class="blog-card__body">
       <p class="blog-card__meta">
-        {isPending ? (
-          <span class="blog-card__status">Pendiente de revisión</span>
-        ) : (
-          <time datetime={formatBlogDateISO(post.date)}>{formatBlogDateLabel(post.date)}</time>
-        )}
+        <time datetime={formatBlogDateISO(post.date)}>{formatBlogDateLabel(post.date)}</time>
         <span class="blog-card__sep" aria-hidden="true"></span>
         <span>{post.readTime}<span class:list={['blog-card__sr', {'blog-card__sr--show': isFeatured}]}> de lectura</span></span>
       </p>
@@ -177,10 +172,6 @@ const imageSizes = isFeatured
     background: var(--color-border-strong);
   }
 
-  .blog-card__status {
-    color: var(--color-terracotta);
-    font-weight: 500;
-  }
 
   .blog-card__title {
     margin-top: 0.75rem;

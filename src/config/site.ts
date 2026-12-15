@@ -73,6 +73,7 @@ export const SOCIAL_PROFILES = [
 ] as const;
 
 export const PUBLIC_GSC_VERIFICATION = import.meta.env.PUBLIC_GSC_VERIFICATION ?? '';
+export const PUBLIC_BING_VERIFICATION = import.meta.env.PUBLIC_BING_VERIFICATION ?? '';
 
 /** Build absolute URL. Pages get a trailing slash; static assets (with extension) do not. */
 export function absoluteUrl(path: string = '/'): string {

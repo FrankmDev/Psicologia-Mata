@@ -56,8 +56,7 @@ const modalities = [
 
 const relatedArticles = page.relatedArticles.filter(({ href }) => {
   const slug = href.match(/^\/blog\/([^/]+)\/$/)?.[1];
-  const post = slug ? getPostBySlug(slug) : undefined;
-  return post && post.reviewStatus === 'approved';
+  return Boolean(slug && getPostBySlug(slug));
 });
 
 const breadcrumbData = [

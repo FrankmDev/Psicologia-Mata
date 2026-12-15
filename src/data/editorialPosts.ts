@@ -4,11 +4,9 @@ import evaluacion from '../assets/evaluacion.avif';
 import primeraSesion from '../assets/primera-sesion-psicologia.avif';
 import psicologia from '../assets/psicologia.avif';
 import estres from '../assets/estres.avif';
+import terapia from '../assets/terapia.avif';
 
-/**
- * Complete editorial drafts prepared for clinical review. They are deliberately
- * excluded from public listings and the sitemap until María Ángeles approves them.
- */
+/** Artículos editoriales del blog (misma estructura que los de blog.ts). */
 export const editorialPosts: Record<string, BlogPost> = {
   'ansiedad-en-navidad': {
     slug: 'ansiedad-en-navidad',
@@ -23,7 +21,6 @@ export const editorialPosts: Record<string, BlogPost> = {
     category: 'Ansiedad',
     image: estres,
     imageAlt: 'Cuaderno y espacio de reflexión, imagen ilustrativa',
-    reviewStatus: 'approved',
     content: `
       <p>Llega diciembre y, junto a las luces, a muchas personas les llega también un nudo en el estómago. La Navidad concentra en pocos días lo que el resto del año repartimos: reuniones familiares, gasto económico, balances de fin de año y el recuerdo de quienes ya no están. No es extraño que la ansiedad aumente justo en estas fechas, aunque «debería» ser un tiempo feliz.</p>
 
@@ -61,6 +58,90 @@ export const editorialPosts: Record<string, BlogPost> = {
       </div>
     `
   },
+  'depresion-senales-cuando-pedir-ayuda': {
+    slug: 'depresion-senales-cuando-pedir-ayuda',
+    title: 'Depresión: señales, diferencias con la tristeza y cuándo pedir ayuda',
+    seoTitle: 'Depresión: señales, diferencias con tristeza y ayuda',
+    seoDescription: 'Cómo distinguir la tristeza de la depresión: señales frecuentes, qué ayuda, cómo es la terapia psicológica y cuándo pedir ayuda profesional en Córdoba.',
+    keywords: 'depresión síntomas, tristeza o depresión, señales de depresión, cuándo ir al psicólogo por depresión, psicóloga depresión Córdoba, terapia depresión',
+    excerpt: 'La tristeza es una emoción normal; la depresión es un malestar que se mantiene y afecta a la vida diaria. Señales a las que prestar atención, qué ayuda y cuándo pedir ayuda profesional.',
+    date: '15 Diciembre 2026',
+    dateShort: '15 Dic',
+    readTime: '6 min',
+    category: 'Salud Mental',
+    image: terapia,
+    imageAlt: 'Espacio de consulta psicológica, imagen ilustrativa',
+    faq: [
+      { question: '¿Cuánto tiempo tiene que durar la tristeza para considerarla depresión?', answer: 'La Organización Mundial de la Salud describe el episodio depresivo como un estado de ánimo deprimido o una pérdida de interés que se mantiene la mayor parte del día, casi todos los días, durante al menos dos semanas. Aun así, no hace falta esperar a cumplir un plazo para pedir ayuda si te preocupa cómo estás.' },
+      { question: '¿La depresión se cura sola?', answer: 'A veces el estado de ánimo mejora con el tiempo, pero cuando el malestar se mantiene o limita tu vida conviene valorarlo con un profesional en lugar de esperar a que pase.' },
+      { question: '¿Qué tratamiento recomienda la psicología para la depresión?', answer: 'Las terapias psicológicas con más respaldo incluyen la activación conductual, la terapia cognitivo-conductual, la terapia interpersonal y la terapia de resolución de problemas. En cuadros moderados o graves puede valorarse además tratamiento médico.' },
+      { question: '¿Puedo pedir cita sin derivación médica?', answer: 'Sí. Puedes contactar directamente con la consulta; si conviene una valoración médica o psiquiátrica, te lo indicaré.' }
+    ],
+    content: `
+      <p>Casi todo el mundo se siente triste, apagado o sin ganas de vez en cuando, sobre todo tras una pérdida, un cambio importante o una etapa de mucha exigencia. Eso no es una enfermedad. La pregunta útil no es «¿estoy deprimido o no?», sino otra más práctica: <strong>¿cuánto dura, cuánto se nota y cuánto está limitando mi vida?</strong></p>
+
+      <div class="article-callout"><p><strong>En pocas palabras:</strong> la tristeza suele estar ligada a un motivo y va y viene. La depresión se mantiene durante semanas, afecta al sueño, a la energía, a la concentración y al interés por las cosas, y condiciona el trabajo y las relaciones. Tiene tratamiento, y pedir ayuda pronto suele facilitar el camino.</p></div>
+
+      <h2>Tristeza y depresión: en qué se parecen y en qué no</h2>
+      <p>La tristeza es una emoción que cumple una función: nos avisa de que algo importa o de que hemos perdido algo. Suele tener un motivo reconocible, cambia a lo largo del día y deja espacio para momentos de alivio, de risa o de disfrute.</p>
+      <p>En la depresión, ese malestar se vuelve más persistente y más amplio. No solo duele: apaga. Cuesta sentir interés o placer, la energía baja y aparece la sensación de que nada va a cambiar. La Organización Mundial de la Salud describe un episodio depresivo como un estado de ánimo deprimido o una pérdida de interés que se mantiene la mayor parte del día, casi todos los días, durante al menos dos semanas.<sup><a href="#ref-1">1</a></sup></p>
+
+      <h2>Señales que conviene no pasar por alto</h2>
+      <ul>
+        <li><strong>Ánimo bajo mantenido,</strong> con sensación de vacío, desesperanza o ganas de llorar sin un motivo claro.</li>
+        <li><strong>Pérdida de interés o de disfrute</strong> por actividades, personas o aficiones que antes importaban.</li>
+        <li><strong>Cansancio constante</strong> y dificultad para empezar tareas, incluso las sencillas.</li>
+        <li><strong>Cambios en el sueño y el apetito:</strong> dormir mucho más o mucho menos, comer más o perder las ganas de comer.</li>
+        <li><strong>Dificultad para concentrarte o decidir,</strong> con la sensación de ir más lento.</li>
+        <li><strong>Autocrítica intensa o culpa</strong> desproporcionada, y la idea de ser una carga o de no valer.</li>
+        <li><strong>Aislamiento:</strong> evitar a la gente o dejar de contestar mensajes porque no hay energía.</li>
+      </ul>
+      <p>No hace falta cumplir toda la lista ni reconocerte en cada punto. En algunas personas la depresión se nota menos como tristeza y más como irritabilidad, agotamiento o una desconexión que cuesta explicar. Una lista orienta, pero no diagnostica: lo importante es el conjunto, la duración y el impacto en tu día a día.</p>
+
+      <h2>Qué puede ayudar</h2>
+      <p>La depresión es un problema frecuente y tiene tratamiento. Según la Organización Mundial de la Salud, los tratamientos psicológicos son la primera línea de intervención, entre ellos la activación conductual, la terapia cognitivo-conductual, la terapia interpersonal y la terapia de resolución de problemas. En depresión moderada o grave, los antidepresivos pueden combinarse con la psicoterapia; no se consideran necesarios en la depresión leve.<sup><a href="#ref-1">1</a></sup> La decisión sobre medicación corresponde siempre a un médico o psiquiatra.</p>
+      <p>Mientras decides qué hacer, algunos pasos pequeños pueden sostenerte:</p>
+      <ol>
+        <li><strong>Mantén una rutina mínima.</strong> Horarios de sueño y comidas parecidos cada día dan estructura cuando la motivación falta.</li>
+        <li><strong>Haz algo pequeño aunque no te apetezca.</strong> Un paseo corto o una llamada de cinco minutos. La motivación suele llegar después de empezar, no antes.</li>
+        <li><strong>No te aísles del todo.</strong> Cuéntaselo a una persona de confianza; no hace falta explicarlo todo.</li>
+        <li><strong>Modera el alcohol.</strong> Puede empeorar el sueño y el ánimo.</li>
+      </ol>
+      <p>Estos pasos acompañan, pero no sustituyen una valoración profesional cuando el malestar se mantiene.</p>
+
+      <h2>Cómo trabajo la depresión en terapia</h2>
+      <p>En mi consulta de Córdoba trabajo principalmente con terapia cognitivo-conductual. Empezamos por entender cómo es tu situación: desde cuándo, qué ha cambiado, cómo duermes, qué has dejado de hacer y qué te dices a ti mismo. A partir de ahí acordamos pasos pequeños y realistas para recuperar actividad, descanso y relaciones, y trabajamos los pensamientos autocríticos que mantienen el malestar. Si hace falta una valoración médica o psiquiátrica, te lo indico y puedo coordinarme con quien te atienda.</p>
+      <p>Puedes ver cómo es el proceso, la modalidad y el coste en la página de <a href="/servicios/depresion-cordoba/">terapia para la depresión en Córdoba</a>. Si el malestar viene acompañado de preocupación constante o tensión, también puede ayudarte conocer la <a href="/servicios/ansiedad-cordoba/">terapia para la ansiedad</a>, porque ambas suelen presentarse juntas.</p>
+
+      <h2>Cuándo pedir ayuda</h2>
+      <p>Conviene consultar si el ánimo bajo o la falta de interés se mantienen durante semanas, si afectan a tu trabajo, tus relaciones o tu cuidado personal, o si notas que te cuesta cada vez más hacer cosas que antes hacías sin pensar. No hace falta «estar muy mal» para pedir ayuda, ni esperar a que llegue una crisis.</p>
+      <p><strong>Si tienes pensamientos de hacerte daño o de que sería mejor no estar, no esperes.</strong> Si hay riesgo inmediato, llama al 112. El 024 es la línea de atención a la conducta suicida del Ministerio de Sanidad: es gratuita, confidencial y atiende las 24 horas, tanto a quien lo está pasando mal como a familiares y allegados.<sup><a href="#ref-2">2</a></sup></p>
+
+      <h2>Preguntas frecuentes</h2>
+      <div class="article-grid">
+        <div class="article-card"><h3>¿Cuánto tiene que durar para ser depresión?</h3><p>La OMS habla de al menos dos semanas con ánimo bajo o pérdida de interés casi todos los días. Si te preocupa cómo estás, no hace falta esperar a cumplir ese plazo para pedir ayuda.</p></div>
+        <div class="article-card"><h3>¿Se pasa sola?</h3><p>A veces mejora con el tiempo, pero si se mantiene o limita tu vida conviene valorarlo con un profesional en lugar de esperar.</p></div>
+        <div class="article-card"><h3>¿Qué terapia funciona?</h3><p>Las terapias psicológicas con más respaldo incluyen la activación conductual y la terapia cognitivo-conductual. En cuadros moderados o graves puede añadirse tratamiento médico.</p></div>
+        <div class="article-card"><h3>¿Necesito derivación médica?</h3><p>No. Puedes pedir cita directamente; si conviene una valoración médica, te lo indicaré.</p></div>
+      </div>
+
+      <div class="article-cta">
+        <p>¿Llevas semanas sintiéndote así?</p>
+        <p>Consulta cómo trabajo la <a href="/servicios/depresion-cordoba/">terapia para la depresión en Córdoba</a>: presencial, online o a domicilio en determinados casos. Sesión individual de 50 minutos, 60 €.</p>
+        <a href="/servicios/depresion-cordoba/">Ver terapia para la depresión</a>
+      </div>
+
+      <div class="article-warning">
+        <p>Este artículo es divulgativo y no sustituye una valoración profesional. Si te sientes en crisis o en riesgo, llama al 112 o al 024.</p>
+      </div>
+
+      <h2>Fuentes consultadas</h2>
+      <ol class="article-references">
+        <li id="ref-1">Organización Mundial de la Salud. <a href="https://www.who.int/news-room/fact-sheets/detail/depression" target="_blank" rel="noopener noreferrer">Depressive disorder (depression), nota descriptiva</a>.</li>
+        <li id="ref-2">Ministerio de Sanidad. <a href="https://www.sanidad.gob.es/linea024/" target="_blank" rel="noopener noreferrer">Línea 024 de atención a la conducta suicida</a>.</li>
+      </ol>
+    `
+  },
   'evaluacion-neuropsicologica-cuando-consultar': {
     slug: 'evaluacion-neuropsicologica-cuando-consultar',
     title: 'Evaluación neuropsicológica: cuándo consultar y cómo funciona',
@@ -68,17 +149,16 @@ export const editorialPosts: Record<string, BlogPost> = {
     seoDescription: 'Qué puede aportar una evaluación neuropsicológica, cuándo plantearla y qué suele ocurrir en el proceso. Información clara, sin autodiagnósticos.',
     keywords: 'evaluación neuropsicológica, cuándo hacer evaluación neuropsicológica, pruebas de memoria, evaluación cognitiva Córdoba, neuropsicóloga Córdoba',
     excerpt: 'Una evaluación neuropsicológica puede ayudar a describir cambios en memoria, atención u otras funciones. No diagnostica por sí sola todas sus causas ni sustituye la valoración médica.',
-    date: '5 Noviembre 2026',
-    dateShort: 'Revisión',
+    date: '15 Diciembre 2026',
+    dateShort: '15 Dic',
     readTime: '7 min',
     category: 'Salud Cognitiva',
     image: evaluacion,
     imageAlt: 'Material de valoración psicológica, imagen ilustrativa',
-    reviewStatus: 'pending',
     faq: [
       { question: '¿Necesito un diagnóstico médico antes de solicitar una evaluación?', answer: 'No siempre. La primera conversación permite conocer el motivo y valorar si una evaluación neuropsicológica encaja o si conviene consultar otro servicio sanitario.' },
       { question: '¿Una evaluación confirma que tengo Alzheimer?', answer: 'No por sí sola. El diagnóstico requiere integrar la historia, la exploración clínica y, cuando procede, pruebas médicas y la valoración de otros profesionales.' },
-      { question: '¿Cuánto dura una evaluación neuropsicológica?', answer: 'Depende de la pregunta, las pruebas seleccionadas y el número de encuentros. La ficha actual del servicio indica una referencia de 90–120 minutos; el alcance se debe confirmar antes de empezar.' },
+      { question: '¿Cuánto dura una evaluación neuropsicológica?', answer: 'Depende de la pregunta, las pruebas seleccionadas y el número de encuentros. Como referencia, una evaluación ronda los 90–120 minutos; el alcance exacto se acuerda antes de empezar.' },
       { question: '¿Qué ocurre si las pruebas no muestran dificultades?', answer: 'Los resultados se interpretan junto con la entrevista y el contexto. Una puntuación aislada no confirma ni descarta por sí sola todas las posibles dificultades.' }
     ],
     content: `
@@ -100,7 +180,7 @@ export const editorialPosts: Record<string, BlogPost> = {
       <h3>2. Selección y realización de pruebas</h3>
       <p>La profesional elige tareas estandarizadas apropiadas para el objetivo. Algunas pruebas pueden requerir más de una sesión o descansos; el tiempo total depende del alcance acordado. Si se propone una modalidad online, conviene aclarar antes qué pruebas pueden administrarse válidamente a distancia y qué condiciones técnicas hacen falta.</p>
       <h3>3. Devolución e informe</h3>
-      <p>Al finalizar, se explican los resultados de forma comprensible, las áreas que destacan y las limitaciones de la evaluación. En la ficha actual de Mata Cala Psicología se indica informe incluido; antes de comenzar conviene confirmar qué incluye, cuántos encuentros contempla y para qué uso está preparado.</p>
+      <p>Al finalizar, se explican los resultados de forma comprensible, las áreas que destacan y las limitaciones de la evaluación. El proceso incluye un informe; antes de comenzar te explico qué contiene, cuántos encuentros contempla y para qué uso está preparado.</p>
 
       <h2>Qué no puede concluir una prueba por sí sola</h2>
       <p>Una puntuación baja en una tarea no identifica automáticamente la causa. Fatiga, ansiedad, ánimo bajo, problemas sensoriales, efectos de medicación y otras circunstancias pueden influir en el rendimiento. Del mismo modo, un resultado dentro del rango esperado no descarta siempre todas las dificultades que una persona experimenta en su contexto cotidiano.</p>
@@ -122,8 +202,8 @@ export const editorialPosts: Record<string, BlogPost> = {
       <div class="article-grid">
         <div class="article-card"><h3>¿Necesito un diagnóstico médico?</h3><p>No siempre. Puedes plantear una consulta por cambios que te preocupan; durante la primera conversación se valora cuál es el paso adecuado.</p></div>
         <div class="article-card"><h3>¿La prueba confirma Alzheimer?</h3><p>No. Una evaluación neuropsicológica aporta información cognitiva, pero no establece por sí sola todas las causas médicas ni sustituye un diagnóstico clínico.</p></div>
-        <div class="article-card"><h3>¿Cuánto dura?</h3><p>La duración depende de las pruebas y del objetivo. El servicio publica 90–120 minutos como referencia, que debe confirmarse junto al alcance total.</p></div>
-        <div class="article-card"><h3>¿Se puede realizar online?</h3><p>La ficha actual indica que puede hacerse online cuando procede. No todas las pruebas o situaciones son apropiadas a distancia; se acuerda caso a caso.</p></div>
+        <div class="article-card"><h3>¿Cuánto dura?</h3><p>La duración depende de las pruebas y del objetivo. Como referencia, entre 90 y 120 minutos; el alcance total se acuerda antes de empezar.</p></div>
+        <div class="article-card"><h3>¿Se puede realizar online?</h3><p>Puede hacerse online cuando procede. No todas las pruebas o situaciones son apropiadas a distancia; se acuerda caso a caso.</p></div>
       </div>
 
       <div class="article-cta">
@@ -146,23 +226,22 @@ export const editorialPosts: Record<string, BlogPost> = {
     seoDescription: 'Qué es la estimulación cognitiva a domicilio, cómo se organiza y qué preguntas conviene hacer antes de empezar. Sin promesas de prevención o curación.',
     keywords: 'estimulación cognitiva a domicilio, estimulación cognitiva personas mayores, ejercicios cognitivos domicilio Córdoba, estimulación cognitiva online',
     excerpt: 'El trabajo a domicilio permite adaptar actividades al entorno de la persona. Antes de empezar, conviene concretar el objetivo y distinguir estimulación de evaluación o tratamiento médico.',
-    date: '5 Noviembre 2026',
-    dateShort: 'Revisión',
+    date: '15 Diciembre 2026',
+    dateShort: '15 Dic',
     readTime: '7 min',
     category: 'Salud Cognitiva',
     image: estimulacion,
     imageAlt: 'Material para una actividad cognitiva, imagen ilustrativa',
-    reviewStatus: 'pending',
     faq: [
-      { question: '¿En qué consiste una sesión a domicilio?', answer: 'En realizar actividades planificadas y adaptadas a la persona en su casa. La sesión publicada dura entre 45 y 60 minutos; confirma el desplazamiento y el coste antes de reservar.' },
+      { question: '¿En qué consiste una sesión a domicilio?', answer: 'En realizar actividades planificadas y adaptadas a la persona en su casa. La sesión dura entre 45 y 60 minutos; el desplazamiento y el coste se confirman antes de reservar.' },
       { question: '¿La estimulación cognitiva previene el Alzheimer?', answer: 'No se puede prometer que un programa individual prevenga o detenga una enfermedad. El servicio se presenta como actividad cognitiva adaptada, no como cura ni garantía.' },
       { question: '¿Hace falta una evaluación antes?', answer: 'Depende del objetivo y de la situación. Si hay cambios de memoria que preocupan, conviene valorar si primero se necesita una evaluación o una consulta médica.' },
-      { question: '¿También puede hacerse online?', answer: 'La ficha de servicios indica modalidad online y a domicilio en Córdoba. Se confirma cuál es adecuada para la persona y para las actividades previstas.' }
+      { question: '¿También puede hacerse online?', answer: 'Se ofrece online y a domicilio en Córdoba. Se acuerda cuál es adecuada para la persona y para las actividades previstas.' }
     ],
     content: `
       <p>La estimulación cognitiva a domicilio consiste en proponer actividades para ejercitar distintas capacidades mentales en el entorno cotidiano de una persona. Puede resultar práctica si desplazarse es difícil o si trabajar desde casa facilita la participación. No es un test de memoria ni una promesa de evitar una demencia: el objetivo, la adecuación y el seguimiento deben explicarse antes de empezar.</p>
 
-      <div class="article-callout"><p><strong>Respuesta rápida:</strong> en Mata Cala Psicología se ofrece estimulación cognitiva online o a domicilio en Córdoba, en sesiones publicadas de 45–60 minutos. El precio no aparece en la web y debe consultarse. Si hay cambios cognitivos nuevos o progresivos, pregunta también si conviene una evaluación profesional.</p></div>
+      <div class="article-callout"><p><strong>Respuesta rápida:</strong> en mi consulta ofrezco estimulación cognitiva online o a domicilio en Córdoba, en sesiones de 45–60 minutos. El precio se confirma al consultar. Si hay cambios cognitivos nuevos o progresivos, pregunta también si conviene una evaluación profesional.</p></div>
 
       <h2>Qué significa trabajar la cognición</h2>
       <p>Las actividades cognitivas pueden implicar memoria, atención, lenguaje, orientación, razonamiento o planificación. El término es amplio y puede incluir propuestas muy distintas; por eso es importante conocer qué se hará, con qué propósito y cómo se adaptará a los intereses y capacidades de la persona. Resolver pasatiempos genéricos no equivale automáticamente a un programa profesional.</p>
@@ -178,7 +257,7 @@ export const editorialPosts: Record<string, BlogPost> = {
       <h3>2. Objetivos de actividad</h3>
       <p>Se aclara qué se busca ejercitar y qué actividades pueden ser agradables o significativas. Un objetivo concreto podría ser mantener una rutina de tareas variadas o trabajar con materiales relacionados con una afición; no se debería prometer que eso revertirá una enfermedad.</p>
       <h3>3. Sesiones y revisión</h3>
-      <p>La duración publicada es de 45–60 minutos. Se puede consultar con qué frecuencia se recomienda empezar, cómo se revisa la participación y qué condiciones llevan a pausar o cambiar el trabajo. El coste y el posible desplazamiento deben confirmarse antes de reservar.</p>
+      <p>La duración es de 45–60 minutos. Se puede consultar con qué frecuencia se recomienda empezar, cómo se revisa la participación y qué condiciones llevan a pausar o cambiar el trabajo. El coste y el posible desplazamiento se confirman antes de reservar.</p>
 
       <h2>Domicilio u online: qué preguntar</h2>
       <ul class="article-checklist">
@@ -196,10 +275,10 @@ export const editorialPosts: Record<string, BlogPost> = {
 
       <h2>Preguntas frecuentes</h2>
       <div class="article-grid">
-        <div class="article-card"><h3>¿Qué ocurre en una sesión?</h3><p>Se realizan actividades adaptadas al objetivo y a la persona en su entorno. La duración publicada es de 45–60 minutos.</p></div>
+        <div class="article-card"><h3>¿Qué ocurre en una sesión?</h3><p>Se realizan actividades adaptadas al objetivo y a la persona en su entorno. La duración es de 45–60 minutos.</p></div>
         <div class="article-card"><h3>¿Para quién puede estar indicada?</h3><p>La adecuación se valora individualmente. No todas las dificultades de memoria se resuelven con el mismo recurso.</p></div>
         <div class="article-card"><h3>¿Previene la demencia?</h3><p>No se puede prometer prevención ni curación. La estimulación es una intervención de actividad cognitiva, no una garantía médica.</p></div>
-        <div class="article-card"><h3>¿Cuánto cuesta?</h3><p>La tarifa no está publicada. Pregunta por el precio de la sesión y el desplazamiento a tu zona antes de aceptar una cita.</p></div>
+        <div class="article-card"><h3>¿Cuánto cuesta?</h3><p>El precio se confirma al consultar. Pregunta por la tarifa de la sesión y el posible desplazamiento a tu zona antes de reservar.</p></div>
       </div>
 
       <div class="article-cta">
@@ -222,13 +301,12 @@ export const editorialPosts: Record<string, BlogPost> = {
     seoDescription: 'Cómo hablar sobre cambios de memoria, qué ejemplos observar y cuándo pedir una valoración profesional, sin adelantarse a un diagnóstico.',
     keywords: 'mi madre olvida cosas, mi padre tiene olvidos, problemas de memoria personas mayores, cuándo consultar por olvidos, evaluación neuropsicológica familia',
     excerpt: 'Si has notado cambios de memoria en tu madre o tu padre, empieza por observar situaciones concretas y hablarlo con respeto. Un olvido no permite diagnosticar la causa.',
-    date: '5 Noviembre 2026',
-    dateShort: 'Revisión',
+    date: '15 Diciembre 2026',
+    dateShort: '15 Dic',
     readTime: '8 min',
     category: 'Salud Cognitiva',
     image: primeraSesion,
     imageAlt: 'Conversación de acompañamiento, imagen ilustrativa',
-    reviewStatus: 'pending',
     faq: [
       { question: '¿Cómo hablo con mi madre o mi padre sobre los olvidos?', answer: 'Elige un momento tranquilo, habla desde ejemplos concretos y explica tu preocupación sin atribuir un diagnóstico. Pregunta cómo lo está viviendo y escucha su perspectiva.' },
       { question: '¿Debo pedir cita sin que lo sepa?', answer: 'Puedes pedir información general, pero es importante respetar la autonomía y privacidad de la persona. Siempre que sea posible, invítala a participar en la decisión.' },
@@ -293,13 +371,12 @@ export const editorialPosts: Record<string, BlogPost> = {
     seoDescription: 'Diferencias orientativas entre despistes ocasionales y cambios de memoria que afectan al día a día. Cuándo pedir una valoración, sin autodiagnóstico.',
     keywords: 'olvidos normales edad, memoria personas mayores señales, cuándo preocuparse por olvidos, pérdida de memoria envejecimiento, cambios cognitivos edad',
     excerpt: 'Olvidar de vez en cuando dónde dejaste algo no significa necesariamente que haya una enfermedad. Importa si el patrón cambia, se repite y afecta a actividades cotidianas.',
-    date: '5 Noviembre 2026',
-    dateShort: 'Revisión',
+    date: '15 Diciembre 2026',
+    dateShort: '15 Dic',
     readTime: '7 min',
     category: 'Salud Cognitiva',
     image: estimulacion,
     imageAlt: 'Actividad de atención y memoria, imagen ilustrativa',
-    reviewStatus: 'pending',
     faq: [
       { question: '¿Es normal olvidar nombres con la edad?', answer: 'A veces puede costar encontrar una palabra o un nombre y recordarlo después. Un cambio que se repite o interfiere con tareas diarias merece comentarse con un profesional.' },
       { question: '¿Cuándo debo preocuparme por un olvido?', answer: 'Si los cambios son frecuentes, progresivos, afectan actividades conocidas o preocupan a la persona o su entorno, conviene pedir una valoración; no implica un diagnóstico concreto.' },
@@ -371,48 +448,47 @@ export const editorialPosts: Record<string, BlogPost> = {
   'precio-psicologo-cordoba-cuanto-cuesta': {
     slug: 'precio-psicologo-cordoba-cuanto-cuesta',
     title: 'Cuánto cuesta ir al psicólogo en Córdoba y qué incluye una sesión',
-    seoTitle: 'Cuánto cuesta ir al psicólogo en Córdoba | Precios publicados',
-    seoDescription: 'Consulta las tarifas publicadas por Mata Cala Psicología en Córdoba y qué conviene preguntar sobre duración, modalidad y alcance de una sesión.',
+    seoTitle: 'Cuánto cuesta ir al psicólogo en Córdoba | Tarifas',
+    seoDescription: 'Precio de la terapia psicológica en Córdoba: individual 60 €, pareja 70 €, familiar 80 €. Qué incluye cada sesión y qué preguntar antes de reservar.',
     keywords: 'precio psicólogo Córdoba, cuánto cuesta psicólogo Córdoba, precio psicóloga sesión, tarifa terapia pareja Córdoba, precio terapia individual',
-    excerpt: 'El coste depende del tipo de servicio y su duración. Estas son las tarifas publicadas actualmente por Mata Cala Psicología; no se presentan como promedio de mercado.',
-    date: '5 Noviembre 2026',
-    dateShort: 'Revisión',
+    excerpt: 'El coste depende del tipo de servicio y de su duración. Estas son mis tarifas en Córdoba, qué incluye cada sesión y qué conviene preguntar antes de reservar con cualquier profesional.',
+    date: '15 Diciembre 2026',
+    dateShort: '15 Dic',
     readTime: '6 min',
     category: 'Psicología en Córdoba',
     image: psicologia,
     imageAlt: 'Espacio de consulta psicológica, imagen ilustrativa',
-    reviewStatus: 'pending',
     faq: [
-      { question: '¿Cuánto cuesta una sesión individual en Mata Cala Psicología?', answer: 'La tarifa publicada actualmente es de 60 euros por 50 minutos. Confirma el importe antes de reservar.' },
-      { question: '¿Cuánto cuesta la terapia de pareja?', answer: 'La tarifa publicada actualmente es de 70 euros por 60 minutos.' },
-      { question: '¿La primera consulta es gratuita?', answer: 'La web no indica una tarifa distinta para la primera sesión. La tarifa individual publicada es de 60 € por 50 minutos; confirma el importe antes de reservar.' },
-      { question: '¿Cuánto cuesta una evaluación neuropsicológica?', answer: 'El precio no aparece publicado y se consulta antes de empezar, junto con el alcance y los encuentros incluidos.' }
+      { question: '¿Cuánto cuesta una sesión de terapia individual en Córdoba?', answer: 'En mi consulta, 60 euros por una sesión de 50 minutos, presencial u online.' },
+      { question: '¿Cuánto cuesta la terapia de pareja?', answer: 'La sesión de terapia de pareja cuesta 70 euros y dura 60 minutos.' },
+      { question: '¿La primera consulta es gratuita?', answer: 'No tiene una tarifa distinta: la primera sesión individual cuesta lo mismo que las siguientes, 60 € por 50 minutos. Antes de reservar puedes escribirme o llamarme para resolver dudas prácticas.' },
+      { question: '¿Cuánto cuesta una evaluación neuropsicológica?', answer: 'El presupuesto se concreta tras una primera conversación, porque depende del motivo de consulta, de las pruebas necesarias y del número de encuentros. Te explico por adelantado qué incluye y cuánto cuesta.' }
     ],
     content: `
-      <p>El precio de ir al psicólogo en Córdoba cambia según el tipo de servicio, la duración de la sesión y qué incluye el proceso. En la web de María Ángeles Mata Cala aparecen actualmente tarifas de 60 € por terapia individual de 50 minutos, 70 € por terapia de pareja de 60 minutos y 80 € por terapia familiar de 75 minutos. No son un promedio de mercado: son los precios publicados por esta consulta y conviene confirmarlos antes de pedir cita.</p>
+      <p>El precio de ir al psicólogo en Córdoba cambia según el tipo de servicio, la duración de la sesión y lo que incluye el proceso. En mi consulta, la terapia individual cuesta 60 € por sesión de 50 minutos, la terapia de pareja 70 € por sesión de 60 minutos y la terapia familiar 80 € por sesión de 75 minutos. Son mis tarifas, no un promedio de la ciudad, y las mantengo claras desde el primer contacto.</p>
 
-      <div class="article-callout"><p><strong>Tarifas publicadas actualmente:</strong> terapia individual, 60 € / 50 minutos; terapia de pareja, 70 € / 60 minutos; terapia familiar, 80 € / 75 minutos. Evaluación neuropsicológica y estimulación cognitiva: precio a consultar. <a href="/servicios/#tarifas">Ver el listado de tarifas y servicios</a>.</p></div>
+      <div class="article-callout"><p><strong>Tarifas de la consulta:</strong> terapia individual, 60 € / 50 minutos; terapia de pareja, 70 € / 60 minutos; terapia familiar, 80 € / 75 minutos. Evaluación neuropsicológica y estimulación cognitiva: presupuesto tras una primera conversación. <a href="/servicios/#tarifas">Ver el listado completo de servicios y tarifas</a>.</p></div>
 
-      <h2>Qué precio tiene cada servicio en esta consulta</h2>
+      <h2>Qué precio tiene cada servicio</h2>
       <div class="article-table-wrap">
         <table>
-          <thead><tr><th>Servicio</th><th>Tarifa publicada</th><th>Duración indicada</th></tr></thead>
+          <thead><tr><th>Servicio</th><th>Tarifa</th><th>Duración</th></tr></thead>
           <tbody>
             <tr><td>Terapia individual</td><td>60 €</td><td>50 minutos</td></tr>
             <tr><td>Terapia de pareja</td><td>70 €</td><td>60 minutos</td></tr>
             <tr><td>Terapia familiar</td><td>80 €</td><td>75 minutos</td></tr>
-            <tr><td>Evaluación neuropsicológica</td><td>Consultar</td><td>La ficha indica 90–120 minutos como referencia; confirma si se refiere a cada sesión o al proceso</td></tr>
-            <tr><td>Estimulación cognitiva</td><td>Consultar</td><td>45–60 minutos</td></tr>
+            <tr><td>Evaluación neuropsicológica</td><td>A consultar</td><td>Referencia de 90–120 minutos; el total depende del número de encuentros</td></tr>
+            <tr><td>Estimulación cognitiva</td><td>A consultar</td><td>45–60 minutos</td></tr>
           </tbody>
         </table>
       </div>
-      <p>La primera sesión permite explicar el motivo de consulta y conocer el encuadre. La web no indica una tarifa distinta para esta cita: la tarifa individual publicada es de 60 € por 50 minutos. Confirma el importe antes de reservar.</p>
+      <p>La primera sesión sirve para que me cuentes el motivo de consulta y para explicarte cómo trabajo. No tiene una tarifa distinta: cuesta lo mismo que el resto de sesiones individuales.</p>
 
       <h2>Qué puede incluir una sesión de psicología</h2>
       <p>En una sesión individual suele haber tiempo para revisar qué te trae, explorar el contexto, acordar un foco de trabajo y conversar sobre los siguientes pasos. El contenido concreto depende de la fase del proceso y de los objetivos; una primera cita no necesariamente incluye una evaluación completa ni una devolución diagnóstica.</p>
-      <p>En terapia de pareja participan las dos personas y se explora el patrón relacional que quieren trabajar. En terapia familiar se valora quién necesita participar y con qué objetivo. En una evaluación neuropsicológica, el presupuesto puede depender del número y tipo de pruebas, del tiempo de devolución y del alcance del informe: pide que estos puntos queden claros antes de iniciar.</p>
+      <p>En terapia de pareja participan las dos personas y se explora el patrón relacional que quieren trabajar. En terapia familiar se valora quién necesita participar y con qué objetivo. En una evaluación neuropsicológica, el presupuesto depende del número y tipo de pruebas, del tiempo de devolución y del alcance del informe: te lo explico antes de empezar.</p>
 
-      <h2>Qué preguntar antes de reservar</h2>
+      <h2>Qué preguntar antes de reservar con cualquier profesional</h2>
       <ul class="article-checklist">
         <li>Cuál es el precio de la primera sesión y de las siguientes.</li>
         <li>Cuánto dura el encuentro y qué incluye exactamente.</li>
@@ -424,24 +500,21 @@ export const editorialPosts: Record<string, BlogPost> = {
       <p>Preguntar por estos detalles no es desconfianza: forma parte de tomar una decisión informada. Una profesional debe poder explicarte con claridad el encuadre y los límites de lo que ofrece.</p>
 
       <h2>Presencial en Córdoba u online</h2>
-      <p>La consulta de María Ángeles Mata Cala está en C/ Rodríguez Sánchez, 9, 14003 Córdoba, y ofrece terapia online para los servicios indicados en su web. Pregunta si el precio y la duración son iguales en ambos formatos. En la estimulación cognitiva a domicilio, confirma si se aplica un coste de desplazamiento según tu zona.</p>
+      <p>Mi consulta está en C/ Rodríguez Sánchez, 9, 14003 Córdoba, y también atiendo online por videollamada cuando el formato es adecuado para tu situación. En la estimulación cognitiva a domicilio, el posible coste de desplazamiento se confirma según la zona antes de reservar.</p>
 
       <h2>Preguntas frecuentes</h2>
       <div class="article-grid">
-        <div class="article-card"><h3>¿Cuánto cuesta una psicóloga en Córdoba?</h3><p>No existe una tarifa única para toda la ciudad. En esta consulta las tarifas publicadas son 60 € individual, 70 € pareja y 80 € familiar, con duraciones distintas.</p></div>
-        <div class="article-card"><h3>¿La primera sesión es gratuita?</h3><p>La web no indica una tarifa distinta para esta cita. La tarifa individual publicada es de 60 € por 50 minutos; confirma el importe antes de reservar.</p></div>
-        <div class="article-card"><h3>¿Se paga por sesión o por mes?</h3><p>Las tarifas públicas están expresadas por sesión. Consulta antes si existen condiciones distintas para bonos o evaluaciones extensas.</p></div>
-        <div class="article-card"><h3>¿La evaluación neuropsicológica cuesta lo mismo?</h3><p>No se publica una tarifa cerrada. Solicita un presupuesto que explique encuentros, duración e informe antes de empezar.</p></div>
+        <div class="article-card"><h3>¿Cuánto cuesta una psicóloga en Córdoba?</h3><p>No existe una tarifa única para toda la ciudad. En mi consulta, la terapia individual cuesta 60 €, la de pareja 70 € y la familiar 80 €, con duraciones distintas.</p></div>
+        <div class="article-card"><h3>¿La primera sesión es gratuita?</h3><p>No tiene una tarifa distinta: cuesta 60 € por 50 minutos, igual que las siguientes sesiones individuales. Si antes quieres resolver dudas, puedes escribirme o llamarme.</p></div>
+        <div class="article-card"><h3>¿Se paga por sesión o por mes?</h3><p>Las tarifas son por sesión. Si tienes dudas sobre la frecuencia o el calendario, lo hablamos en la primera conversación.</p></div>
+        <div class="article-card"><h3>¿La evaluación neuropsicológica cuesta lo mismo?</h3><p>No tiene una tarifa cerrada: el presupuesto depende de los encuentros, la duración y el informe. Te lo detallo antes de empezar.</p></div>
       </div>
 
       <div class="article-cta">
         <p>¿Quieres confirmar una tarifa o resolver una duda práctica?</p>
-        <p>Consulta la página de <a href="/servicios/">servicios de psicología en Córdoba</a> o pregunta por teléfono qué incluye el servicio que estás valorando.</p>
+        <p>Consulta la página de <a href="/servicios/">servicios de psicología en Córdoba</a> o llámame y te explico qué incluye el servicio que estás valorando.</p>
         <a href="tel:+34697733060">Llamar al 697 733 060</a>
       </div>
-
-      <h2>Información de tarifas</h2>
-      <p>Los importes de este artículo se transcriben de la página de servicios de Mata Cala Psicología consultada el 5 de noviembre de 2026. Pueden actualizarse. No se han estimado precios medios de Córdoba ni añadido importes que el centro no publica.</p>
     `
   }
 };

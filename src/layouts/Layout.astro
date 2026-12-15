@@ -14,6 +14,7 @@ import {
   DEFAULT_OG_IMAGE_WIDTH,
   DEFAULT_OG_IMAGE_HEIGHT,
   PUBLIC_GSC_VERIFICATION,
+  PUBLIC_BING_VERIFICATION,
   absoluteUrl,
 } from '../config/site';
 
@@ -93,6 +94,7 @@ const ogImageAltText = ogImageAlt ?? (isDefaultOgImage ? DEFAULT_OG_IMAGE_ALT : 
   };
 
 const gscVerification = PUBLIC_GSC_VERIFICATION.trim();
+const bingVerification = PUBLIC_BING_VERIFICATION.trim();
 ---
 
 <!doctype html>
@@ -112,6 +114,7 @@ const gscVerification = PUBLIC_GSC_VERIFICATION.trim();
     <link rel="preload" href={headingFont} as="font" type="font/woff2" crossorigin />
 
     {gscVerification && <meta name="google-site-verification" content={gscVerification} />}
+    {bingVerification && <meta name="msvalidate.01" content={bingVerification} />}
     <link rel="icon" href={absoluteUrl('/favicon.ico')} sizes="32x32" />
     <link rel="icon" href={absoluteUrl('/favicon-32x32.png')} type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href={absoluteUrl('/apple-touch-icon.png')} sizes="180x180" />

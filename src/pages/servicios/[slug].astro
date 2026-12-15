@@ -34,17 +34,14 @@ const serviceSchemaData = {
   }
 };
 const faqSchemaData = page.faqs.map(({ question, answer }) => ({ question, answer }));
-const isPendingReview = page.reviewStatus === 'pending';
 const availableRelatedServices = page.relatedServices.filter(({ href }) => {
   const slug = href.match(/^\/servicios\/([^/]+)\/$/)?.[1];
   if (!slug) return true;
   return serviceLandingPages.some((service) => service.slug === slug);
 });
-const approvedRelatedArticles = page.relatedArticles.filter(({ href }) => {
+const relatedArticles = page.relatedArticles.filter(({ href }) => {
   const slug = href.match(/^\/blog\/([^/]+)\/$/)?.[1];
-  if (!slug) return false;
-  const post = getPostBySlug(slug);
-  return post && post.reviewStatus !== 'pending';
+  return Boolean(slug && getPostBySlug(slug));
 });
 const whatsappUrl = `https://wa.me/${CONTACT_PHONE_E164.replace('+', '')}?text=${encodeURIComponent(`Hola, me gustaría pedir información sobre ${page.label.toLowerCase()}.`)}`;
 ---
@@ -85,14 +82,14 @@ const whatsappUrl = `https://wa.me/${CONTACT_PHONE_E164.replace('+', '')}?text=$
               {page.title}
             </h1>
             <p class="text-lead max-w-2xl mb-10">{page.excerpt}</p>
-            {!isPendingReview && <div class="flex flex-col sm:flex-row gap-4">
+            <div class="flex flex-col sm:flex-row gap-4">
               <a class="btn btn-sage justify-center" href={`tel:${CONTACT_PHONE_E164}`} aria-label={`Llamar al ${CONTACT_PHONE_DISPLAY}`}>
                 Llamar · {CONTACT_PHONE_DISPLAY}
               </a>
               <a class="btn btn-outline justify-center" href={whatsappUrl} target="_blank" rel="noopener noreferrer">
                 Consultar por WhatsApp
               </a>
-            </div>}
+            </div>
           </div>
           <figure class="lg:col-span-5 relative" data-reveal="right" data-reveal-delay="120">
             <div class="absolute -inset-2 border border-olive/20 translate-x-1 translate-y-1 sm:-inset-3 sm:translate-x-2 sm:translate-y-2" aria-hidden="true"></div>
@@ -111,13 +108,6 @@ const whatsappUrl = `https://wa.me/${CONTACT_PHONE_E164.replace('+', '')}?text=$
         </div>
       </div>
     </section>
-
-    {isPendingReview && <div class="container-editorial pt-8">
-      <aside class="border border-terracotta/35 bg-cream px-5 py-4 text-body-sm text-charcoal" role="note" aria-label="Estado editorial">
-        <strong class="text-ink">Pendiente de revisión profesional por María Ángeles Mata Cala.</strong>
-        Este contenido no sustituye una valoración individual. Se mantiene fuera del índice y del sitemap hasta su aprobación clínica.
-      </aside>
-    </div>}
 
     <section class="section bg-alabaster" aria-labelledby="intro-heading">
       <div class="container-editorial grid lg:grid-cols-12 gap-10 lg:gap-16">
@@ -206,7 +196,7 @@ const whatsappUrl = `https://wa.me/${CONTACT_PHONE_E164.replace('+', '')}?text=$
           <div class="py-6">
             <h3 class="font-serif text-xl text-ink mb-2">Precio</h3>
             <p class="text-body-sm">{page.price}</p>
-            {!isPendingReview && <a href="/servicios/#tarifas" class="inline-flex mt-4 text-label text-olive underline underline-offset-4 hover:text-ink">Ver tarifas publicadas</a>}
+            <a href="/servicios/#tarifas" class="inline-flex min-h-11 items-center mt-2 text-label text-olive underline underline-offset-4 hover:text-ink">Ver todas las tarifas</a>
           </div>
         </div>
       </div>
@@ -243,10 +233,10 @@ const whatsappUrl = `https://wa.me/${CONTACT_PHONE_E164.replace('+', '')}?text=$
         <address class="lg:col-span-6 lg:col-start-7 not-italic border-t border-border-delicate pt-6" data-reveal data-reveal-delay="100">
           <p class="font-serif text-2xl text-ink">{CONTACT_ADDRESS.streetAddress}</p>
           <p class="text-body-sm mt-2">{CONTACT_ADDRESS.postalCode} {CONTACT_ADDRESS.addressLocality}</p>
-          {!isPendingReview && <div class="flex flex-wrap gap-x-6 gap-y-3 mt-6">
+          <div class="flex flex-wrap gap-x-6 gap-y-3 mt-6">
             <a class="text-label text-olive underline underline-offset-4" href={GOOGLE_MAPS_URL} target="_blank" rel="noopener noreferrer">Ver ubicación en Google Maps</a>
             <a class="text-label text-olive underline underline-offset-4" href={`mailto:${CONTACT_EMAIL}`}>Escribir por email</a>
-          </div>}
+          </div>
         </address>
       </div>
     </section>
@@ -261,10 +251,10 @@ const whatsappUrl = `https://wa.me/${CONTACT_PHONE_E164.replace('+', '')}?text=$
             ))}
           </ul>
         </div>
-        {approvedRelatedArticles.length > 0 && <div>
+        {relatedArticles.length > 0 && <div>
           <h2 class="font-serif text-2xl text-ink mb-5">Lecturas relacionadas</h2>
           <ul class="space-y-3">
-            {approvedRelatedArticles.map((item) => (
+            {relatedArticles.map((item) => (
               <li><a class="text-body-sm text-olive underline underline-offset-4 hover:text-ink" href={item.href}>{item.title}</a></li>
             ))}
           </ul>
@@ -272,7 +262,7 @@ const whatsappUrl = `https://wa.me/${CONTACT_PHONE_E164.replace('+', '')}?text=$
       </div>
     </section>
 
-    {!isPendingReview && <section class="section bg-ink text-alabaster" aria-labelledby="contact-heading">
+    <section class="section bg-ink text-alabaster" aria-labelledby="contact-heading">
       <div class="container-editorial text-center max-w-3xl">
         <span class="label-section !text-terracotta-light">Si quieres preguntar</span>
         <h2 id="contact-heading" class="font-serif text-4xl sm:text-5xl text-alabaster mt-7 mb-6">Podemos empezar por una <em class="text-terracotta-light italic">conversación</em></h2>
@@ -282,7 +272,7 @@ const whatsappUrl = `https://wa.me/${CONTACT_PHONE_E164.replace('+', '')}?text=$
           <a class="btn !bg-transparent !border-border-strong/40 !text-alabaster hover:!bg-alabaster/10 justify-center" href={whatsappUrl} target="_blank" rel="noopener noreferrer">Escribir por WhatsApp</a>
         </div>
       </div>
-    </section>}
+    </section>
   </main>
 
   <Footer />

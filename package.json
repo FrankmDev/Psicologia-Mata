@@ -12,7 +12,8 @@
     "astro": "astro",
     "clean": "rm -rf .astro dist node_modules/.vite node_modules/.astro",
     "kill": "./kill-astro.sh",
-    "fresh": "./kill-astro.sh && rm -rf node_modules && npm install && astro dev"
+    "fresh": "./kill-astro.sh && rm -rf node_modules && npm install && astro dev",
+    "indexnow": "node scripts/indexnow.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.2",

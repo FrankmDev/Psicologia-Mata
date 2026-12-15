@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 
 test('two corrected references retain the identifiers matched to their titles in Europe PMC', () => {
@@ -12,7 +14,7 @@ test('two corrected references retain the identifiers matched to their titles in
   assert.doesNotMatch(olderAdults, /pubmed\.ncbi\.nlm\.nih\.gov\/21709684\//);
 });
 
-test('Christmas anxiety article is published, approved and links to the anxiety landing', () => {
+test('Christmas anxiety article is published and links to the anxiety landing', () => {
   const article = readFileSync(new URL('../dist/blog/ansiedad-en-navidad/index.html', import.meta.url), 'utf8');
   const sitemap = readFileSync(new URL('../dist/sitemap-0.xml', import.meta.url), 'utf8');
 
@@ -52,10 +54,12 @@ test('approved anxiety landing is indexable, commercial and reachable from key p
   }
 });
 
-test('pending service landings are indexable and discoverable without activating contact CTAs', () => {
+test('every service landing is published, indexable and has working contact CTAs', () => {
   const sitemap = readFileSync(new URL('../dist/sitemap-0.xml', import.meta.url), 'utf8');
   const servicesIndex = readFileSync(new URL('../dist/servicios/index.html', import.meta.url), 'utf8');
-  const paths = [
+  const slugs = [
+    'ansiedad-cordoba',
+    'depresion-cordoba',
     'terapia-individual',
     'terapia-pareja-cordoba',
     'psicologia-personas-mayores',
@@ -63,20 +67,23 @@ test('pending service landings are indexable and discoverable without activating
     'evaluacion-neuropsicologica',
   ];
 
-  for (const slug of paths) {
+  for (const slug of slugs) {
     const path = `/servicios/${slug}/`;
     const page = readFileSync(new URL(`../dist${path}index.html`, import.meta.url), 'utf8');
     assert.doesNotMatch(page, /<meta name="robots" content="noindex/, `${path} should be indexable`);
-    assert.match(page, /Pendiente de revisión profesional/);
-    assert.doesNotMatch(page, /id="contact-heading"|Consultar por WhatsApp|Ver tarifas publicadas/);
-    assert.match(sitemap, new RegExp(path.replaceAll('/', '\\/')));
-    assert.match(servicesIndex, new RegExp(path.replaceAll('/', '\\/')));
+    assert.match(page, /href="tel:\+34697733060"/, `${path} should offer a call CTA`);
+    assert.match(page, /https:\/\/wa\.me\/34697733060\?text=/, `${path} should offer a WhatsApp CTA`);
+    assert.match(page, /"@type":"Service"/, `${path} should carry Service schema`);
+    assert.match(page, /"@type":"FAQPage"/, `${path} should carry FAQPage schema`);
+    assert.match(sitemap, new RegExp(path.replaceAll('/', '\\/')), `${path} should be in the sitemap`);
+    assert.match(servicesIndex, new RegExp(`href="${path}"`), `${path} should be linked from /servicios/`);
   }
 });
 
-test('all editorial articles are indexable while pending drafts remain clearly labeled and non-commercial', () => {
+test('all articles are published with author, dates, CTA and sitemap entry', () => {
   const sitemap = readFileSync(new URL('../dist/sitemap-0.xml', import.meta.url), 'utf8');
   const slugs = [
+    'ansiedad-en-navidad',
     'evaluacion-neuropsicologica-cuando-consultar',
     'estimulacion-cognitiva-domicilio',
     'mi-madre-padre-olvida-cosas-que-hacer',
@@ -88,9 +95,22 @@ test('all editorial articles are indexable while pending drafts remain clearly l
     const article = readFileSync(new URL(`../dist/blog/${slug}/index.html`, import.meta.url), 'utf8');
     assert.doesNotMatch(article, /<meta name="robots" content="noindex/, `${slug} should be indexable`);
     assert.match(sitemap, new RegExp(`/blog/${slug}/`.replaceAll('/', '\\/')), `${slug} should be in the sitemap`);
-    assert.match(article, /Borrador pendiente de revisión clínica/, `${slug} should retain its editorial status`);
-    assert.doesNotMatch(article, /href="\/servicios\/(ansiedad-cordoba|terapia-individual|terapia-pareja-cordoba|psicologia-personas-mayores|estimulacion-cognitiva|evaluacion-neuropsicologica)\//, `${slug} should not link to a pending service landing`);
-    assert.doesNotMatch(article, /class="article-cta|id="cta-section"/, `${slug} should not render its draft CTA`);
+    assert.match(article, /"@type":"BlogPosting"/, `${slug} should carry BlogPosting schema`);
+    assert.match(article, /"datePublished":"2026-12-15/, `${slug} should carry its publication date`);
+    assert.match(article, /María Ángeles Mata Cala/, `${slug} should name its author`);
+    assert.match(article, /id="cta-section"|class="article-cta/, `${slug} should render a CTA`);
+  }
+});
+
+test('no page mentions pending review, drafts or editorial status', () => {
+  const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+    const path = join(dir, entry.name);
+    return entry.isDirectory() ? walk(path) : path.endsWith('.html') ? [path] : [];
+  });
+  const root = fileURLToPath(new URL('../dist', import.meta.url));
+  for (const file of walk(root)) {
+    const html = readFileSync(file, 'utf8');
+    assert.doesNotMatch(html, /pendiente de revisi|borrador|revisión clínica pendiente|aprobación cl[ií]nica/i, `${file} should not show editorial-status text`);
   }
 });
 

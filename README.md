@@ -106,5 +106,14 @@ host, cabeceras de seguridad y caché inmutable para `/_astro/*`.
 
 Ver [informe final](docs/auditoria-final.md). Hay cinco vulnerabilidades pendientes en
 el árbol de Astro; `npm audit` no pasa. No se ejecuta `npm audit fix --force` ni una
-migración mayor sin revisar compatibilidad. Los cinco artículos y seis landings pendientes
-de aprobación clínica conservan `noindex`; eso no impide su acceso por URL.
+migración mayor sin revisar compatibilidad. Todo el contenido (artículos y landings de
+servicio) está publicado, indexable y en el sitemap; el flujo `reviewStatus` se eliminó el
+15-12-2026.
+
+## Visibilidad en buscadores y en IA
+
+- `llms.txt` se genera en el build desde los datos (`src/pages/llms.txt.ts`); no se edita a mano.
+- Tras cada despliegue con contenido nuevo: `npm run build && npm run indexnow` avisa a Bing y
+  demás buscadores IndexNow de las URLs del sitemap.
+- Verificación de Bing Webmaster Tools: variable `PUBLIC_BING_VERIFICATION` (o importar el sitio
+  desde Google Search Console).

@@ -1,5 +1,4 @@
 import type { ImageMetadata } from 'astro';
-import type { ReviewStatus } from './editorialStatus';
 
 // Import images
 import autoestima from '../assets/autoestima.avif';
@@ -28,7 +27,6 @@ export interface BlogPost {
   category: string;
   image: ImageMetadata;
   imageAlt?: string;
-  reviewStatus: ReviewStatus;
   modifiedDate?: string;
   faq?: {
     question: string;
@@ -39,7 +37,6 @@ export interface BlogPost {
 
 const existingBlogPosts: Record<string, BlogPost> = {
   "cuando-ir-al-psicologo": {
-    reviewStatus: 'approved',
     slug: "cuando-ir-al-psicologo",
     title: "Cuándo ir al psicólogo: señales, mitos y qué esperar en la primera sesión",
     seoTitle: "Cuándo ir al psicólogo: señales y primera sesión",
@@ -398,7 +395,6 @@ const existingBlogPosts: Record<string, BlogPost> = {
     `
   },
   "ansiedad-personas-mayores": {
-    reviewStatus: 'approved',
     slug: "ansiedad-personas-mayores",
     title: "Ansiedad en personas mayores: señales, causas y cómo ayudar",
     seoTitle: "Ansiedad en personas mayores: señales y cómo ayudar",
@@ -685,7 +681,6 @@ const existingBlogPosts: Record<string, BlogPost> = {
     `
   },
   "atencion-plena-mindfulness-psicologia": {
-    reviewStatus: 'approved',
     slug: "atencion-plena-mindfulness-psicologia",
     title: "Atención plena: qué es, para qué sirve y cómo integrarla en terapia",
     seoTitle: "Mindfulness: qué es, ejercicios y límites de la práctica",
@@ -837,7 +832,6 @@ const existingBlogPosts: Record<string, BlogPost> = {
     `
   },
   "ansiedad-persistente-tratamiento-psicologico": {
-    reviewStatus: 'approved',
     slug: "ansiedad-persistente-tratamiento-psicologico",
     title: "Ansiedad persistente: cómo reconocerla y qué opciones de tratamiento existen",
     seoTitle: "Ansiedad persistente: señales, tratamiento y cuándo consultar",
@@ -1006,7 +1000,6 @@ const existingBlogPosts: Record<string, BlogPost> = {
     `
   },
   "terapia-de-pareja-cuando-empezar": {
-    reviewStatus: 'approved',
     slug: "terapia-de-pareja-cuando-empezar",
     title: "Terapia de pareja: cuándo empezar, qué esperar y qué dice la evidencia",
     seoTitle: "Terapia de pareja: cuándo empezar y qué esperar",
@@ -1153,7 +1146,6 @@ const existingBlogPosts: Record<string, BlogPost> = {
     `
   },
   "beneficios-terapia-individual": {
-    reviewStatus: 'approved',
     slug: "beneficios-terapia-individual",
     title: "Beneficios de la terapia individual: cómo puede ayudar y qué esperar",
     seoTitle: "Terapia individual: beneficios, proceso y primera sesión",
@@ -1237,7 +1229,6 @@ const existingBlogPosts: Record<string, BlogPost> = {
     `
   },
   "comunicacion-pareja": {
-    reviewStatus: 'approved',
     slug: "comunicacion-pareja",
     title: "Comunicación en pareja: cuando hablar no basta",
     seoTitle: "Comunicación en pareja: cómo mejorar las conversaciones",
@@ -1331,7 +1322,6 @@ const existingBlogPosts: Record<string, BlogPost> = {
     `
   },
   "gestion-ansiedad": {
-    reviewStatus: 'approved',
     slug: "gestion-ansiedad",
     title: "Cómo gestionar la ansiedad cuando el cuerpo se activa",
     seoTitle: "Cómo gestionar la ansiedad: estrategias y cuándo consultar",
@@ -1409,7 +1399,6 @@ const existingBlogPosts: Record<string, BlogPost> = {
     `
   },
   "autoestima-saludable": {
-    reviewStatus: 'approved',
     slug: "autoestima-saludable",
     title: "Baja autoestima: señales, causas y cómo trabajarla",
     seoTitle: "Baja autoestima: señales y cómo trabajarla",
@@ -1561,7 +1550,7 @@ export const allBlogPostsList = Object.values(blogPosts).sort(
   (a, b) => parseBlogDate(b.date).getTime() - parseBlogDate(a.date).getTime(),
 );
 
-export const blogPostsList = allBlogPostsList.filter((post) => post.reviewStatus === 'approved');
+export const blogPostsList = allBlogPostsList;
 
 /** Artículo más reciente (destacado en inicio y blog). */
 export function getFeaturedPost(): BlogPost {

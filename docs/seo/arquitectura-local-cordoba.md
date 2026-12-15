@@ -74,3 +74,5 @@ npm test
 ```
 
 `check:seo` usa Python 3 sin paquetes externos para revisar el HTML, enlaces internos, referencias accesibles, metadatos y sitemap generados. Los tests de Node verifican el endpoint deshabilitado y los mensajes de contacto con un DOM mínimo simulado, sin navegador ni envíos reales. Consulta [la revisión técnica](./revision-tecnica.md) para el alcance y las mediciones.
+
+> **Actualización 15-12-2026:** los seis artículos y las landings descritas aquí se han publicado con fecha 15-12-2026, sin avisos de revisión. Se añadieron la landing `/servicios/depresion-cordoba/` y el artículo `/blog/depresion-senales-cuando-pedir-ayuda/`. Las referencias a `reviewStatus: 'pending'` son históricas.
