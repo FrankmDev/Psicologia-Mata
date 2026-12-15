@@ -45,9 +45,9 @@
   html {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    overflow-x: hidden;
+    overflow-x: clip;
     scroll-behavior: smooth;
-    scroll-padding-top: 7rem;
+    scroll-padding-top: 6rem;
     scroll-padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px));
   }
 
@@ -58,9 +58,10 @@
     line-height: 1.6;
     font-size: 16px;
     font-weight: 300;
-    overflow-x: hidden;
+    overflow-x: clip;
     width: 100%;
     position: relative;
+    text-rendering: optimizeLegibility;
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -107,6 +108,12 @@
     box-shadow: 0 0 0 5px var(--color-alabaster);
   }
 
+  /* Sobre fondo oscuro el aro de foco pasa a terracota claro (olive sobre ink no llega a 3:1). */
+  :is(.bg-ink, .bg-charcoal, .card-dark, footer) :focus-visible {
+    outline-color: var(--color-terracotta-light);
+    box-shadow: 0 0 0 5px var(--color-ink);
+  }
+
   /* Formularios deshabilitados: siguen siendo legibles y se anuncian como inactivos. */
   fieldset[disabled] {
     border: 0;
@@ -125,6 +132,9 @@
   }
 }
 
+/* Los componentes viven en @layer components: así las utilidades de Tailwind
+   (px-6, whitespace-nowrap, text-[0.8rem]…) pueden ajustarlos en cada uso. */
+@layer components {
 /* ============================================
    CLASES PERSONALIZADAS
    ============================================ */
@@ -227,15 +237,23 @@
   font-family: var(--font-sans);
   font-size: clamp(0.6875rem, 1.2vw, 0.75rem);
   font-weight: 500;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
+  line-height: 1.2;
   transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
   cursor: pointer;
   white-space: normal;
+  text-wrap: balance;
   text-align: center;
   position: relative;
   overflow: hidden;
-  z-index: 1;
+  isolation: isolate;
+}
+
+@media (min-width: 640px) {
+  .btn {
+    white-space: nowrap;
+  }
 }
 
 .btn::after {
@@ -278,30 +296,7 @@
   border-color: var(--color-ink);
 }
 
-/* Efecto de brillo sutil en botones */
-.btn::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.1),
-    transparent
-  );
-  transition: left 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-  z-index: 2;
-  pointer-events: none;
-}
-
-.btn:hover::before {
-  left: 100%;
-}
-
-/* Efecto de pulse sutil en botones */
+/* Respuesta táctil al pulsar */
 .btn:active {
   transform: scale(0.98);
 }
@@ -497,21 +492,6 @@
   opacity: 0.1;
 }
 
-/* Scrollbar fina y elegante */
-::-webkit-scrollbar {
-  width: 4px;
-}
-::-webkit-scrollbar-track {
-  background: var(--color-alabaster);
-}
-::-webkit-scrollbar-thumb {
-  background: var(--color-taupe-light);
-  border-radius: 4px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: var(--color-olive);
-}
-
 /* ============================================
    SISTEMA TIPOGRÁFICO UNIFICADO
    ============================================ */
@@ -586,6 +566,22 @@
 .text-taupe-light { color: var(--color-taupe-light); }
 .text-olive { color: var(--color-olive); }
 .text-alabaster { color: var(--color-alabaster); }
+}
+
+/* Scrollbar fina y elegante */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-alabaster);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-taupe-light);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-olive);
+}
 
 /* ============================================
    OPTIMIZACIONES DE RENDIMIENTO
@@ -650,15 +646,6 @@
   .noise-overlay {
     display: none !important;
   }
-}
-
-/* GPU acceleration - SOLO para botones y cards, NO para data-reveal */
-/* [data-reveal] eliminado - causa scroll pegajoso al crear demasiadas capas GPU */
-.btn,
-.card,
-.card-hover {
-  transform: translateZ(0);
-  backface-visibility: hidden;
 }
 
 /* Optimización de will-change - solo cuando es necesario */

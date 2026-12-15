@@ -129,7 +129,7 @@ const serviceSchemaData = {
                 Llamar: {CONTACT_PHONE_DISPLAY}
               </a>
             </div>
-            <p class="text-label-sm text-charcoal mt-6">Sesión individual: 50 minutos · 60 € · Presencial, online o a domicilio en Córdoba</p>
+            <p class="text-body-sm mt-6">Sesión individual de 50 minutos, 60 €. Presencial, online o a domicilio en Córdoba.</p>
           </div>
           <figure class="lg:col-span-5 relative" data-reveal="right" data-reveal-delay="120">
             <div class="absolute -inset-3 border border-olive/20 translate-x-2 translate-y-2" aria-hidden="true"></div>
@@ -156,9 +156,9 @@ const serviceSchemaData = {
           <h2 id="situations-heading" class="title-section mt-8">¿Te suena algo de <em class="text-olive italic">esto?</em></h2>
         </div>
         <ul class="grid md:grid-cols-2 gap-x-12 border-t border-border-delicate">
-          {page.situations.map((situation, index) => (
+          {page.situations.map((situation) => (
             <li class="flex gap-5 py-6 border-b border-border-delicate text-body-sm text-charcoal">
-              <span class="text-label text-olive shrink-0">0{index + 1}</span>
+              <span aria-hidden="true" class="mt-[0.7em] h-px w-5 shrink-0 bg-olive/60"></span>
               <span>{situation}</span>
             </li>
           ))}

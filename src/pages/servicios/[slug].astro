@@ -140,9 +140,9 @@ const whatsappUrl = `https://wa.me/${CONTACT_PHONE_E164.replace('+', '')}?text=$
           <p class="text-body-sm mt-6">No son criterios diagnósticos ni una lista que tengas que cumplir. Si algo de esto te preocupa, puedes preguntar si una valoración tiene sentido.</p>
         </div>
         <ul class="grid md:grid-cols-2 gap-x-12 border-t border-border-delicate">
-          {page.situations.map((situation, index) => (
+          {page.situations.map((situation) => (
             <li class="flex gap-5 py-6 border-b border-border-delicate text-body-sm text-charcoal">
-              <span class="text-label text-olive shrink-0">0{index + 1}</span>
+              <span aria-hidden="true" class="mt-[0.7em] h-px w-5 shrink-0 bg-olive/60"></span>
               <span>{situation}</span>
             </li>
           ))}
