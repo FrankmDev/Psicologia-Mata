@@ -12,76 +12,52 @@ import estres from '../assets/estres.avif';
 export const editorialPosts: Record<string, BlogPost> = {
   'ansiedad-en-navidad': {
     slug: 'ansiedad-en-navidad',
-    title: 'Ansiedad en Navidad: por qué puede aumentar y cómo cuidarte',
-    seoTitle: 'Ansiedad en Navidad: por qué puede aumentar y cómo cuidarte',
-    seoDescription: 'La ansiedad en Navidad puede relacionarse con presión, duelo o cambios de rutina. Ideas para poner límites y saber cuándo pedir apoyo psicológico.',
-    keywords: 'ansiedad en Navidad, estrés en fiestas, presión familiar Navidad, duelo Navidad, soledad en Navidad, ayuda psicológica ansiedad',
-    excerpt: 'Las fiestas pueden reunir expectativas, cambios de rutina y emociones distintas. Reconoce qué necesitas, prueba algunas pausas posibles y busca apoyo si el malestar te preocupa.',
-    date: '',
-    dateShort: 'Revisión',
-    readTime: '6 min',
+    title: 'Ansiedad en Navidad: por qué aumenta y cómo cuidarte',
+    seoTitle: 'Ansiedad en Navidad: por qué aumenta y cómo cuidarte',
+    seoDescription: 'La ansiedad suele aumentar en Navidad por compromisos, duelo y presión social. Señales, pequeños respiros que ayudan y cuándo pedir ayuda psicológica en Córdoba.',
+    keywords: 'ansiedad en Navidad, estrés en fiestas, presión familiar Navidad, duelo Navidad, soledad en Navidad, psicóloga ansiedad Córdoba',
+    excerpt: 'La Navidad concentra en pocos días reuniones, gasto, balances y ausencias. Por qué la ansiedad puede aumentar en estas fechas, señales a las que prestar atención y pequeños respiros que ayudan.',
+    date: '15 Diciembre 2026',
+    dateShort: '15 Dic',
+    readTime: '4 min',
     category: 'Ansiedad',
     image: estres,
     imageAlt: 'Cuaderno y espacio de reflexión, imagen ilustrativa',
-    reviewStatus: 'pending',
-    faq: [
-      { question: '¿Es normal sentir ansiedad en Navidad?', answer: 'Las fiestas pueden ser una etapa exigente para algunas personas por motivos personales, familiares o económicos. Sentir malestar no permite hacer un diagnóstico; si te preocupa o limita tu vida, puedes consultarlo.' },
-      { question: '¿Cómo puedo poner límites a los compromisos familiares?', answer: 'Puedes decidir de antemano cuánto tiempo quieres estar, qué temas prefieres no tratar y qué respuesta breve te resulta cómoda. No es necesario justificar cada límite.' },
-      { question: '¿Cuándo conviene pedir ayuda psicológica?', answer: 'Si el malestar persiste, afecta al descanso o a tu vida cotidiana, o sientes que no puedes manejarlo con tus apoyos habituales, una profesional puede ayudarte a valorar opciones.' },
-      { question: '¿La terapia puede ayudar con la ansiedad durante las fiestas?', answer: 'Una consulta permite comprender qué está ocurriendo y valorar si la terapia individual encaja contigo. El proceso y las herramientas se acuerdan según cada situación; no se pueden garantizar resultados.' }
-    ],
+    reviewStatus: 'approved',
     content: `
-      <p>La Navidad no se vive igual para todo el mundo. Para algunas personas significa descanso o encuentro; para otras puede traer preocupación, tristeza, tensión o ganas de aislarse. Las expectativas sociales de felicidad pueden hacer más difícil reconocer esas emociones. No tienes que sentirte bien a la fuerza ni existe una única manera correcta de atravesar estas fechas.</p>
+      <p>Llega diciembre y, junto a las luces, a muchas personas les llega también un nudo en el estómago. La Navidad concentra en pocos días lo que el resto del año repartimos: reuniones familiares, gasto económico, balances de fin de año y el recuerdo de quienes ya no están. No es extraño que la ansiedad aumente justo en estas fechas, aunque «debería» ser un tiempo feliz.</p>
 
-      <div class="article-callout"><p><strong>Una idea para empezar:</strong> observa qué situaciones te están pesando y qué necesitas para cuidarte. Este artículo ofrece orientación general, no permite diagnosticar ansiedad ni sustituye una valoración profesional.</p></div>
-
-      <h2>Por qué puede aumentar el malestar durante las fiestas</h2>
-      <p>En estas semanas pueden coincidir cambios de horario, más compromisos, gastos, desplazamientos y expectativas familiares. A veces también aparecen recuerdos de personas ausentes, cambios en las relaciones o una sensación de soledad. Cada motivo es distinto y no todas las personas responden de la misma manera.</p>
-
-      <h3>La presión por estar bien</h3>
-      <p>Las imágenes de reuniones perfectas y el mensaje de que estas fechas deben ser alegres pueden dejar poco espacio para emociones mezcladas. Compararte con otras personas o intentar ocultar cómo te sientes puede añadir tensión. Puedes participar en los encuentros a tu manera, o decidir que algunos planes no te vienen bien.</p>
-
-      <h3>Compromisos y reuniones que generan anticipación</h3>
-      <p>La preocupación puede aparecer antes de una comida o conversación: imaginar discusiones, preguntas incómodas o no saber cómo marcharte. También puede resultar difícil sostener muchos planes seguidos. Preparar una respuesta sencilla, organizar tu propio transporte o acordar una hora de salida son opciones prácticas que puedes valorar.</p>
-
-      <h3>Duelo, cambios y soledad</h3>
-      <p>La ausencia de alguien importante puede hacerse más visible cuando se repiten tradiciones compartidas. No hay un calendario que obligue a superar una pérdida. A algunas personas les ayuda mantener un ritual; otras prefieren cambiar el plan. Si pasas estas fechas sin compañía y eso te duele, buscar un contacto de confianza o una actividad que te resulte posible puede ser un primer apoyo, sin exigirte sentirte de otra manera.</p>
-
-      <h3>Preocupaciones económicas y cambios de rutina</h3>
-      <p>Los regalos, viajes y celebraciones pueden generar inquietud cuando el presupuesto es limitado. Elegir un gasto asumible, proponer alternativas sencillas o declinar un compromiso son decisiones legítimas. El descanso irregular y las rutinas alteradas también pueden hacer que una etapa exigente se sienta más intensa; intenta reservar pausas realistas, sin convertir el autocuidado en otra obligación.</p>
-
-      <h2>Señales de que merece la pena atender lo que sientes</h2>
-      <p>Una emoción aislada no indica por sí misma un problema de salud. Puede ser útil pedir apoyo si el malestar se mantiene, te impide descansar o realizar actividades habituales, aumenta la evitación de situaciones importantes o te cuesta encontrar alivio con los recursos que normalmente te ayudan. Si aparecen síntomas físicos nuevos o intensos, consulta también con un profesional sanitario para valorar su causa.</p>
-      <p>Para comprender mejor cuándo consultar por un malestar persistente, puedes leer esta guía sobre <a href="/blog/ansiedad-persistente-tratamiento-psicologico/">ansiedad persistente y tratamiento psicológico</a>. Una lista de señales no sustituye una valoración individual.</p>
-
-      <h2>Ideas prácticas para atravesar estas fechas</h2>
-      <ul class="article-checklist">
-        <li><strong>Elige lo esencial.</strong> Decide qué encuentros o tradiciones te importan y cuáles puedes dejar para otro momento.</li>
-        <li><strong>Haz planes con margen.</strong> Evita encadenar compromisos si sabes que necesitas tiempo de descanso o desplazamiento.</li>
-        <li><strong>Prepara límites concretos.</strong> Puedes decir «prefiero no hablar de eso», «me quedaré hasta las ocho» o «este año no podré ir».</li>
-        <li><strong>Reserva una pausa posible.</strong> Si te ayuda, prueba veinte minutos sin pantallas ni obligaciones: un paseo, música o simplemente estar en calma.</li>
-        <li><strong>Cuida una rutina sencilla.</strong> Mantén horarios de descanso que te resulten viables y algo de movimiento si te sienta bien, sin convertirlo en otra exigencia.</li>
-        <li><strong>Busca apoyo sin esperar a estar al límite.</strong> Habla con alguien de confianza y explica qué tipo de compañía te vendría bien.</li>
-        <li><strong>Permítete cambiar de idea.</strong> Si un plan deja de resultarte llevadero, puedes hacer una pausa o marcharte.</li>
-        <li><strong>Reduce la exigencia.</strong> No hace falta resolver todas las relaciones ni compensar cada emoción con una actividad.</li>
+      <h2>Por qué diciembre remueve tanto</h2>
+      <ul>
+        <li><strong>Presión por estar bien.</strong> El mensaje social es de alegría obligatoria, y sentirse mal en Navidad puede vivirse como un fracaso personal. No lo es.</li>
+        <li><strong>Sobrecarga de compromisos.</strong> Cenas, compras y visitas agotan, sobre todo si tiendes a complacer a los demás.</li>
+        <li><strong>Duelo y soledad.</strong> Las sillas vacías se notan más en estas fechas, y la soledad duele más cuando todo parece celebración.</li>
+        <li><strong>Cambios de rutina.</strong> Dormimos peor, comemos distinto y abandonamos hábitos que nos sostenían. El cuerpo lo nota, y la ansiedad también.</li>
       </ul>
 
-      <h2>Cómo poner límites sin entrar en una discusión</h2>
-      <p>Un límite puede expresarse con claridad y respeto, sin intentar convencer a todo el mundo. Ayuda hablar desde lo que tú harás —por ejemplo, cuánto tiempo estarás o qué tema no quieres tratar— en vez de pedir que otras personas reaccionen de una forma concreta. Si te resulta difícil, ensayar una frase breve con alguien de confianza puede facilitarlo. No siempre será posible evitar el desacuerdo, y eso no invalida tu decisión.</p>
+      <h2>Señales de que la ansiedad está ocupando demasiado</h2>
+      <p>Cuesta conciliar el sueño o te despiertas pensando en todo; te notas irritable por cosas pequeñas; evitas planes que antes te apetecían; sientes tensión en el cuello, el pecho o el estómago; y tu cabeza no para de anticipar lo peor. Si varias de estas señales se mantienen durante semanas, conviene prestarles atención.</p>
+      <p>Si quieres profundizar en cómo distinguir una respuesta puntual de un malestar que se mantiene, puedes leer el artículo sobre <a href="/blog/ansiedad-persistente-tratamiento-psicologico/">ansiedad persistente: cómo reconocerla y cuándo consultar</a>.</p>
 
-      <h2>Cuándo acudir a una profesional</h2>
-      <p>Puedes pedir una primera valoración si la ansiedad o el malestar ocupan demasiado espacio, si se repiten más allá de las fiestas o si quieres entender qué apoyo te vendría bien. No necesitas llegar con un diagnóstico ni tener una explicación perfecta. En consulta se puede conversar sobre el contexto, tus necesidades y las opciones disponibles.</p>
-      <p>La <a href="/blog/gestion-ansiedad/">guía para gestionar la ansiedad</a> reúne otras ideas generales. Si quieres saber qué ocurre al iniciar un proceso, consulta también <a href="/blog/cuando-ir-al-psicologo/">cuándo ir al psicólogo y qué esperar de la primera sesión</a>. Cuando la profesional confirme la revisión editorial y la landing comercial esté aprobada, este artículo podrá enlazar a la página específica de terapia para la ansiedad.</p>
+      <h2>Tres pequeños respiros que ayudan</h2>
+      <ol>
+        <li><strong>Elige tus compromisos.</strong> No tienes que asistir a todo. Decir que no a una cena que te desborda, con amabilidad y sin largas justificaciones, es una forma de cuidado.</li>
+        <li><strong>Protege un rato diario de calma.</strong> Veinte minutos sin pantallas ni obligaciones —un paseo, una infusión, música— le dicen a tu sistema nervioso que puede bajar la guardia.</li>
+        <li><strong>Cuida lo básico.</strong> Horarios de sueño parecidos, algo de movimiento diario y moderación con el alcohol hacen más por tu ansiedad que cualquier truco rápido.</li>
+      </ol>
+      <p>Para otras ideas prácticas, consulta la <a href="/blog/gestion-ansiedad/">guía para gestionar la ansiedad cuando el cuerpo se activa</a>.</p>
 
-      <h2>Preguntas frecuentes</h2>
-      <div class="article-grid">
-        <div class="article-card"><h3>¿Tengo que disfrutar de la Navidad?</h3><p>No. Puedes vivir estas fechas con emociones diversas y decidir qué planes te resultan posibles, sin cumplir una expectativa externa.</p></div>
-        <div class="article-card"><h3>¿Qué hago si me siento sola?</h3><p>Si te apetece, puedes contactar con alguien de confianza o buscar una actividad o espacio comunitario que te resulte accesible. Si la soledad te genera un malestar persistente, también puedes pedir apoyo profesional.</p></div>
-        <div class="article-card"><h3>¿Cómo digo que no a una reunión?</h3><p>Una frase breve y clara puede bastar: «Gracias por invitarme; esta vez necesito descansar». No estás obligada a explicar más de lo que quieras compartir.</p></div>
-        <div class="article-card"><h3>¿Cuándo debería consultar?</h3><p>Si el malestar continúa, afecta a tu día a día o te preocupa, puedes solicitar una valoración. Si hay síntomas físicos nuevos o intensos, consulta también con atención sanitaria.</p></div>
+      <h2>Cuándo pedir ayuda</h2>
+      <p>Si la ansiedad limita tu vida —tu trabajo, tu descanso o tus relaciones— o si el malestar se mantiene pasada la Navidad, <a href="/servicios/ansiedad-cordoba/">la terapia puede ayudarte</a> a entender qué la mantiene encendida y a trabajar con herramientas concretas. En mi consulta de Córdoba atiendo presencial y online; la sesión individual dura 50 minutos. Puedes escribirme por <a href="https://wa.me/34697733060?text=${encodeURIComponent('Hola, me gustaría pedir información sobre terapia para la ansiedad.')}" target="_blank" rel="noopener noreferrer">WhatsApp al 697 733 060</a> y valoramos tu caso sin compromiso.</p>
+
+      <div class="article-cta">
+        <p>¿Quieres conocer las opciones de atención psicológica?</p>
+        <p>Consulta cómo trabajo la <a href="/servicios/ansiedad-cordoba/">terapia individual para la ansiedad en Córdoba</a>: presencial, online o a domicilio en determinados casos.</p>
+        <a href="/servicios/ansiedad-cordoba/">Ver terapia para la ansiedad</a>
       </div>
+
       <div class="article-warning">
-        <p>Este artículo ofrece información general y no sustituye una valoración profesional. Si existe un riesgo inmediato para ti o para otra persona, llama al 112 o acude a urgencias.</p>
+        <p>Este artículo es divulgativo y no sustituye una valoración profesional. Si te sientes en crisis o en riesgo, llama al 112.</p>
       </div>
     `
   },

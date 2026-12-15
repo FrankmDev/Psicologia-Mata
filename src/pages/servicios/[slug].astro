@@ -9,7 +9,10 @@ import { serviceLandingPages } from '../../data/serviceLandings';
 import { getPostBySlug } from '../../data/blog';
 
 export function getStaticPaths() {
-  return serviceLandingPages.map((page) => ({ params: { slug: page.slug }, props: { page } }));
+  // `ansiedad-cordoba` tiene página propia (servicios/ansiedad-cordoba.astro).
+  return serviceLandingPages
+    .filter((page) => page.slug !== 'ansiedad-cordoba')
+    .map((page) => ({ params: { slug: page.slug }, props: { page } }));
 }
 
 const { page } = Astro.props;

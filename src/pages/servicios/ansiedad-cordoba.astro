@@ -1,0 +1,327 @@
+---
+/**
+ * Landing comercial de terapia individual para la ansiedad.
+ * Contenido aprobado por María Ángeles Mata Cala (AN 12177), diciembre de 2026.
+ * Metadatos y FAQ salen de serviceLandings.ts (slug `ansiedad-cordoba`).
+ * `/terapia-individual-ansiedad-cordoba/` redirige aquí (vercel.json).
+ */
+import { Image } from 'astro:assets';
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import Schema from '../../components/Schema.astro';
+import {
+  CONTACT_ADDRESS,
+  CONTACT_EMAIL,
+  CONTACT_HOURS,
+  CONTACT_PHONE_DISPLAY,
+  CONTACT_PHONE_E164,
+  GOOGLE_MAPS_URL,
+  SITE_URL,
+  buildWhatsAppUrl,
+} from '../../config/site';
+import { getServiceLanding } from '../../data/serviceLandings';
+import { getPostBySlug } from '../../data/blog';
+
+const page = getServiceLanding('ansiedad-cordoba')!;
+const path = `/servicios/${page.slug}/`;
+const url = `${SITE_URL}${path}`;
+
+const whatsappUrl = buildWhatsAppUrl('Hola, me gustaría pedir información sobre terapia individual para la ansiedad.');
+const telUrl = `tel:${CONTACT_PHONE_E164}`;
+
+const approachItems = [
+  'Entender tus patrones de pensamiento, emoción y conducta.',
+  'Reducir la evitación que mantiene la ansiedad.',
+  'Regular la activación corporal en momentos de pico.',
+  'Mejorar el descanso, la concentración y la gestión del estrés.',
+  'Trabajar la autoestima y la autocrítica.',
+  'Tomar decisiones y afrontar cambios con más claridad.',
+];
+
+const modalities = [
+  {
+    title: 'Presencial',
+    text: `Consulta en ${CONTACT_ADDRESS.full}, en el centro de la ciudad. Atención con cita previa, de ${CONTACT_HOURS.days.toLowerCase()} de 9:00 a 20:00.`,
+  },
+  {
+    title: 'Online',
+    text: 'Sesiones por videollamada cuando el formato es adecuado para tu caso. Puede ser útil si tienes horarios complicados, vives fuera de Córdoba o prefieres empezar desde tu propio espacio, siempre que puedas contar con privacidad y una conexión estable.',
+  },
+  {
+    title: 'A domicilio en Córdoba',
+    text: 'La terapia individual también puede realizarse a domicilio en Córdoba en determinados casos. La zona, la disponibilidad y cualquier posible coste de desplazamiento se confirman al contactar.',
+  },
+];
+
+const relatedArticles = page.relatedArticles.filter(({ href }) => {
+  const slug = href.match(/^\/blog\/([^/]+)\/$/)?.[1];
+  const post = slug ? getPostBySlug(slug) : undefined;
+  return post && post.reviewStatus === 'approved';
+});
+
+const breadcrumbData = [
+  { name: 'Inicio', url: `${SITE_URL}/` },
+  { name: 'Servicios', url: `${SITE_URL}/servicios/` },
+  { name: page.title, url },
+];
+
+const serviceSchemaData = {
+  name: page.title,
+  description: page.description,
+  url,
+  serviceType: 'Terapia psicológica individual para la ansiedad',
+  areaServed: 'Córdoba, España',
+  provider: {
+    name: 'María Ángeles Mata - Psicóloga',
+    url: `${SITE_URL}/sobre-mi/`,
+  },
+};
+---
+
+<Layout
+  title={page.seoTitle}
+  description={page.description}
+  keywords="psicóloga ansiedad Córdoba, terapia individual Córdoba, psicóloga en Córdoba, terapia para la ansiedad, psicóloga online ansiedad, terapia individual a domicilio Córdoba"
+  canonical={path}
+  ogImage={page.image.src}
+  ogImageAlt={page.imageAlt}
+>
+  <Schema slot="schema" type="breadcrumbs" data={breadcrumbData} />
+  <Schema slot="schema" type="webpage" data={{ name: page.seoTitle, description: page.description, url }} />
+  <Schema slot="schema" type="service" data={serviceSchemaData} />
+  <Schema slot="schema" type="faqpage" data={page.faqs} />
+  <Header activePage="Servicios" />
+
+  <main id="main-content">
+    <!-- Hero -->
+    <section class="section bg-cream relative overflow-hidden scroll-mt-24 lg:scroll-mt-28" aria-labelledby="service-heading">
+      <div class="bg-aurora opacity-50"></div>
+      <div class="container-editorial relative z-10">
+        <nav aria-label="Migas de pan" class="mb-10">
+          <ol class="flex flex-wrap items-center gap-2 text-label-xs text-charcoal/70">
+            <li><a class="hover:text-olive underline-offset-4 hover:underline" href="/">Inicio</a></li>
+            <li aria-hidden="true">/</li>
+            <li><a class="hover:text-olive underline-offset-4 hover:underline" href="/servicios/">Servicios</a></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page" class="text-ink">{page.title}</li>
+          </ol>
+        </nav>
+
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+          <div class="lg:col-span-7" data-reveal>
+            <p class="label-section mb-8">{page.label}</p>
+            <h1 id="service-heading" class="font-serif text-[clamp(2.5rem,7vw,5.5rem)] text-ink leading-[1.02] tracking-tight mb-8">
+              {page.title}
+            </h1>
+            <h2 class="font-serif text-2xl sm:text-3xl text-ink leading-snug mb-6">
+              Cuando la ansiedad ocupa demasiado espacio, no tienes que gestionarla en <em class="text-olive italic">solitario</em>
+            </h2>
+            <div class="text-body max-w-2xl space-y-4 mb-10">
+              <p>{page.intro}</p>
+              <p>La terapia individual puede realizarse de forma presencial en Córdoba, online por videollamada o, en determinados casos, a domicilio. No necesitas tenerlo todo claro antes de escribir: el primer paso es contarme qué te ocurre y valorar juntos si la terapia puede ayudarte.</p>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-4">
+              <a class="btn btn-sage justify-center" href={whatsappUrl} target="_blank" rel="noopener noreferrer" data-analytics="contact_whatsapp_click" data-analytics-location="ansiedad_hero">
+                Solicitar cita por WhatsApp
+              </a>
+              <a class="btn btn-outline justify-center" href={telUrl} aria-label={`Llamar al ${CONTACT_PHONE_DISPLAY}`} data-analytics="contact_phone_click" data-analytics-location="ansiedad_hero">
+                Llamar: {CONTACT_PHONE_DISPLAY}
+              </a>
+            </div>
+            <p class="text-label-sm text-charcoal mt-6">Sesión individual: 50 minutos · 60 € · Presencial, online o a domicilio en Córdoba</p>
+          </div>
+          <figure class="lg:col-span-5 relative" data-reveal="right" data-reveal-delay="120">
+            <div class="absolute -inset-3 border border-olive/20 translate-x-2 translate-y-2" aria-hidden="true"></div>
+            <Image
+              src={page.image}
+              alt={page.imageAlt}
+              class="relative aspect-[4/5] w-full object-cover"
+              width={720}
+              sizes="(min-width: 1024px) 40vw, 100vw"
+              quality={85}
+              format="webp"
+              loading="eager"
+            />
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ¿Te suena algo de esto? -->
+    <section class="section bg-alabaster" aria-labelledby="situations-heading">
+      <div class="container-editorial">
+        <div class="max-w-3xl mb-12" data-reveal>
+          <span class="label-section">Motivos de consulta</span>
+          <h2 id="situations-heading" class="title-section mt-8">¿Te suena algo de <em class="text-olive italic">esto?</em></h2>
+        </div>
+        <ul class="grid md:grid-cols-2 gap-x-12 border-t border-border-delicate">
+          {page.situations.map((situation, index) => (
+            <li class="flex gap-5 py-6 border-b border-border-delicate text-body-sm text-charcoal">
+              <span class="text-label text-olive shrink-0">0{index + 1}</span>
+              <span>{situation}</span>
+            </li>
+          ))}
+        </ul>
+        <p class="text-body max-w-3xl mt-10" data-reveal>
+          La ansiedad no es una debilidad ni un fallo personal. Es una respuesta que puede volverse desproporcionada o mantenerse demasiado tiempo. En terapia trabajamos para entender qué la activa, qué la mantiene y qué herramientas pueden ayudarte a responder de otra manera.
+        </p>
+      </div>
+    </section>
+
+    <!-- Cómo trabajo -->
+    <section class="section bg-cream" aria-labelledby="approach-heading">
+      <div class="container-editorial grid lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+        <div class="lg:col-span-5" data-reveal>
+          <span class="label-section">Enfoque</span>
+          <h2 id="approach-heading" class="title-section mt-8">Cómo trabajo la ansiedad en terapia <em class="text-olive italic">individual</em></h2>
+        </div>
+        <div class="lg:col-span-6 lg:col-start-7 text-body space-y-5" data-reveal data-reveal-delay="100">
+          <p>{page.serviceExplanation}</p>
+          <p>No aplico una receta igual para todo el mundo. Primero valoramos tu caso y acordamos objetivos concretos y revisables. Después trabajamos con herramientas prácticas para:</p>
+          <ul class="space-y-3 pt-2">
+            {approachItems.map((item) => (
+              <li class="flex gap-3 text-body-sm text-charcoal">
+                <span aria-hidden="true" class="text-olive">—</span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Proceso -->
+    <section class="section bg-ink text-alabaster" aria-labelledby="process-heading">
+      <div class="container-editorial">
+        <div class="max-w-3xl mb-14" data-reveal>
+          <span class="label-section !text-terracotta-light">Cómo empezar</span>
+          <h2 id="process-heading" class="title-section !text-alabaster mt-8">Un proceso claro, paso a <em class="text-terracotta-light italic">paso</em></h2>
+        </div>
+        <ol class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          {page.process.map((step, index) => (
+            <li class="border-t border-alabaster/20 pt-6" data-reveal data-reveal-delay={index * 80}>
+              <span class="text-label text-terracotta-light">0{index + 1}</span>
+              <h3 class="font-serif text-2xl text-alabaster mt-5 mb-3">{step.title}</h3>
+              <p class="text-body-sm !text-alabaster/75">{step.description}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <!-- Modalidades -->
+    <section class="section bg-alabaster" aria-labelledby="modality-heading">
+      <div class="container-editorial">
+        <div class="max-w-3xl mb-12" data-reveal>
+          <span class="label-section">Modalidades</span>
+          <h2 id="modality-heading" class="title-section mt-8">Presencial en Córdoba, online o a <em class="text-olive italic">domicilio</em></h2>
+        </div>
+        <div class="grid md:grid-cols-3 gap-8 md:gap-10">
+          {modalities.map((item, index) => (
+            <div class="border-t border-border-delicate pt-6" data-reveal data-reveal-delay={index * 80}>
+              <h3 class="font-serif text-2xl text-ink mb-3">{item.title}</h3>
+              <p class="text-body-sm">{item.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Precio -->
+    <section class="section bg-cream" aria-labelledby="price-heading">
+      <div class="container-editorial grid lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+        <div class="lg:col-span-4" data-reveal>
+          <span class="label-section">Información práctica</span>
+          <h2 id="price-heading" class="title-section mt-8">Precio y <em class="text-olive italic">duración</em></h2>
+        </div>
+        <ul class="lg:col-span-7 lg:col-start-6 divide-y divide-border-delicate border-y border-border-delicate" data-reveal data-reveal-delay="100">
+          <li class="py-6 text-body-sm"><strong class="text-ink">Terapia individual:</strong> 60 € por sesión de 50 minutos.</li>
+          <li class="py-6 text-body-sm">La frecuencia inicial suele ser semanal para mantener continuidad, y puede espaciarse según tu evolución y objetivos.</li>
+          <li class="py-6 text-body-sm">Esta consulta es privada y no tiene convenio con la Seguridad Social. Si tienes seguro o mutua privada, consulta con tu compañía si tu póliza cubre o reembolsa sesiones de psicología.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Sobre mí -->
+    <section class="section bg-alabaster" aria-labelledby="about-heading">
+      <div class="container-editorial grid lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+        <div class="lg:col-span-4" data-reveal>
+          <span class="label-section">Sobre mí</span>
+          <h2 id="about-heading" class="title-section mt-8">María Ángeles Mata <em class="text-olive italic">Cala</em></h2>
+        </div>
+        <div class="lg:col-span-7 lg:col-start-6 text-body space-y-5" data-reveal data-reveal-delay="100">
+          <p>Soy María Ángeles Mata Cala, psicóloga general sanitaria colegiada AN 12177. Trabajo con adultos, parejas y familias ante ansiedad, conflictos o cambios vitales, con un foco especial en el bienestar de las personas mayores y de quienes las cuidan.</p>
+          <p>Mi formación incluye el Máster en Psicología General Sanitaria, el Grado en Psicología con mención en Psicología de la Salud, y másteres en Neuropsicología, Deterioros Cognitivos y Gerontología.</p>
+          <p>Mi forma de trabajar se sostiene en cuatro criterios: confidencialidad, escucha sin juicios, rigor profesional y objetivos claros que revisamos contigo.</p>
+          <a class="inline-flex text-label text-olive underline underline-offset-4 hover:text-ink" href="/sobre-mi/">Conocer mi formación y trayectoria</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section bg-cream" aria-labelledby="faq-heading">
+      <div class="container-editorial grid lg:grid-cols-12 gap-10 lg:gap-16">
+        <div class="lg:col-span-4" data-reveal>
+          <span class="label-section">Preguntas frecuentes</span>
+          <h2 id="faq-heading" class="title-section mt-8">Antes de <em class="text-olive italic">contactar</em></h2>
+        </div>
+        <div class="lg:col-span-7 lg:col-start-6 border-t border-border-delicate">
+          {page.faqs.map((faq, index) => (
+            <details class="group border-b border-border-delicate" data-reveal data-reveal-delay={index * 60}>
+              <summary class="flex cursor-pointer list-none items-start justify-between gap-6 py-6 text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-olive">
+                <span class="font-serif text-lg sm:text-xl">{faq.question}</span>
+                <span aria-hidden="true" class="shrink-0 text-olive">+</span>
+              </summary>
+              <p class="pb-6 pr-8 text-body-sm">{faq.answer}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Servicios y lecturas relacionadas -->
+    <section class="section-sm bg-alabaster border-t border-border-delicate" aria-label="Servicios y lecturas relacionadas">
+      <div class="container-editorial grid md:grid-cols-2 gap-12">
+        <div>
+          <h2 class="font-serif text-2xl text-ink mb-5">Otros servicios</h2>
+          <ul class="space-y-3">
+            {page.relatedServices.map((item) => (
+              <li><a class="text-body-sm text-olive underline underline-offset-4 hover:text-ink" href={item.href}>{item.title}</a><p class="text-label-xs text-charcoal mt-1">{item.description}</p></li>
+            ))}
+          </ul>
+        </div>
+        {relatedArticles.length > 0 && <div>
+          <h2 class="font-serif text-2xl text-ink mb-5">Lecturas relacionadas</h2>
+          <ul class="space-y-3">
+            {relatedArticles.map((item) => (
+              <li><a class="text-body-sm text-olive underline underline-offset-4 hover:text-ink" href={item.href}>{item.title}</a></li>
+            ))}
+          </ul>
+        </div>}
+      </div>
+    </section>
+
+    <!-- CTA final -->
+    <section class="section bg-ink text-alabaster" aria-labelledby="contact-heading">
+      <div class="container-editorial text-center max-w-3xl">
+        <span class="label-section !text-terracotta-light">Da el primer paso</span>
+        <h2 id="contact-heading" class="font-serif text-4xl sm:text-5xl text-alabaster mt-7 mb-6">No necesitas tener un discurso <em class="text-terracotta-light italic">preparado</em></h2>
+        <p class="text-body !text-alabaster/75 mb-9">Cuéntame brevemente qué te ocurre y te indicaré disponibilidad y los pasos para una primera sesión.</p>
+        <div class="flex flex-col sm:flex-row justify-center gap-4">
+          <a class="btn !bg-terracotta-light !text-ink hover:!bg-alabaster justify-center" href={whatsappUrl} target="_blank" rel="noopener noreferrer" data-analytics="contact_whatsapp_click" data-analytics-location="ansiedad_cta">Solicitar cita por WhatsApp</a>
+          <a class="btn !bg-transparent !border-border-strong/40 !text-alabaster hover:!bg-alabaster/10 justify-center" href={telUrl} data-analytics="contact_phone_click" data-analytics-location="ansiedad_cta">Llamar: {CONTACT_PHONE_DISPLAY}</a>
+          <a class="btn !bg-transparent !border-border-strong/40 !text-alabaster hover:!bg-alabaster/10 justify-center" href={`mailto:${CONTACT_EMAIL}`} data-analytics="contact_email_click" data-analytics-location="ansiedad_cta">Escribir un email</a>
+        </div>
+        <p class="text-label-sm !text-alabaster/70 mt-9">
+          Consulta: <a class="underline underline-offset-4 hover:text-alabaster" href={GOOGLE_MAPS_URL} target="_blank" rel="noopener noreferrer">{CONTACT_ADDRESS.full}</a> · {CONTACT_HOURS.days}, 9:00–20:00 · Atención con cita previa
+        </p>
+        <p class="text-body-sm !text-alabaster/70 mt-8 border-t border-alabaster/15 pt-6" role="note">
+          Si estás en una situación de riesgo inmediato para ti o para otra persona, llama al <a class="underline underline-offset-4" href="tel:112">112</a> o acude al servicio de urgencias más cercano.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>

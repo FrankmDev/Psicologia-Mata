@@ -22,6 +22,16 @@
       "statusCode": 308
     },
     {
+      "source": "/terapia-individual-ansiedad-cordoba",
+      "destination": "/servicios/ansiedad-cordoba/",
+      "statusCode": 308
+    },
+    {
+      "source": "/terapia-individual-ansiedad-cordoba/",
+      "destination": "/servicios/ansiedad-cordoba/",
+      "statusCode": 308
+    },
+    {
       "source": "/services",
       "destination": "/servicios/",
       "statusCode": 308

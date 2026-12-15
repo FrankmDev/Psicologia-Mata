@@ -261,6 +261,9 @@ const faqSchemaData = faqs.map(faq => ({
                   </a>
                   <span class="text-label-xs text-ink">{service.duration}</span>
                 </div>
+                {service.id === 'individual' && (
+                  <a href="/servicios/ansiedad-cordoba/" class="inline-flex mt-6 text-label text-olive underline underline-offset-4 hover:text-ink">Ver terapia individual para la ansiedad →</a>
+                )}
               </div>
             </div>
           </div>

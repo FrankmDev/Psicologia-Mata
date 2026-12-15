@@ -12,30 +12,50 @@ test('two corrected references retain the identifiers matched to their titles in
   assert.doesNotMatch(olderAdults, /pubmed\.ncbi\.nlm\.nih\.gov\/21709684\//);
 });
 
-test('Christmas anxiety article is indexable without claiming clinical approval or a publication date', () => {
+test('Christmas anxiety article is published, approved and links to the anxiety landing', () => {
   const article = readFileSync(new URL('../dist/blog/ansiedad-en-navidad/index.html', import.meta.url), 'utf8');
   const sitemap = readFileSync(new URL('../dist/sitemap-0.xml', import.meta.url), 'utf8');
 
-  assert.match(article, /<title>Ansiedad en Navidad: por qué puede aumentar y cómo cuidarte<\/title>/);
-  assert.match(article, /<meta name="description" content="La ansiedad en Navidad puede relacionarse con presión, duelo o cambios de rutina/);
+  assert.match(article, /<title>Ansiedad en Navidad: por qué aumenta y cómo cuidarte<\/title>/);
+  assert.match(article, /<meta name="description" content="La ansiedad suele aumentar en Navidad/);
   assert.doesNotMatch(article, /<meta name="robots" content="noindex/);
   assert.match(article, /<link rel="canonical" href="https:\/\/matacalapsicologia\.es\/blog\/ansiedad-en-navidad\/"/);
-  assert.match(article, /Borrador pendiente de revisión clínica/);
-  assert.doesNotMatch(article, /<meta name="author"/);
-  assert.doesNotMatch(article, /article:published_time/);
-  assert.doesNotMatch(article, /"@type":"BlogPosting"/);
+  assert.doesNotMatch(article, /Borrador pendiente de revisión clínica/);
+  assert.match(article, /"@type":"BlogPosting"/);
   assert.match(sitemap, /\/blog\/ansiedad-en-navidad\//);
+  assert.match(article, /href="\/servicios\/ansiedad-cordoba\/"/);
   assert.match(article, /\/blog\/ansiedad-persistente-tratamiento-psicologico\//);
-  assert.match(article, /\/blog\/gestion-ansiedad\//);
-  assert.match(article, /veinte minutos sin pantallas/);
-  assert.match(article, /Si existe un riesgo inmediato[^<]*llama al 112/);
+  assert.match(article, /Veinte minutos sin pantallas/);
+  assert.match(article, /llama al 112/);
+});
+
+test('approved anxiety landing is indexable, commercial and reachable from key pages', () => {
+  const page = readFileSync(new URL('../dist/servicios/ansiedad-cordoba/index.html', import.meta.url), 'utf8');
+  const sitemap = readFileSync(new URL('../dist/sitemap-0.xml', import.meta.url), 'utf8');
+
+  assert.doesNotMatch(page, /<meta name="robots" content="noindex/);
+  assert.doesNotMatch(page, /Pendiente de revisión profesional/);
+  assert.equal((page.match(/<h1[\s>]/g) ?? []).length, 1);
+  assert.match(page, /<title>Psicóloga para ansiedad en Córdoba \| Terapia individual — María Ángeles Mata<\/title>/);
+  assert.match(page, /https:\/\/wa\.me\/34697733060\?text=/);
+  assert.match(page, /href="tel:\+34697733060"/);
+  assert.match(page, /60 € por sesión de 50 minutos/);
+  assert.match(page, /AN 12177/);
+  assert.match(page, /"@type":"FAQPage"/);
+  assert.match(page, /"@type":"Service"/);
+  assert.match(page, /llama al <a[^>]*>112<\/a>/);
+  assert.match(sitemap, /\/servicios\/ansiedad-cordoba\//);
+
+  for (const source of ['index.html', 'servicios/index.html', 'sobre-mi/index.html', 'blog/ansiedad-persistente-tratamiento-psicologico/index.html']) {
+    const html = readFileSync(new URL(`../dist/${source}`, import.meta.url), 'utf8');
+    assert.match(html, /href="\/servicios\/ansiedad-cordoba\/"/, `${source} should link to the anxiety landing`);
+  }
 });
 
 test('pending service landings are indexable and discoverable without activating contact CTAs', () => {
   const sitemap = readFileSync(new URL('../dist/sitemap-0.xml', import.meta.url), 'utf8');
   const servicesIndex = readFileSync(new URL('../dist/servicios/index.html', import.meta.url), 'utf8');
   const paths = [
-    'ansiedad-cordoba',
     'terapia-individual',
     'terapia-pareja-cordoba',
     'psicologia-personas-mayores',
@@ -57,7 +77,6 @@ test('pending service landings are indexable and discoverable without activating
 test('all editorial articles are indexable while pending drafts remain clearly labeled and non-commercial', () => {
   const sitemap = readFileSync(new URL('../dist/sitemap-0.xml', import.meta.url), 'utf8');
   const slugs = [
-    'ansiedad-en-navidad',
     'evaluacion-neuropsicologica-cuando-consultar',
     'estimulacion-cognitiva-domicilio',
     'mi-madre-padre-olvida-cosas-que-hacer',

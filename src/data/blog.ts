@@ -986,6 +986,8 @@ const existingBlogPosts: Record<string, BlogPost> = {
         <li><a href="/blog/cuando-ir-al-psicologo/">Cuándo ir al psicólogo: señales y primera sesión</a></li>
       </ul>
 
+      <p>Si la ansiedad está interfiriendo en tu día a día, puedes ver cómo trabajo la <a href="/servicios/ansiedad-cordoba/">terapia individual para la ansiedad en Córdoba</a>: sesiones de 50 minutos, presenciales, online o a domicilio en determinados casos.</p>
+
       <div class="article-cta">
         <p>¿Cuándo pedir ayuda profesional?</p>
         <p>Si la ansiedad persistente afecta a tu descanso, concentración o actividades cotidianas, puedes consultar para conocer qué opciones hay. La atención puede ser presencial en Córdoba u online, según el servicio y la adecuación del formato.</p>
@@ -1397,6 +1399,8 @@ const existingBlogPosts: Record<string, BlogPost> = {
         <li><a href="/blog/ansiedad-persistente-tratamiento-psicologico/">Ansiedad persistente y tratamiento psicológico</a></li>
       </ul>
       
+      <p>Si quieres trabajarlo con apoyo profesional, aquí explico cómo planteo la <a href="/servicios/ansiedad-cordoba/">terapia individual para la ansiedad en Córdoba</a>: presencial, online o a domicilio en determinados casos.</p>
+
       <div class="article-cta">
         <p>¿La ansiedad está limitando tu vida?</p>
         <p>Si el malestar afecta a tu descanso, trabajo o relaciones, puedes consultar para valorar qué apoyo encaja contigo. La atención es presencial en Córdoba y online cuando el formato resulta adecuado.</p>
@@ -1482,6 +1486,8 @@ const existingBlogPosts: Record<string, BlogPost> = {
         <li><a href="/blog/atencion-plena-mindfulness-psicologia/">Atención plena en psicología</a></li>
       </ul>
       
+      <p>Cuando la autocrítica va de la mano de la ansiedad, puede ayudarte conocer cómo trabajo la <a href="/servicios/ansiedad-cordoba/">terapia individual para la ansiedad y la autoestima en Córdoba</a>.</p>
+
       <div class="article-cta">
         <p>¿Quieres trabajar tu relación contigo mismo?</p>
         <p>En una consulta puedes explicar qué te preocupa y conocer cómo se plantea el trabajo. La atención puede ser presencial en Córdoba u online, según el servicio y la adecuación del formato.</p>

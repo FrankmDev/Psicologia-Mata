@@ -9,7 +9,6 @@ import { blogPosts, getPostBySlug, blogPostsList, getCategoryUrl, formatBlogDate
 import { Image } from 'astro:assets';
 import mariaAngelesMata from '../../assets/maria-angeles-mata.jpeg';
 import { SITE_URL, absoluteUrl } from '../../config/site';
-import { approvedServiceLandingPages } from '../../data/serviceLandings';
 
 export function getStaticPaths() {
   return Object.keys(blogPosts).map(slug => ({ params: { slug } }));
@@ -26,7 +25,6 @@ const title = post.seoTitle ?? `${post.title} | Blog de psicología en Córdoba`
 const canonicalUrl = absoluteUrl(`/blog/${slug}/`);
 
 const isPendingReview = post.reviewStatus === 'pending';
-const anxietyService = approvedServiceLandingPages.find((service) => service.slug === 'ansiedad-cordoba');
 const datePublished = isPendingReview ? undefined : formatBlogDateISO8601(post.date);
 const dateModified = isPendingReview
   ? undefined
@@ -286,12 +284,6 @@ const shareUrls = {
             set:html={articleHtml}
           />
 
-          {slug === 'ansiedad-en-navidad' && !isPendingReview && anxietyService && (
-            <div class="article-cta mt-10">
-              <p>¿Quieres conocer las opciones de atención psicológica?</p>
-              <p>Consulta cómo se plantea la <a href="/servicios/ansiedad-cordoba/">terapia para la ansiedad en Córdoba</a>, sus modalidades y la información práctica.</p>
-            </div>
-          )}
           
           <!-- Tags -->
           <div class="mt-14 pt-8 border-t border-border-delicate">

@@ -1,6 +1,6 @@
 import type { ImageMetadata } from 'astro';
 import type { ReviewStatus } from './editorialStatus';
-import ansiedadImage from '../assets/terapia-individual.avif';
+import mariaAngelesImage from '../assets/maria-angeles-mata.avif';
 import parejaImage from '../assets/terapia-pareja.avif';
 import mayoresImage from '../assets/estimulacion-cognitiva.avif';
 import estimulacionImage from '../assets/estimulacion-cognitiva.avif';
@@ -33,51 +33,61 @@ export interface ServiceLandingPage {
 
 export const serviceLandingPages: ServiceLandingPage[] = [
   {
-    reviewStatus: 'pending',
+    reviewStatus: 'approved',
     slug: 'ansiedad-cordoba',
     serviceId: 'individual',
     label: 'Ansiedad · terapia individual',
-    title: 'Terapia para la ansiedad en Córdoba',
-    seoTitle: 'Psicóloga para la ansiedad en Córdoba | María Ángeles Mata',
-    description: 'Atención psicológica para la ansiedad en Córdoba y online. Primera valoración, objetivos acordados y un proceso adaptado a cada persona.',
-    excerpt: 'Cuando la preocupación, la tensión o el miedo empiezan a ocupar demasiado espacio, una valoración profesional puede ayudarte a entender qué está pasando y qué opciones tienes.',
-    image: ansiedadImage,
-    imageAlt: 'Espacio de terapia individual, imagen ilustrativa',
-    intro: 'La ansiedad puede aparecer ante una etapa exigente y, en ocasiones, mantenerse incluso cuando intentas descansar o dejar de pensar en ello. Si está afectando a tu sueño, tus relaciones, el trabajo o las actividades que antes hacías, puedes consultar sin necesidad de llegar a una crisis ni de saber qué diagnóstico tienes.',
+    title: 'Terapia individual para la ansiedad en Córdoba',
+    seoTitle: 'Psicóloga para ansiedad en Córdoba | Terapia individual — María Ángeles Mata',
+    description: 'Terapia individual para ansiedad en Córdoba, presencial, online y a domicilio. Psicóloga general sanitaria AN 12177. Sesión de 50 min, 60 €. Pide cita.',
+    excerpt: 'Cuando la ansiedad ocupa demasiado espacio, no tienes que gestionarla en solitario. Terapia individual presencial en Córdoba, online o a domicilio en determinados casos.',
+    image: mariaAngelesImage,
+    imageAlt: 'María Ángeles Mata, psicóloga para ansiedad en Córdoba',
+    intro: 'Soy María Ángeles Mata Cala, psicóloga general sanitaria (AN 12177). En mi consulta en Córdoba acompaño a personas adultas que conviven con ansiedad, estrés, baja autoestima o cambios vitales que se han vuelto difíciles de sostener.',
     situations: [
-      'Preocupaciones difíciles de interrumpir o sensación de estar siempre en alerta.',
-      'Evitar lugares, conversaciones o tareas por miedo a cómo te sentirás.',
-      'Tensión, inquietud o cambios en el sueño que persisten y te preocupan.',
-      'Dificultad para concentrarte o para retomar tu rutina con tranquilidad.',
-      'Un cambio vital, una pérdida o una situación concreta que te está desbordando.'
+      'La ansiedad no baja aunque intentes distraerte o «pensar en positivo».',
+      'Te cuesta dormir, concentrarte o desconectar del trabajo y las preocupaciones.',
+      'Notas el cuerpo activado: tensión, inquietud, palpitaciones, nudo en el estómago o sensación de alerta.',
+      'Evitas planes, conversaciones o situaciones por miedo a sentirte mal.',
+      'La autocrítica es constante y tu autoestima se resiente.',
+      'Estás atravesando un cambio vital, una pérdida, un conflicto o una etapa de mucha exigencia.'
     ],
-    serviceExplanation: 'La terapia individual ofrece un espacio para comprender el contexto del malestar, qué lo mantiene y qué cambios podrían ser útiles para ti. María Ángeles Mata Cala trabaja desde la psicología general sanitaria y selecciona el enfoque y las herramientas tras conocer cada situación. La terapia no sustituye una evaluación médica cuando hay síntomas físicos nuevos o intensos.',
+    serviceExplanation: 'Trabajo principalmente con Terapia Cognitivo-Conductual (TCC), un enfoque ampliamente estudiado para problemas de ansiedad, estado de ánimo y fobias. También puedo integrar terapias de tercera generación, como ACT (Terapia de Aceptación y Compromiso), y técnicas de mindfulness cuando encajan con tu situación.',
     process: [
-      { title: 'Primera conversación', description: 'Hablamos de lo que te preocupa, desde cuándo ocurre y cómo influye en tu vida. No necesitas preparar una explicación perfecta.' },
-      { title: 'Valoración y objetivos', description: 'Se exploran tus necesidades y preferencias y se acuerdan objetivos realistas. Si la consulta requiere otro recurso, se conversa contigo.' },
-      { title: 'Trabajo y revisión', description: 'El proceso se adapta a lo que se va observando. Revisamos cómo te está resultando y ajustamos el ritmo o las herramientas cuando hace falta.' }
+      { title: 'Primera sesión', description: 'Me cuentas qué te trae y qué esperas de la terapia. Te explico cómo trabajo, la confidencialidad, la duración y el coste, para que conozcas el encuadre desde el inicio.' },
+      { title: 'Evaluación', description: 'Revisamos tu situación, los factores que mantienen el problema y tus objetivos. Si considero que necesitas otra valoración o un recurso distinto, te lo diré con claridad.' },
+      { title: 'Intervención', description: 'Acordamos un plan con herramientas concretas para tu ansiedad, estado de ánimo, autoestima o relaciones, y revisamos su efecto sesión a sesión.' },
+      { title: 'Seguimiento', description: 'Según tu evolución, espaciamos las sesiones y consolidamos lo aprendido para que mantengas los cambios con autonomía. La terapia no se alarga sin motivo.' }
     ],
-    modality: 'Atención presencial en consulta, online o a domicilio en Córdoba. La modalidad se acuerda según tus preferencias y si resulta adecuada para tu situación; consulta disponibilidad y zona para la atención domiciliaria.',
+    modality: 'Presencial en C/ Rodríguez Sánchez, 9, 14003 Córdoba; online por videollamada cuando el formato es adecuado; o a domicilio en Córdoba en determinados casos. La zona, la disponibilidad y cualquier posible coste de desplazamiento se confirman al contactar.',
     duration: '50 minutos por sesión individual.',
-    price: '60 € por sesión individual de 50 minutos, según la tarifa publicada actualmente en Servicios. Confirma el importe antes de reservar si tienes dudas sobre la primera sesión.',
+    price: '60 € por sesión de 50 minutos.',
     limits: [
-      'Una lista de síntomas no permite saber por sí sola si existe un trastorno de ansiedad.',
-      'La psicóloga no prescribe medicación. Si aparecen síntomas físicos nuevos o intensos, consulta también con atención sanitaria.',
-      'La terapia no ofrece resultados garantizados ni un número de sesiones predeterminado.'
+      'Esta consulta es privada y no tiene convenio con la Seguridad Social.',
+      'La psicóloga no prescribe fármacos; en algunos casos puede coordinarse con psiquiatría.',
+      'No se prometen resultados ni plazos cerrados: el ritmo y el enfoque se revisan periódicamente.'
     ],
     faqs: [
-      { question: '¿Tengo que saber qué me pasa antes de pedir cita?', answer: 'No. La primera sesión sirve precisamente para escuchar qué notas y valorar contigo si la terapia individual puede ser un recurso adecuado.' },
-      { question: '¿La ansiedad siempre necesita tratamiento psicológico?', answer: 'No necesariamente. Sentir ansiedad en ciertos momentos puede ser una respuesta humana. Conviene consultar si el malestar persiste, limita tu vida o te preocupa.' },
-      { question: '¿Puedo hacer terapia online o a domicilio?', answer: 'La terapia individual está disponible online y también a domicilio en Córdoba. La modalidad se acuerda según la situación, tus preferencias y la disponibilidad.' },
-      { question: '¿Cuánto cuesta una sesión para la ansiedad?', answer: 'La tarifa publicada para terapia individual es de 60 € por 50 minutos. No hay un precio distinto por consultar ansiedad; puedes confirmar la tarifa al contactar.' }
+      { question: '¿Cómo sé si necesito terapia para la ansiedad?', answer: 'Si la ansiedad interfiere en tu descanso, tu trabajo, tus relaciones o tu capacidad para hacer tu vida con normalidad, merece la pena valorarlo. No necesitas esperar a estar «muy mal» para pedir ayuda. En la primera sesión revisamos tu situación y si la terapia es el recurso adecuado.' },
+      { question: '¿Necesito derivación médica para pedir cita?', answer: 'No. Puedes contactar directamente sin derivación médica ni informe previo.' },
+      { question: '¿Cuánto dura una sesión individual?', answer: 'La sesión individual dura 50 minutos y cuesta 60 €.' },
+      { question: '¿Cuánto tiempo tardaré en notar cambios?', answer: 'Depende de tu situación de partida, de los objetivos y de la evolución. Algunos objetivos concretos pueden abordarse en procesos breves; otros requieren más tiempo para consolidar cambios. Revisamos periódicamente si el ritmo y el enfoque siguen teniendo sentido.' },
+      { question: '¿La terapia online es adecuada para la ansiedad?', answer: 'En muchos casos puede ser útil, siempre que haya privacidad, una conexión estable y el formato encaje con tu situación. Si considero que otro formato sería más adecuado, te lo comentaré.' },
+      { question: '¿Es confidencial lo que cuente en consulta?', answer: 'Sí. La consulta se rige por el deber de confidencialidad y el secreto profesional, dentro de los límites previstos por la normativa aplicable.' },
+      { question: '¿Qué diferencia hay entre psicólogo y psiquiatra?', answer: 'El psiquiatra es un médico especialista y puede prescribir medicación. La psicóloga interviene mediante procedimientos psicológicos y no prescribe fármacos. En algunos casos, ambos profesionales pueden coordinarse.' }
     ],
     relatedServices: [
-      { title: 'Terapia individual', href: '/servicios/terapia-individual/', description: 'Conoce cómo se plantea el espacio individual.' },
-      { title: 'Psicología para personas mayores', href: '/servicios/psicologia-personas-mayores/', description: 'Opciones de apoyo psicológico en etapas avanzadas de la vida.' }
+      { title: 'Terapia de pareja', href: '/servicios/terapia-pareja-cordoba/', description: 'Un espacio conjunto para trabajar comunicación y conflictos.' },
+      { title: 'Terapia familiar', href: '/servicios/#familiar', description: 'Roles, límites y convivencia cuando el conflicto afecta a la familia.' },
+      { title: 'Evaluación neuropsicológica', href: '/servicios/evaluacion-neuropsicologica/', description: 'Cuando preocupan cambios en memoria, atención o concentración.' },
+      { title: 'Estimulación cognitiva', href: '/servicios/estimulacion-cognitiva/', description: 'Actividades adaptadas para personas mayores, también a domicilio.' },
+      { title: 'Contacto', href: '/contacto/', description: 'Teléfono, WhatsApp, email y cómo llegar a la consulta.' }
     ],
     relatedArticles: [
+      { title: 'Ansiedad en Navidad: por qué aumenta y cómo cuidarte', href: '/blog/ansiedad-en-navidad/' },
       { title: 'Ansiedad persistente: cómo reconocerla y cuándo consultar', href: '/blog/ansiedad-persistente-tratamiento-psicologico/' },
       { title: 'Cómo gestionar la ansiedad cuando el cuerpo se activa', href: '/blog/gestion-ansiedad/' },
+      { title: 'Baja autoestima: señales, causas y cómo trabajarla', href: '/blog/autoestima-saludable/' },
       { title: 'Cuándo ir al psicólogo y qué esperar de la primera sesión', href: '/blog/cuando-ir-al-psicologo/' }
     ]
   },

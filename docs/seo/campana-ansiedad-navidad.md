@@ -1,16 +1,14 @@
 # Campaña editorial: ansiedad en Navidad
 
-## Estado y destino
+## Estado y destino (actualizado 15/12/2026)
 
-- Artículo preparado: `/blog/ansiedad-en-navidad/` (`pending`, indexable y en sitemap por instrucción expresa; mantiene el aviso editorial y sin CTA comercial propio).
-- Destino comercial previsto: `/servicios/ansiedad-cordoba/` (también pendiente de revisión profesional).
-- Recurso visual disponible: `src/assets/estres.avif`, reutilizado como imagen ilustrativa. La licencia de los recursos gráficos del repositorio sigue pendiente de verificación.
-- En una revisión posterior se localizó el ZIP ya descomprimido en Descargas (`para-paco-publicar-ansiedad/`) y se comparó `contenido-original.md`, el README y la página Astro con el artículo actual y el kit compartido por la usuaria. El archivo `kit-ansiedad-navidad.md` no apareció como fichero independiente; se revisó el texto pegado en la conversación.
-- El README del paquete afirma que el contenido está aprobado por María Ángeles; esa afirmación dentro del propio paquete no constituye aquí una aprobación profesional verificable. Se conserva `reviewStatus: 'pending'` hasta confirmarla.
-- El ZIP propone `/terapia-individual-ansiedad-cordoba/`, una segunda URL comercial que no se incorpora: la URL comercial prevista sigue siendo `/servicios/ansiedad-cordoba/`. Tampoco se importan como hechos públicos sus afirmaciones de enfoque, frecuencia semanal, horario o servicios sin confirmación.
-- El artículo provisional se afinó con el título y la descripción propuestos en el kit, algunas pautas prácticas expresadas como opciones y una nota de seguridad. Es indexable y figura en el sitemap; mantiene `reviewStatus: 'pending'`, no declara autoría ni fecha de publicación y no enlaza comercialmente a la landing pendiente.
-
-No publicar en redes ni activar el enlace comercial a la landing hasta que la profesional haya revisado ambos contenidos. La indexación técnica de la página no significa que exista aprobación clínica.
+- **Aprobado y publicado.** María Ángeles Mata Cala aprobó el contenido de la landing y del artículo (confirmado por el responsable técnico, 15/12/2026).
+- Landing comercial: `/servicios/ansiedad-cordoba/` (`approved`, página propia en `src/pages/servicios/ansiedad-cordoba.astro`, contenido de `contenido-original.md`). CTA WhatsApp, llamada y email; FAQ + Service + Breadcrumb en schema.
+- `/terapia-individual-ansiedad-cordoba/` (URL propuesta en el paquete para Paco y en el texto de GBP) redirige con 308 a la landing para no tener dos URLs comerciales compitiendo.
+- Artículo: `/blog/ansiedad-en-navidad/` (`approved`, 15/12/2026), texto del kit «Ansiedad en Navidad», enlazado a la landing y al artículo de ansiedad persistente.
+- Enlaces internos a la landing: Inicio (bloque de servicios), Servicios (#individual), Sobre mí, y artículos de ansiedad persistente, gestión de la ansiedad y autoestima.
+- Los CTA llevan `data-analytics` (`contact_whatsapp_click`, `contact_phone_click`, `contact_email_click`) según `docs/analytics.md`; no hay proveedor de analítica instalado, así que aún no se miden.
+- Pendiente fuera de la web: pedir a El Diario de Andalucía que corrija «Rodríguez Sánchez, 22» por el número 9.
 
 ## Google Business Profile
 
