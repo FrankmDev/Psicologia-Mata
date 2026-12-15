@@ -163,14 +163,14 @@ const faqSchemaData = faqs.map(faq => ({
             {allServices.map((service) => (
               <a 
                 href={`#${service.id}`}
-                class="group flex items-baseline gap-3 text-ink hover:text-olive transition-colors duration-300"
+                class="group flex items-baseline gap-3 py-2 text-ink hover:text-olive transition-colors duration-300"
               >
                 <span class="text-label text-olive" aria-hidden="true">{service.number}</span>
                 <span class="font-serif text-lg">{service.title}</span>
               </a>
             ))}
             {additionalServices.map((service) => (
-              <a href={service.href} class="group flex items-baseline gap-3 text-ink hover:text-olive transition-colors duration-300">
+              <a href={service.href} class="group flex items-baseline gap-3 py-2 text-ink hover:text-olive transition-colors duration-300">
                 <span class="text-label text-olive/50 group-hover:text-olive transition-colors" aria-hidden="true">↗</span>
                 <span class="font-serif text-lg">{service.title}</span>
               </a>
@@ -191,11 +191,6 @@ const faqSchemaData = faqs.map(faq => ({
           class={`section ${isEven ? "bg-cream" : "bg-alabaster"} relative overflow-hidden scroll-mt-24 lg:scroll-mt-28`}
           aria-labelledby={`service-${service.id}-heading`}
         >
-          {/* Número decorativo de fondo */}
-          <span aria-hidden="true" class={`absolute ${isEven ? '-right-20' : '-left-20'} top-1/2 -translate-y-1/2 font-serif text-[20rem] text-olive/[0.02] leading-none select-none pointer-events-none hidden lg:block`}>
-            {service.number}
-          </span>
-          
           <div class="container-editorial relative z-10">
             <div class="grid lg:grid-cols-12 gap-8 lg:gap-16 items-center">
               
@@ -216,9 +211,6 @@ const faqSchemaData = faqs.map(faq => ({
                       loading={index === 0 ? 'eager' : 'lazy'}
                     />
                     <div class="absolute inset-0 bg-gradient-to-t from-ink/30 via-ink/5 to-transparent opacity-60 group-hover:opacity-40 transition-opacity duration-500"></div>
-                    <span aria-hidden="true" class="absolute top-6 left-6 text-label text-alabaster/90 mix-blend-difference">
-                      {service.number}
-                    </span>
                   </div>
                 </div>
               </div>
@@ -262,7 +254,7 @@ const faqSchemaData = faqs.map(faq => ({
                   <span class="text-label-xs text-ink">{service.duration}</span>
                 </div>
                 {service.id === 'individual' && (
-                  <a href="/servicios/ansiedad-cordoba/" class="inline-flex mt-6 text-label text-olive underline underline-offset-4 hover:text-ink">Ver terapia individual para la ansiedad →</a>
+                  <a href="/servicios/ansiedad-cordoba/" class="mt-4 inline-flex min-h-11 items-center text-label text-olive underline underline-offset-4 hover:text-ink">Ver terapia individual para la ansiedad →</a>
                 )}
               </div>
             </div>
@@ -416,14 +408,11 @@ const faqSchemaData = faqs.map(faq => ({
         </div>
 
         <div class="max-w-4xl mx-auto border-t border-ink/20">
-          {faqs.map((faq, index) => (
-            <div data-reveal data-reveal-delay={index * 100}>
+          {faqs.map((faq) => (
+            <div data-reveal>
               <details class="group border-b border-ink/20 open:border-olive/50 transition-colors duration-500">
-                <summary class="flex cursor-pointer items-center justify-between gap-8 py-8 lg:py-10 select-none list-none">
-                  <h3 class="flex items-center gap-6 md:gap-12 min-w-0 flex-1">
-                    <span class="text-label text-olive font-semibold w-8 md:w-12 shrink-0" aria-hidden="true">
-                      0{index + 1}
-                    </span>
+                <summary class="flex cursor-pointer items-center justify-between gap-8 py-6 lg:py-7 select-none list-none">
+                  <h3 class="min-w-0 flex-1">
                     <span class="font-serif text-lg sm:text-xl lg:text-2xl text-ink group-hover:text-olive transition-colors duration-300 pr-4 leading-[1.2]">
                       {faq.question}
                     </span>
@@ -436,7 +425,7 @@ const faqSchemaData = faqs.map(faq => ({
                   </span>
                 </summary>
                 
-                <div class="pb-10 pl-[4.5rem] md:pl-24 text-body-sm sm:text-body text-charcoal max-w-3xl">
+                <div class="pb-8 pr-12 text-body-sm sm:text-body text-charcoal max-w-3xl">
                   {faq.answer}
                 </div>
               </details>

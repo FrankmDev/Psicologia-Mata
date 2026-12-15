@@ -54,7 +54,7 @@ const isDark = variant === 'dark';
         <div class="group">
           {item.href ? (
             <a href={item.href} target={item.external ? '_blank' : undefined} rel={item.external ? 'noopener noreferrer' : undefined} class:list={[
-              'flex items-start gap-5 p-4 -mx-4 transition-colors duration-300',
+              'flex items-start gap-4 sm:gap-5 p-4 -mx-4 transition-colors duration-300',
               isDark ? 'hover:bg-ink/50' : 'hover:bg-cream/50'
             ]}>
               <div class:list={[
@@ -71,7 +71,7 @@ const isDark = variant === 'dark';
                   isDark ? 'text-taupe-light' : 'text-charcoal'
                 ]}>{item.label}</p>
                 <p class:list={[
-                  'font-serif text-xl transition-colors duration-300 break-words',
+                  'font-serif text-lg sm:text-xl transition-colors duration-300 break-words',
                   isDark 
                     ? 'text-alabaster group-hover:text-olive' 
                     : 'text-ink group-hover:text-olive'
@@ -86,7 +86,7 @@ const isDark = variant === 'dark';
             </a>
           ) : (
             <div class:list={[
-              'flex items-start gap-5 p-4 -mx-4',
+              'flex items-start gap-4 sm:gap-5 p-4 -mx-4',
               isDark ? 'bg-ink/20' : ''
             ]}>
               <div class:list={[
@@ -103,7 +103,7 @@ const isDark = variant === 'dark';
                   isDark ? 'text-taupe-light' : 'text-charcoal'
                 ]}>{item.label}</p>
                 <p class:list={[
-                  'font-serif text-xl break-words',
+                  'font-serif text-lg sm:text-xl break-words',
                   isDark ? 'text-alabaster' : 'text-ink'
                 ]}>{item.value}</p>
                 {item.subvalue && (

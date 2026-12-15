@@ -118,3 +118,26 @@ test('public appointment CTAs set an accurate expectation while the form is disa
     assert.doesNotMatch(article, /Solicitar cita|Solicitar una primera sesión/);
   }
 });
+
+test('blog cards share one component across home, blog index and category pages', () => {
+  const read = (path) => readFileSync(new URL(`../dist/${path}`, import.meta.url), 'utf8');
+  const cards = (html) => html.match(/<article[^>]*class="[^"]*blog-card[^"]*"/g) ?? [];
+
+  const home = read('index.html');
+  const blog = read('blog/index.html');
+  const category = read('blog/categoria/ansiedad/index.html');
+
+  assert.equal(cards(home).length, 3);
+  assert.ok(cards(blog).length >= 10);
+  assert.ok(cards(category).length >= 1);
+
+  // Cada card es un único enlace con su título, sin numeración decorativa ni enlaces anidados.
+  for (const html of [home, blog, category]) {
+    for (const article of html.match(/<article[^>]*class="[^"]*blog-card[\s\S]*?<\/article>/g) ?? []) {
+      assert.equal((article.match(/<a /g) ?? []).length, 1);
+      assert.match(article, /<h[23] class="[^"]*blog-card__title/);
+      assert.match(article, /href="\/blog\/[a-z0-9-]+\/"/);
+    }
+  }
+  assert.doesNotMatch(home.match(/<section[^>]*id="blog"[\s\S]*?<\/section>/)?.[0] ?? '', />\s*0[123]\s*</);
+});

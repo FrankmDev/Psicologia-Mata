@@ -1529,6 +1529,13 @@ export function parseBlogDate(dateStr: string): Date {
   return new Date(year, month - 1, day);
 }
 
+/** Fecha para mostrar en interfaz: «15 Diciembre 2026» → «15 diciembre 2026». */
+export function formatBlogDateLabel(dateStr: string): string {
+  const parts = dateStr.split(' ');
+  if (parts.length !== 3) return dateStr;
+  return `${parts[0]} ${parts[1].toLowerCase()} ${parts[2]}`;
+}
+
 /** ISO 8601 (YYYY-MM-DD) para sitemap y metadatos. */
 export function formatBlogDateISO(dateStr: string): string {
   const date = parseBlogDate(dateStr);

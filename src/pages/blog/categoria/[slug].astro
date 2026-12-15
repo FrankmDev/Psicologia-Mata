@@ -1,12 +1,11 @@
 ---
-import '../../../styles/article.css';
 import Layout from '../../../layouts/Layout.astro';
 import Header from '../../../components/Header.astro';
 import Footer from '../../../components/Footer.astro';
 import PageHeader from '../../../components/PageHeader.astro';
 import CTASection from '../../../components/CTASection.astro';
 import Schema from '../../../components/Schema.astro';
-import { Image } from 'astro:assets';
+import BlogCard from '../../../components/BlogCard.astro';
 import {
   getBlogCategories,
   getCategoryBySlug,
@@ -86,7 +85,7 @@ const breadcrumbData = [
           <div class="flex flex-wrap gap-3 mt-12">
             <a
               href="/blog/"
-              class="px-4 py-2 bg-cream border border-border-delicate text-label-sm text-ink hover:border-olive hover:text-olive transition-colors"
+              class="inline-flex min-h-11 items-center rounded-full border border-border-strong bg-cream px-5 text-label-sm text-ink transition-colors hover:border-olive hover:text-olive"
             >
               Todos los artículos
             </a>
@@ -95,7 +94,7 @@ const breadcrumbData = [
               .map((item) => (
                 <a
                   href={getCategoryUrl(item)}
-                  class="px-4 py-2 bg-alabaster border border-border-delicate text-label-sm text-charcoal hover:border-olive hover:text-olive transition-colors"
+                  class="inline-flex min-h-11 items-center rounded-full border border-border-strong bg-alabaster px-5 text-label-sm text-charcoal transition-colors hover:border-olive hover:text-olive"
                 >
                   {item}
                 </a>
@@ -116,52 +115,9 @@ const breadcrumbData = [
           </div>
         </div>
 
-        <div class="grid md:grid-cols-2 gap-8 lg:gap-12">
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
           {posts.map((post, index) => (
-            <article
-              class="blog-category-card group"
-              data-reveal
-              data-reveal-delay={index * 80}
-            >
-              <a href={`/blog/${post.slug}/`} class="block">
-                <div class="blog-category-card__image mb-6">
-                  <Image
-                    src={post.image}
-                    alt={post.title}
-                    class="w-full h-full object-cover"
-                    width={640}
-                    loading={index < 2 ? 'eager' : 'lazy'}
-                    quality={90}
-                  />
-                  <div class="absolute inset-0 bg-ink/0 group-hover:bg-ink/10 transition-colors duration-500"></div>
-                </div>
-
-                <div class="flex items-center gap-3 mb-3">
-                  <span class="text-label-sm text-olive">{post.category}</span>
-                  <span class="w-1 h-1 rounded-full bg-taupe"></span>
-                  <span class="text-label-sm text-charcoal">{post.date}</span>
-                  <span class="w-1 h-1 rounded-full bg-taupe"></span>
-                  <span class="text-label-sm text-charcoal">{post.readTime}</span>
-                </div>
-
-                <h2
-                  class="font-serif text-xl sm:text-2xl text-ink group-hover:text-olive transition-colors duration-500 leading-tight mb-3"
-                >
-                  {post.title}
-                </h2>
-
-                <p class="text-body-sm text-charcoal line-clamp-3 mb-5 leading-relaxed">
-                  {post.excerpt}
-                </p>
-
-                <span class="inline-flex items-center gap-2 text-label text-ink group-hover:text-olive transition-colors">
-                  Leer artículo
-                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 8.75L21 12m0 0l-3.75 3.25M21 12H3" />
-                  </svg>
-                </span>
-              </a>
-            </article>
+            <BlogCard post={post} headingLevel={2} loading={index < 3 ? 'eager' : 'lazy'} delay={(index % 3) * 80} />
           ))}
         </div>
       </div>

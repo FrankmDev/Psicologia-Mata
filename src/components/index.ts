@@ -27,6 +27,7 @@ export { default as RevealAnimation } from './RevealAnimation.astro';
 
 // Feature Components
 export { default as ServiceCard } from './ServiceCard.astro';
+export { default as BlogCard } from './BlogCard.astro';
 export { default as SectionContainer } from './SectionContainer.astro';
 
 // Deprecated: ContactCard y PageHeader antiguo fueron consolidados
